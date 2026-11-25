@@ -19,3 +19,7 @@
 ### R004：小工作集复测命中 128MB L2 导致虚高带宽（>1.79 TB/s），补建 >1GiB 轮换冷 DRAM 基准口径
 - **现象**：PRO 6000 物理 GDDR7 峰值带宽约 `1.79 TB/s`（`1792 GB/s`）；Op-01A 首轮 `run_fp8_gather_index_k.py` 使用 `num_pool_pages=2560`（约 `21.6 MB`）与固定输出缓冲（总工作集约 `56 MB < 128 MB L2`）背靠背重复调用，导致 `seq_len=131072` 测得约 `4.19 TB/s` 的 L2 热缓存带宽，不能代表真实大模型数 GB KV Pool 下的冷 DRAM 性能。
 - **修复**：新增 [`run_fp8_gather_cold_dram.py`](probes/pro6000/ops/run_fp8_gather_cold_dram.py)（日志保存在 [`logs-op01a-cold/`](probes/pro6000/ops/logs-op01a-cold/execution.log)，保留原热缓存日志作对照），分配 `num_pages=131072`（`1.0312 GiB` KV Pool）+ 64–4096 组不重叠乱序 `page_indices` 切片 + `512 MiB` 输出 ring buffer，在相同轮换序列与镜像 ABBA 口径下重测：冷 DRAM 下有效带宽严格低于 `1792 GB/s`（`seq_len=65536 / 131072` 分别为 `1110–1114 GB/s` 占峰值 `62.0%–62.2%`、`1373–1377 GB/s` 占峰值 `76.6%–76.8%`，较原 Triton 的 `398 / 415 GB/s` 快 **`2.79x / 3.31x`**）。后续所有访存密集型算子统一要求建立 >128MB L2 轮换冷 DRAM 基准。
+
+### R005：Op-01B-TopK `topk_v2.cuh` 首轮编译报错 `LaunchKernel` 拷贝构造已删除
+- **现象**：`auto launch = LaunchKernel(...).config(...);` 触发 `sglang::host::LaunchKernel` 拷贝构造函数已删除的编译错误。
+- **修复**：改为先通过三元表达式选出目标函数指针 `kernel`，再以右值链式调用 `LaunchKernel(...).config({.use_pdl = kUsePDL}).launch(kernel, params)`；复测编译通过，新单测 61 passed、原 `test_topk_v2.py` 288 passed。

@@ -78,9 +78,35 @@
 
    - 状态：**已完成并提交单算子 CR（`dc829a559c`）**。
 
-3. **Op-01B-TopK：SM120 `topk_ragged_kernel` + 升序/槽位映射后处理融合**
-   - 框架入口：`python/sglang/kernels/ops/attention/dsv4/topk.py:238` (`topk_transform_ragged_v2`) + `srt/layers/attention/deepseek_v4_backend.py:3327–3336`
-   - 状态：待启动（下一个单算子 CR）。
+3. **Op-01B-TopK：SM120 `topk_ragged_kernel` + 升序/槽位映射后处理单 CTA 融合**
+   - 框架入口：`python/sglang/kernels/ops/attention/dsv4/topk.py` (`topk_transform_ragged_fused_v2`) + `srt/layers/attention/dsv4/dense_prefill_indexer.py` (`plain_prefill_topk_fused`) + `srt/layers/attention/deepseek_v4_backend.py:3313–3340`
+   - 实现与架构：
+     - 在 `python/sglang/kernels/jit/csrc/deepseek_v4/topk_v2.cuh` 中保留原 `topk_ragged_kernel` 100% 不变，新增 `topk_ragged_fused_kernel<kPDL, SlotT, kWriteRaw>`：
+       - `seq_len <= topk` 快速路径跳过排序直接映射 `k_slots` 与减 `ks`；
+       - 通用路径（`Register2` / `Register4` / `Streaming`）先将选中的 `topk` 索引写入 `s_topk_stage[2048]`，在 `forward()` 结束后复用已死亡的 `smem.storage`（16 KB+ union 空间）执行 1024 线程块内无分支升序 Bitonic Sort（`n_pad = next_pow2(topk) <= 2048`），单遍写出 `page_indices`（`k_slots[min(sel, num_slots-1)]`）与可选 `raw_indices`（`sel - ks[bx]`）。
+     - 资源审计（`cuobjdump -res-usage`，`sm_120f`）：4 个融合变体均 **`REG:38–39, STACK:0, LOCAL:0, SHARED:27952`**（寄存器比原 `topk_ragged_kernel` 的 `REG:45` 还低，`27952 B` 支持 SM120 2 CTA/SM 满占用）。
+     - `srt/environ.py` 新增 `SGLANG_DSV4_FUSED_TOPK_POSTPROCESS = EnvBool(True)`；`deepseek_v4_backend.py` 在 `plain_prefill_topk` 路径默认走融合实现（`publish_prefill`/`select_prefill`/XPU/设为 0 时保持原路径）。
+   - 镜像内测试（`yanghanshuo-dev` 独立副本 `/ssd1/zhennanc/aiak_sglang_cr2_topk_fused`）：
+     - 新增 `test/registered/kernels/ops/attention/test_topk_ragged_fused.py`：**61 passed**（`K ∈ {512, 1024, 2048}` × `L ∈ {256, 2048, 4096, 12000, 32768}` × `int32/int64` × `raw_indices` 开关 + 非对齐 `row_starts` + 重度 tie 分数）；
+     - 原单测 `test/registered/kernels/ops/attention/test_topk_v2.py`：**288 passed**（零回归）。
+   - 镜像内 ABBA 配对实测（`K=2048`，原 `topk_transform_ragged_v2` + PyTorch 5 步后处理 vs 融合单 kernel，40 次均值，GPU0 运行后 `0% / 0 MiB`）：
+
+| `(B, L, K)` | 原分离路径 (μs) | 融合单 kernel (μs) | 节省 (μs) | 加速 |
+|---|---|---|---|---|
+| `(64, 4096, 2048)` | 118.03 | 15.81 | 102.21 | **7.46x** |
+| `(256, 4096, 2048)` | 115.13 | 31.04 | 84.09 | **3.71x** |
+| `(1024, 4096, 2048)` | 149.74 | 90.33 | 59.41 | **1.66x** |
+| `(2048, 4096, 2048)` | 280.35 | 164.20 | 116.16 | **1.71x** |
+| `(64, 12000, 2048)` | 115.24 | 17.78 | 97.47 | **6.48x** |
+| `(256, 12000, 2048)` | 115.46 | 35.79 | 79.67 | **3.23x** |
+| `(1024, 12000, 2048)` | 163.39 | 105.51 | 57.88 | **1.55x** |
+| `(64, 32768, 2048)` | 114.83 | 23.09 | 91.74 | **4.97x** |
+| `(256, 32768, 2048)` | 114.85 | 48.23 | 66.62 | **2.38x** |
+| `(1024, 32768, 2048)` | 283.47 | 189.25 | 94.21 | **1.50x** |
+| `(64, 65536, 2048)` | 115.14 | 28.38 | 86.77 | **4.06x** |
+| `(256, 65536, 2048)` | 114.49 | 61.60 | 52.89 | **1.86x** |
+
+   - 状态：**已实现并通过全部单测与性能验收，待主代理审核后在 `aiak_sglang` 统一 commit**。
 
 4. **Op-02：`mhc_post_tilelang` + `_hc_mix_reduce_sinkhorn` + `sm120_tf32_hc_prenorm_gemm` 融合**
    - 框架入口：`kernels/ops/layernorm/mhc.py:1198/:2310/:1054`、`srt/layers/fused_hc_boundary.py:28`
