@@ -108,10 +108,41 @@
 
    - 状态：**已实现并通过全部单测与性能验收，待主代理审核后在 `aiak_sglang` 统一 commit**。
 
-4. **Op-02：`mhc_post_tilelang` + `_hc_mix_reduce_sinkhorn` + `sm120_tf32_hc_prenorm_gemm` 融合**
-   - 框架入口：`kernels/ops/layernorm/mhc.py:1198/:2310/:1054`、`srt/layers/fused_hc_boundary.py:28`
+4. **Op-02A：SM120 CUDA JIT 寄存器常驻 `_hc_mix_reduce_sinkhorn`（替换 Triton `hc_mix_stats_sinkhorn` 归约与 Sinkhorn 阶段）**
+   - 框架入口：`python/sglang/kernels/ops/layernorm/mhc.py:2310`（`_hc_mix_reduce_sinkhorn_kernel`） / `:2368`（`hc_mix_stats_sinkhorn`）
+   - 改动文件（5 个，基于 `afacdf4f33`，未 commit）：
+     - 新增 `python/sglang/kernels/jit/csrc/layernorm/hc_mix_reduce_sinkhorn.cuh`：针对 `hc=4, MIX=24` 的寄存器常驻实现，16 lanes（半 warp）负责 1 行、1 CTA (128 threads) 并发处理 8 行，全部 20 轮 Sinkhorn 仅用 `__shfl_xor_sync`（`xor 1/2` 行规约、`xor 4/8` 列规约）驻留寄存器，支持 PDL；
+     - 新增 `python/sglang/kernels/ops/layernorm/hc_mix_reduce_sinkhorn_jit.py`：`load_jit` 封装与元数据级 `is_jit_hc_mix_reduce_sinkhorn_supported` 检查；
+     - 修改 `python/sglang/srt/environ.py`：新增 `SGLANG_MHC_JIT_SINKHORN = EnvBool(True)`；
+     - 修改 `python/sglang/kernels/ops/layernorm/mhc.py`：`hc_mix_stats_sinkhorn` 签名 100% 不变，CUDA/contiguous/`hc==4`/`SGLANG_MHC_JIT_SINKHORN=1` 时走 JIT，其余回退原 Triton；
+     - 新增 `test/registered/kernels/ops/layernorm/test_hc_mix_reduce_sinkhorn.py`。
+   - 验证（`yanghanshuo-dev` 隔离副本 `/ssd1/zhennanc/aiak_sglang_cr4_sinkhorn`，`CUDA_VISIBLE_DEVICES=0`）：
+     - `test_hc_mix_reduce_sinkhorn.py` + 既有 `test_mhc_kernels.py`：**108 passed**（84 新单测 + 24 既有单测，零回归）；
+     - 数值误差：`M ∈ {1..8192}`, `num_slices ∈ {1,2,4,8,16}`, `iters ∈ {1,20}` 及极端大值/负值/近零输入下，`pre` `max_abs <= 1.79e-7`、`post` `max_abs <= 3.58e-7`、`comb` `max_abs <= 2.21e-6`（均远小于 `1e-5` 门槛）；
+     - 资源与 SASS（`cuobjdump -res-usage`）：`REG:40, STACK:0, SHARED:0, LOCAL:0, 0 LDL/STL`。
+   - ABBA 镜像配对性能（`hc=4, iters=20`, 200 次均值，原 Triton vs SM120 CUDA JIT）：
+
+| `(M, num_slices)` | 原 Triton (μs) | SM120 JIT (μs) | 加速比 | `comb` 最大绝对误差 |
+|---|---|---|---|---|
+| `(1, 4)` | 14.48 | 4.88 | **2.97x** | `8.94e-08` |
+| `(16, 4)` | 14.29 | 4.96 | **2.88x** | `2.09e-07` |
+| `(64, 4)` | 14.29 | 5.21 | **2.74x** | `3.58e-07` |
+| `(256, 4)` | 14.20 | 5.20 | **2.73x** | `3.58e-07` |
+| `(1024, 4)` | 14.50 | 5.21 | **2.78x** | `7.75e-07` |
+| `(4096, 4)` | 14.50 | 5.47 | **2.65x** | `7.15e-07` |
+| `(8192, 4)` | 14.49 | 6.12 | **2.37x** | `2.21e-06` |
+| `(1, 8)` | 14.12 | 5.91 | **2.39x** | `5.96e-08` |
+| `(64, 8)` | 14.15 | 6.42 | **2.20x** | `1.79e-07` |
+| `(1024, 8)` | 14.13 | 6.45 | **2.19x** | `1.01e-06` |
+| `(4096, 8)` | 14.16 | 6.71 | **2.11x** | `9.24e-07` |
+| `(8192, 8)` | 14.27 | 7.33 | **1.95x** | `1.19e-06` |
+
+   - 状态：**已实现并通过全部单测与性能验收，待主代理审核后在 `aiak_sglang` 统一 commit**。
+
+5. **Op-02B：`mhc_post_tilelang` + `sm120_tf32_hc_prenorm_gemm` 后续融合**
+   - 框架入口：`kernels/ops/layernorm/mhc.py:1198/:1054`、`srt/layers/fused_hc_boundary.py:28`
    - 状态：待启动。
 
-5. **Op-03：MoE PrefixSum + `expandInputRows` + `computeStridesTma` 5-kernel 融合**
+6. **Op-03：MoE PrefixSum + `expandInputRows` + `computeStridesTma` 5-kernel 融合**
    - 框架入口：`srt/layers/moe/moe_runner/flashinfer_cutlass.py:115/:316/:348`
    - 状态：待启动。

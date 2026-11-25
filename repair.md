@@ -23,3 +23,7 @@
 ### R005：Op-01B-TopK `topk_v2.cuh` 首轮编译报错 `LaunchKernel` 拷贝构造已删除
 - **现象**：`auto launch = LaunchKernel(...).config(...);` 触发 `sglang::host::LaunchKernel` 拷贝构造函数已删除的编译错误。
 - **修复**：改为先通过三元表达式选出目标函数指针 `kernel`，再以右值链式调用 `LaunchKernel(...).config({.use_pdl = kUsePDL}).launch(kernel, params)`；复测编译通过，新单测 61 passed、原 `test_topk_v2.py` 288 passed。
+
+### R006：Op-02A 单测对 20 轮 Sinkhorn 行和收敛容差假设过严
+- **现象**：`test_hc_mix_reduce_sinkhorn.py` 首轮中 JIT 与 Triton 逐元素 `max_abs <= 1e-5` 全通过，但测试里额外断言 `(row_sums - 1.0).abs().max() < 1e-3` 失败（部分随机矩阵 20 轮有限迭代后行和与 1.0 差约 `0.038`，与原 Triton 行为一致）。
+- **修复**：改为验证最终列归一化 `(col_sums - 1.0).abs().max() < 1e-4` 以及行和与原 Triton 参考严格一致 `(row_sums - ref_row_sums).abs().max() <= 4e-5`，复测 `test_hc_mix_reduce_sinkhorn.py` + `test_mhc_kernels.py` 共 **108 passed**。

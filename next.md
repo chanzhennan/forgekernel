@@ -28,12 +28,13 @@
 - 已完成：Op-01A 完成 SM120 256-bit CUDA JIT FP8 `gather_index_k_scale_prefix_into` 算子及 `1.03 GiB` KV Pool 冷 GDDR7 DRAM 轮换配对验收：与原 Triton 位级一致，有效窗口下（`seq_len=65536/131072`）冷 DRAM 真实带宽达 `1110–1114 / 1373–1377 GB/s`（占 `1.79 TB/s` 峰值 `62.0%–76.8%`），较原 Triton（`398–415 GB/s`）快 `2.79x / 3.31x`（详见 `docs/pro6000/operator-dev-log.md`）。
 - 已完成：Op-01A 已提交到 `aiak_sglang` 分支 `ds-dev-community-v41-pro6000`（commit `da015422fe`）：新增 `kernels/jit/csrc/dsa/gather_index_k_cache.cuh`、`kernels/ops/attention/gather_index_k_cache.py` 与单测，`gather_index_k_scale_prefix_into` 接口不变、默认走 JIT（`SGLANG_DSA_JIT_GATHER_INDEX_K=0` 回退 Triton）；PRO 6000 镜像内单测 18 passed，框架入口 1 GiB 冷池实测 `seq_len=65536` `39.24 → 9.88 μs`、`131072` `81.95 → 23.39 μs`。
 - 已完成：Op-01B-FP4（`DSATokenToKVPool.get_index_k_fp4`）已提交到 `aiak_sglang` 分支 `ds-dev-community-v41-pro6000`（commit `dc829a559c`）：新增 `kernels/jit/csrc/deepseek_v4/gather_fp4_index_k.cuh`、`kernels/ops/attention/dsv4/gather_fp4_index_k.py` 与单测，接口不变、默认走 SM120 256-bit JIT（`SGLANG_DSV4_JIT_GATHER_FP4_INDEX_K=0` 回退 PyTorch）；PRO 6000 镜像内单测 34 passed，1.06 GiB 冷池实测 `N=65536` `101.74 → 9.97 μs`（10.21x）、`N=131072` `205.42 → 14.60 μs`（14.07x，1256.9 GB/s）。
-- 已完成：Op-01B-TopK（`topk_ragged_kernel` + 升序 Bitonic Sort + `k_slots` 查表 + `raw_indices` 单 CTA 融合）已在 `aiak_sglang` 工作区实现并完成 PRO 6000 镜像实测（待审核 commit）：保留原 `topk_transform_ragged_v2` 不变，新增 `topk_transform_ragged_fused_v2` 与 `plain_prefill_topk_fused`（`SGLANG_DSV4_FUSED_TOPK_POSTPROCESS=0` 回退）；新单测 61 passed、原 `test_topk_v2.py` 288 passed，ABBA 实测 `K=2048` 覆盖 `B=64..2048, L=4096..65536` 加速 `1.50x–7.46x`（单次节省 `52.9–116.2 μs`）。
-- 未完成：Op-02（MHC 融合）、Op-03（MoE PrefixSum 融合）。
+- 已完成：Op-01B-TopK（`topk_ragged_kernel` + 升序 Bitonic Sort + `k_slots` 查表 + `raw_indices` 单 CTA 融合）已提交到 `aiak_sglang` 分支 `ds-dev-community-v41-pro6000`（commit `afacdf4f33`）：保留原 `topk_transform_ragged_v2` 不变，新增 `topk_transform_ragged_fused_v2` 与 `plain_prefill_topk_fused`（`SGLANG_DSV4_FUSED_TOPK_POSTPROCESS=0` 回退）；新单测 61 passed、原 `test_topk_v2.py` 288 passed，ABBA 实测 `K=2048` 覆盖 `B=64..2048, L=4096..65536` 加速 `1.50x–7.46x`（单次节省 `52.9–116.2 μs`）。
+- 已完成：Op-02A（SM120 CUDA JIT 寄存器常驻 `_hc_mix_reduce_sinkhorn`，替换 `hc_mix_stats_sinkhorn` 归约与 Sinkhorn 阶段）已在 `aiak_sglang` 工作区实现并完成 PRO 6000 镜像实测（待审核 commit）：新增 `kernels/jit/csrc/layernorm/hc_mix_reduce_sinkhorn.cuh`、`kernels/ops/layernorm/hc_mix_reduce_sinkhorn_jit.py` 与单测，`hc_mix_stats_sinkhorn` 签名不变（`SGLANG_MHC_JIT_SINKHORN=0` 回退 Triton）；108 passed（84 新 + 24 既有 `test_mhc_kernels`），`REG=40, STACK=0, SHARED=0, 0 LDL/STL`，ABBA 实测 `M=1..8192, num_slices=4/8, iters=20` 加速 `1.95x–2.97x`（`14.5 → 4.9–7.3 μs`）。
+- 未完成：Op-02B（`mhc_post_tilelang` + `tf32_hc_prenorm_gemm` 融合）、Op-03（MoE PrefixSum 融合）。
 - 当前分支 `feat/pro6000-sm120`；已配置远端 `origin -> https://github.com/chanzhennan/forgekernel.git`（原上游保留为 `upstream`）；当前授权测试 Pod 为 `yanghanshuo-dev`（目录 `/ssd1/zhennanc`）。
 
 ## 下一项
-继续 Op-01B（`topk_ragged_kernel` + 升序/槽位映射后处理融合），随后推进 Op-02 与 Op-03。
+审核并提交 Op-02A，随后推进 Op-02B（`mhc_post_tilelang` / `tf32_hc_prenorm_gemm`）与 Op-03（MoE PrefixSum 融合）。
 用户已确认服务 sleep、允许测试；绝不 kill/restart/修改服务。008单卡计时阶段限90秒、显式buffers≤128MiB，实际48MiB；编译限180秒。
 已查到 probe 结构示例、CUDA builder 和计时工具；builder 默认 SM100a，SM120 须显式指定目标。
 官方网页获取失败，硬件能力原文核验待完成。
