@@ -59,14 +59,33 @@
 
      - 注：该表为单流 200 次背靠背的平均值，小尺寸被 launch 开销主导；`65536` 档 1751 GB/s 接近 1.79 TB/s 峰值，可能受轮换页部分落入 L2 影响，以上一节 ABBA 配对表为准。
 
-2. **Op-01B：SM120 `topk_ragged_kernel` + 升序/槽位映射后处理融合**
-   - 框架入口：`python/sglang/kernels/ops/attention/dsv4/topk.py:238` (`topk_transform_ragged_v2`) + `srt/layers/attention/deepseek_v4_backend.py:3327–3336`
-   - 状态：待启动。
+2. **Op-01B-FP4：SM120 256-bit CUDA JIT `DSATokenToKVPool.get_index_k_fp4`（替换 8-kernel PyTorch 高级索引）**
+   - 框架入口：`python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py:648` (`get_index_k_fp4`)，由 `deepseek_v4_backend.py:3282` (`get_low_ratio_index_k_fp4`) 调用。
+   - **CR 提交（`aiak_sglang` `ds-dev-community-v41-pro6000`，commit `dc829a559c`，基于 `da015422fe`）**：
+     - 新增 `python/sglang/kernels/jit/csrc/deepseek_v4/gather_fp4_index_k.cuh`：每 token 64 B payload（Blackwell 上 2 线程 × 32 B `LDG/STG.256`，低架构 4 线程 × 16 B）+ lane 0 拷贝 4 B `int32` scale；支持 `int32`/`int64` `slots`、2 的幂 `page_size` 位移优化与 PDL。
+     - 新增 `python/sglang/kernels/ops/attention/dsv4/gather_fp4_index_k.py`：`load_jit` 封装与仅读元数据的对齐/布局守卫。
+     - 修改 `python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py` 与 `python/sglang/srt/environ.py`（新增 `SGLANG_DSV4_JIT_GATHER_FP4_INDEX_K`，默认 True；设为 0 或布局不满足时回退原 PyTorch 路径，签名不变）。
+     - 新增 `test/registered/kernels/ops/attention/test_gather_fp4_index_k.py`：在 `yanghanshuo-dev` 独立副本 `/ssd1/zhennanc/aiak_sglang_cr2_gather_fp4` 实测 **34 passed**（`num_tokens ∈ {1,7,63,64,65,255,2048,32768}` × `page_size ∈ {16,64}` × `int32/int64` + 0-token + fallback，位级精确一致）。
+     - 镜像内 1.06 GiB 冷池（`num_pool_pages=262144, page_size=64, ring=8`，ABBA 100 次均值）配对性能：
 
-3. **Op-02：`mhc_post_tilelang` + `_hc_mix_reduce_sinkhorn` + `sm120_tf32_hc_prenorm_gemm` 融合**
+| `num_tokens` | PyTorch 索引 (μs) | SM120 JIT (μs) | 加速 | JIT 有效带宽 |
+|---|---|---|---|---|
+| 2,048 | 101.89 | 9.92 | **10.27x** | 28.9 GB/s（launch 主导） |
+| 8,192 | 100.12 | 10.00 | **10.01x** | 114.6 GB/s（launch 主导） |
+| 32,768 | 101.24 | 9.94 | **10.19x** | 461.6 GB/s |
+| 65,536 | 101.74 | 9.97 | **10.21x** | 920.4 GB/s |
+| 131,072 | 205.42 | 14.60 | **14.07x** | **1256.9 GB/s**（70.1% of 1.79 TB/s） |
+
+   - 状态：**已完成并提交单算子 CR（`dc829a559c`）**。
+
+3. **Op-01B-TopK：SM120 `topk_ragged_kernel` + 升序/槽位映射后处理融合**
+   - 框架入口：`python/sglang/kernels/ops/attention/dsv4/topk.py:238` (`topk_transform_ragged_v2`) + `srt/layers/attention/deepseek_v4_backend.py:3327–3336`
+   - 状态：待启动（下一个单算子 CR）。
+
+4. **Op-02：`mhc_post_tilelang` + `_hc_mix_reduce_sinkhorn` + `sm120_tf32_hc_prenorm_gemm` 融合**
    - 框架入口：`kernels/ops/layernorm/mhc.py:1198/:2310/:1054`、`srt/layers/fused_hc_boundary.py:28`
    - 状态：待启动。
 
-4. **Op-03：MoE PrefixSum + `expandInputRows` + `computeStridesTma` 5-kernel 融合**
+5. **Op-03：MoE PrefixSum + `expandInputRows` + `computeStridesTma` 5-kernel 融合**
    - 框架入口：`srt/layers/moe/moe_runner/flashinfer_cutlass.py:115/:316/:348`
    - 状态：待启动。
