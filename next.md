@@ -22,12 +22,13 @@
 - 已完成：016实测Shared Memory矩阵原子(`stmatrix.x4[.trans]`/`ldmatrix.x4[.trans]` -> `STSM.16.M[T]88.4`/`LDSM.16.M[T]88.4`) 24组双射与C-frag->stsm->ldsm.trans->mma链路(误差0)，以及SW128(4.56x/7.99x)、merge-face `LDS.128`(5.51x/7.22x)、SW64 `v4`写宽(3.41x/3.73x)周期与SASS统计；容器NCU硬件计数器探测确认为`ERR_NVGPUCTRPERM`；已限定收录SM120 KB，原loader/lint通过。
 - 已完成：017实测编译器lowering三项事实：动态shared `uintptr_t`往返退化为9条`LD.E`而指针偏移/`__align__(1024)`恢复为0 `LD.E`+10 `LDS`(含`LDS.128`)且单跳快4.4cyc；LDG prologue钳位消除52个零写(首HMMA #59->#42)但越界M=64下因额外访存变慢(961->1434.5cyc)；条件选择掩码PTX `selp`最快(66.6/110.6cyc)，C++三元无分支生成16条`FSEL`(83.4/146.3cyc)，float乘加引入+20条FMA管道指令最慢(91.4/155.3cyc)；已限定收录SM120 KB，原loader/lint通过。
 - 已完成：018实测四项机制（PDL `PREEXIT`/`ACQBULK`、Softmax交接段ILP/max/16B flags、RMEM运行期下标栈帧spill、BF16瞬态拓宽），以及方法学2条目（`gpu_probe_ladder`/`smem_traffic_triage`），均已收录SM120 KB并通过原loader/lint复验（精确25文件，lint 0）。
-- 已完成：019实测TMA 2D/3D（`UTMALDG.2D`/`UTMASTG.2D`/`UTMALDG.3D`，box上限256确认；`.shared::cta` 0 CALL/STACK=0/915.6cyc vs `.shared::cluster` 1 CALL/STACK=8/1048.1cyc）、`mbarrier` Ring 4种形态（`S=3` running counter 消 `IMAD.HI`；`S=4` 较 `S=3` 快约20%–22%）与CLC动态队列（188 CTA启动并动态认领1860项，2048项精确1次，误差0）；待主代理审核入库。
-- 未完成：实际模型生成验收；本次配置通过不等于生成成功。
+- 已完成：019实测TMA 2D/3D（`UTMALDG.2D`/`UTMASTG.2D`/`UTMALDG.3D`，box上限256确认；`.shared::cta` 0 CALL/STACK=0/915.6cyc vs `.shared::cluster` 1 CALL/STACK=8/1048.1cyc）、`mbarrier` Ring 4种形态（`S=3` running counter 消 `IMAD.HI`；`S=4` 较 `S=3` 快约20%–22%）与CLC动态队列（188 CTA启动并动态认领1860项，2048项精确1次，误差0）；已限定收录SM120 KB（5条目），原loader/lint复验通过（精确30文件，lint 0）。
+- 已完成：020基于SM120 KB的端到端高性能算子验收（全4个kernel `STACK=0, 0 LDL/STL`）：(A) Fused BF16 RMSNorm 8组测试（含非16对齐尾部与2B偏移回退）误差0.0，`4096×4096` / `4096×8192` 较 PyTorch unfused 快 `18.62x / 36.24x`，较 `torch.F.rms_norm` 快 `1.340x / 1.393x`；(B) Tensor Core BF16 GEMM（`mma.sync.m16n8k16` + 3-stage `cp.async` + SW128 + `ldmatrix.x4`）3组小整数误差0.0、`4096×4096×2048` 达 `291.6 TFLOPS`（`76.7%` cuBLAS，`2048³` / `2048²×4096` 为 `209.6 / 223.8 TFLOPS`，`72.7% / 68.3%` cuBLAS）。
+- 未完成：实际 LLM 模型驱动的完整 `forge run` 闭环验收（及按需迭代 GEMM Split-K / TMA 2D / `stmatrix` epilogue）。
 - 当前分支 `feat/pro6000-sm120`；已配置远端 `origin -> https://github.com/chanzhennan/forgekernel.git`（原上游保留为 `upstream`）；既有服务保留。
 
 ## 下一项
-主代理审核019（TMA 2D/3D、mbarrier Ring展开与CLC动态队列）并交KB代理收录至SM120 KB；随后进入020代表性高性能算子（Fused RMSNorm / Tensor Core GEMM）端到端验收。
+001–020 全部实测与 30 文件 `hw_kb/cuda/sm120/` 已收口并提交；下一项可按需开启实际 LLM 驱动的 `forge run` 生成闭环或进一步迭代 GEMM（Split-K / TMA 2D / `stmatrix` epilogue）。
 用户已确认服务 sleep、允许测试；绝不 kill/restart/修改服务。008单卡计时阶段限90秒、显式buffers≤128MiB，实际48MiB；编译限180秒。
 已查到 probe 结构示例、CUDA builder 和计时工具；builder 默认 SM100a，SM120 须显式指定目标。
 官方网页获取失败，硬件能力原文核验待完成。
@@ -56,6 +57,7 @@
 | [017](docs/pro6000/benchmarks/017-codegen-lowering-opts.md) | 动态shared `uintptr_t`退化`LD.E`修复、LDG prologue钳位vs零写、条件选择掩码4种形式 | PASS | PASS：23组测试，误差0 | 动态shared指针偏移/对齐消除全部9条`LD.E`(追逐38.01→33.61cyc/hop)；LDG钳位消除52个零写但越界M=64因额外访存变慢(961→1434.5cyc)；选择掩码PTX `selp` 66.6/110.6 vs C++三元83.4/146.3 vs float乘加91.4/155.3 |
 | [018](docs/pro6000/benchmarks/018-pdl-ilp-rmem.md) | PDL(`PREEXIT`/`ACQBULK`)、Softmax交接段ILP/max/flags、RMEM运行期下标栈帧spill、BF16瞬态拓宽 | PASS | PASS：20项契约，overall_max_diff=3.24e-5 | PDL早触发B提前-129.9μs，16MiB paired快1.5%–1.8%；`fmaxf`(`FMNMX`)较三元快1.30x(324→249cyc)，16B flags `LDS.128`快15.0x(176.4→11.7cyc)；运行期表`STACK=48`(1638cyc)→游标/展开`STACK=0`(1301/1429cyc)；BF16上限溢出`STACK=184`(慢1.35x) |
 | [019](docs/pro6000/benchmarks/019-tma-mbarrier-clc.md) | TMA 2D/3D(`UTMALDG`/`UTMASTG`/box上限256)、`mbarrier` Ring 4形态(`S=3/4`)与CLC动态队列(`2048`项) | PASS | PASS：28项契约，max_diff=0.0（首轮r1主上下文201失败已留档） | TMA 2D `.shared::cta` 0 CALL/STACK=0(915.6cyc) vs `.shared::cluster` 1 CALL/STACK=8(1048.1cyc, 慢1.145x)；Ring `S=3` running counter 消`IMAD.HI`，`S=4`快~20%–22%；CLC 188 CTA动态认领1860项无重无漏 |
+| [020](docs/pro6000/benchmarks/020-op-e2e-acceptance.md) | 基于SM120 KB端到端算子验收：Fused BF16 RMSNorm & Tensor Core BF16 GEMM (`STACK=0`, 0 spill) | PASS | PASS：RMSNorm 8组误差0.0；GEMM 3组小整数0.0、3组随机rel_l2≤1.48e-4 | RMSNorm `4096×4096`/`4096×8192` 快 PyTorch unfused `18.62x/36.24x`、快 `F.rms_norm` `1.340x/1.393x`（`64×4096` host-bound）；GEMM `4096²×2048` 达 `291.6 TFLOPS`（`76.7%` cuBLAS），`2048³`/`2048²×4096` `209.6/223.8 TFLOPS`（`72.7%/68.3%` cuBLAS） |
 
 ## 配置集成（非 microbenchmark）
 - [009](docs/pro6000/009-task-pipeline.md)：历史CPU配置验收 **FAIL**，证据保留。

@@ -35,11 +35,19 @@ This tree contains target-GPU-certified CUDA mechanisms and explicitly labeled a
 | Low REG but runtime-indexed array has STACK/LDL/STL | [Runtime local frame](rmem_array_runtime_index_local_frame.md): equal-work cursor/unroll fixes and distinct peek counterexample |
 | BF16 widening remains live or register cap unexpectedly spills | [Transient widening](rmem_bf16_widen_transient.md): hoisting/merging observations and negative cap result |
 
+| TMA descriptor passing or local tensor load adds CALL/stack | [TMA descriptor](tma_param_desc_inline_ptx.md): grid-constant and GMEM-acquire paths, CTA versus cluster lowering |
+| Flat TMA box or SW128 inner span is rejected by encoder | [Box rank](tma_flat_restage_box_rank.md): exact API errors and3D folded2048-element run |
+| Ring modulo/slot bookkeeping costs or nondivisible K | [Rolled ring](mbarrier_ring_rolled_loop.md): S3/S4 modulo versus counter, K23 checks |
+| Ring unrolling expected to make barrier addresses immediate | [Unrolled ring](mbarrier_ring_unrolled_const_addr.md): round versus fixed K24, code-size tradeoff |
+| Persistent queue needs dynamic work claiming | [CLC queue](cluster_launch_control_work_queue.md):2048 exactly-once items, observed188 launched CTAs |
+
 ## Sanitizer coverage
 
 Probe 007 supplemented the same existing binaries/fixed cases: 002 memcheck; 003/005 memcheck+racecheck+synccheck; 004/006 memcheck+synccheck. All 11 tool runs exited 0 with zero errors (racecheck also zero warnings), and numerical probes passed. See each recipe for logs. This is not arbitrary-input safety, initcheck coverage or performance certification.
 
 ## Certified entries
+
+Probe019 adds [TMA descriptors](tma_param_desc_inline_ptx.md), [box rank](tma_flat_restage_box_rank.md), [rolled](mbarrier_ring_rolled_loop.md)/[unrolled](mbarrier_ring_unrolled_const_addr.md) rings and [CLC queue](cluster_launch_control_work_queue.md). Fixed outputs pass; cluster-scope call/frame and running-counter negative timing retained. No sanitizer or universal occupancy/performance claim.
 
 Probe018 adds [PDL](pdl_griddepcontrol_launch.md), [softmax segments](softmax_segment_ilp.md), [runtime local frames](rmem_array_runtime_index_local_frame.md) and [BF16 transient widening](rmem_bf16_widen_transient.md). Fixed evidence only: ILP four-chain relative error3.236466e-5 (absolute.05298), Fact P distinct workload, static widen metric not exact semantic count; no sanitizer or universal gain.
 

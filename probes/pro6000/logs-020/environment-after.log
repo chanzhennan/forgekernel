@@ -1,0 +1,17 @@
+Wed Nov 25 07:58:34 AM UTC 2026
+index, uuid, utilization.gpu [%], memory.used [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu
+0, GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 0 %, 75467 MiB, 2295 MHz, 12481 MHz, 38
+pid, process_name, used_gpu_memory [MiB]
+9639, sgl_diffusion::scheduler_U0, 75444 MiB
+9640, sgl_diffusion::scheduler_U1, 75444 MiB
+9641, sgl_diffusion::scheduler_U2, 75444 MiB
+9642, sgl_diffusion::scheduler_U3, 75444 MiB
+9643, sgl_diffusion::scheduler_U4, 75444 MiB
+9644, sgl_diffusion::scheduler_U5, 75444 MiB
+9645, sgl_diffusion::scheduler_U6, 75444 MiB
+9646, sgl_diffusion::scheduler_U7, 75444 MiB
+0a6f78fe102bacf22433ea06b231ce58266e5e0d105fd7530c23f678eb28eb77  /ssd1/zhennanc/pro6000-validation-020-20261125T155500Z/op_e2e_acceptance.cu
+212bc0e45c76ea289c6a26f87c7a7c1a955332d047ba82e17afc21b98b8ee840  /ssd1/zhennanc/pro6000-validation-020-20261125T155500Z/run_op_e2e_acceptance.py
+f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228  /ssd1/zhennanc/pro6000-validation-020-20261125T155500Z/builder/leaderboard.py
+7496d5996f0c5cdb5a4afc2fe8e33a61f4d101df5ad4c2d82ed71cc9e56bd4a5  /ssd1/zhennanc/pro6000-validation-020-20261125T155500Z/builder/timing.py
+ELF file    1: op_e2e_acceptance.sm_120.cubin

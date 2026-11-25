@@ -269,4 +269,19 @@ kubectl --kubeconfig /ssd3/zhennanc/pro6000.yaml exec \
 
 set -euo pipefail组合命令exit0；[日志](integration-logs/cpu-check-018.log)原loader/25文件/SM100隔离/缺失DSL拒绝/lint0全部通过。job已收集，CPU-only无GPU/服务/安装删除提交push；next/validation未改避免019冲突。
 
+## 019 TMA/ring/CLC五条目收录
+
+核对源代码、全部local hashes/results，五条目含2D descriptor scope/API错误/3D24576元素、ring八形态与K23范围、CLC2048items恰好一次。保留cluster8B栈/1STL与1.145x代价；S3 running counter消IMAD.HI但更慢，不只报收益；full K24未验K23；188启动是当前65536B动态shared与调度观测，非普适保证。无sanitizer/全算子性能认证。
+
+检查脚本精确30文件，新独立 `/ssd1/zhennanc/pro6000-kb-integration-019-20261125` 先test不存在后同步：
+
+```sh
+R=/ssd1/zhennanc/pro6000-kb-integration-019-20261125
+kubectl --kubeconfig /ssd3/zhennanc/pro6000.yaml exec \
+  dongxinyu03-h3-test-5cc8846fff-84jnx -c h3 --request-timeout=20s -- \
+  env CUDA_VISIBLE_DEVICES= python "$R/probes/pro6000/check_kb_integration.py" "$R"
+```
+
+set -euo pipefail组合命令exit0；[日志](integration-logs/cpu-check-019.log)原loader/30文件/SM100隔离/缺失DSL拒绝/lint0全部通过。后台job已收集，CPU-only无GPU/服务/安装删除提交push，next/validation未改避免020冲突。
+
 下一唯一项：先规划实际模型生成验收；本次未启动新GPU任务。

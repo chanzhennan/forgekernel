@@ -1,0 +1,38 @@
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]rmsnorm_correct {"M": 64, "N": 4096, "aligned": true, "max_abs": 0.0, "max_rel": 0.0}
+[[N]]rmsnorm_correct {"M": 4096, "N": 4096, "aligned": true, "max_abs": 0.015625, "max_rel": 0.0072463094256818295}
+[[N]]rmsnorm_correct {"M": 4096, "N": 8192, "aligned": true, "max_abs": 0.015625, "max_rel": 0.007653723005205393}
+[[N]]rmsnorm_correct {"M": 17, "N": 15, "aligned": true, "max_abs": 0.0, "max_rel": 0.0}
+[[N]]rmsnorm_correct {"M": 33, "N": 129, "aligned": true, "max_abs": 0.0, "max_rel": 0.0}
+[[N]]rmsnorm_correct {"M": 64, "N": 1027, "aligned": true, "max_abs": 0.0, "max_rel": 0.0}
+[[N]]rmsnorm_correct {"M": 128, "N": 4099, "aligned": true, "max_abs": 0.0, "max_rel": 0.0}
+[[N]]rmsnorm_correct {"M": 32, "N": 4096, "aligned": false, "max_abs": 0.0, "max_rel": 0.0}
+[[N]]rmsnorm_timing {"label": "decode_64x4096", "ref": "pytorch_unfused", "repeat": 0, "dev_us": 4.102, "ref_dev_us": 50.839, "vs_ref_device": 12.39251193, "gbps": 257.6, "valid": false, "hbr_k": 0.6255, "hbr_r": 0.9959}
+[[N]]rmsnorm_timing {"label": "decode_64x4096", "ref": "pytorch_unfused", "repeat": 1, "dev_us": 4.097, "ref_dev_us": 50.942, "vs_ref_device": 12.43322416, "gbps": 257.92, "valid": false, "hbr_k": 0.6044, "hbr_r": 0.9971}
+[[N]]rmsnorm_timing {"label": "decode_64x4096", "ref": "torch_F_rms_norm", "repeat": 0, "dev_us": 3.767, "ref_dev_us": 7.784, "vs_ref_device": 2.06616836, "gbps": 280.51, "valid": false, "hbr_k": 0.6475, "hbr_r": 0.9822}
+[[N]]rmsnorm_timing {"label": "decode_64x4096", "ref": "torch_F_rms_norm", "repeat": 1, "dev_us": 4.096, "ref_dev_us": 7.795, "vs_ref_device": 1.90282001, "gbps": 257.98, "valid": false, "hbr_k": 0.605, "hbr_r": 0.9892}
+[[N]]rmsnorm_timing {"label": "prefill_4096x4096", "ref": "pytorch_unfused", "repeat": 0, "dev_us": 12.365, "ref_dev_us": 230.166, "vs_ref_device": 18.61365871, "gbps": 5427.79, "valid": true, "hbr_k": 0.2068, "hbr_r": 0.2175}
+[[N]]rmsnorm_timing {"label": "prefill_4096x4096", "ref": "pytorch_unfused", "repeat": 1, "dev_us": 12.359, "ref_dev_us": 230.083, "vs_ref_device": 18.61605797, "gbps": 5430.46, "valid": true, "hbr_k": 0.2132, "hbr_r": 0.218}
+[[N]]rmsnorm_timing {"label": "prefill_4096x4096", "ref": "torch_F_rms_norm", "repeat": 0, "dev_us": 12.355, "ref_dev_us": 16.559, "vs_ref_device": 1.34030926, "gbps": 5432.43, "valid": true, "hbr_k": 0.1997, "hbr_r": 0.462}
+[[N]]rmsnorm_timing {"label": "prefill_4096x4096", "ref": "torch_F_rms_norm", "repeat": 1, "dev_us": 12.357, "ref_dev_us": 16.555, "vs_ref_device": 1.33976433, "gbps": 5431.59, "valid": true, "hbr_k": 0.1999, "hbr_r": 0.4613}
+[[N]]rmsnorm_timing {"label": "prefill_4096x8192", "ref": "pytorch_unfused", "repeat": 0, "dev_us": 23.697, "ref_dev_us": 858.553, "vs_ref_device": 36.231001, "gbps": 5664.69, "valid": true, "hbr_k": 0.1044, "hbr_r": 0.0581}
+[[N]]rmsnorm_timing {"label": "prefill_4096x8192", "ref": "pytorch_unfused", "repeat": 1, "dev_us": 23.69, "ref_dev_us": 858.525, "vs_ref_device": 36.2401156, "gbps": 5666.3, "valid": true, "hbr_k": 0.105, "hbr_r": 0.0585}
+[[N]]rmsnorm_timing {"label": "prefill_4096x8192", "ref": "torch_F_rms_norm", "repeat": 0, "dev_us": 23.724, "ref_dev_us": 33.033, "vs_ref_device": 1.39240046, "gbps": 5658.27, "valid": true, "hbr_k": 0.1056, "hbr_r": 0.23}
+[[N]]rmsnorm_timing {"label": "prefill_4096x8192", "ref": "torch_F_rms_norm", "repeat": 1, "dev_us": 23.692, "ref_dev_us": 33.032, "vs_ref_device": 1.39419764, "gbps": 5665.68, "valid": true, "hbr_k": 0.1055, "hbr_r": 0.2346}
+[[N]]gemm_correct {"M": 128, "N": 128, "K": 64, "dist": "exact_int", "max_abs": 0.0, "max_rel": 0.0}
+[[N]]gemm_correct {"M": 256, "N": 256, "K": 128, "dist": "exact_int", "max_abs": 0.0, "max_rel": 0.0}
+[[N]]gemm_correct {"M": 512, "N": 512, "K": 256, "dist": "exact_int", "max_abs": 0.0, "max_rel": 0.0}
+[[N]]gemm_correct {"M": 2048, "N": 2048, "K": 2048, "dist": "randn_0.05", "max_abs_vs_f32": 0.001953125, "max_abs_vs_cublas": 0.0, "rel_l2_vs_f32": 0.00010426532389828935}
+[[N]]gemm_correct {"M": 2048, "N": 2048, "K": 4096, "dist": "randn_0.05", "max_abs_vs_f32": 0.00390625, "max_abs_vs_cublas": 0.00390625, "rel_l2_vs_f32": 0.00014798701158724725}
+[[N]]gemm_correct {"M": 4096, "N": 4096, "K": 2048, "dist": "randn_0.05", "max_abs_vs_f32": 0.001953125, "max_abs_vs_cublas": 0.0, "rel_l2_vs_f32": 0.00010186540021095425}
+[[N]]gemm_timing {"label": "gemm_2048x2048x2048", "repeat": 0, "dev_us": 81.992, "ref_dev_us": 59.642, "vs_ref_device": 0.72741819, "ker_tflops": 209.53, "ref_tflops": 288.05, "valid": true, "hbr_k": 0.0291, "hbr_r": 0.1128}
+[[N]]gemm_timing {"label": "gemm_2048x2048x2048", "repeat": 1, "dev_us": 81.979, "ref_dev_us": 59.638, "vs_ref_device": 0.72748494, "ker_tflops": 209.56, "ref_tflops": 288.07, "valid": true, "hbr_k": 0.03, "hbr_r": 0.1125}
+[[N]]gemm_timing {"label": "gemm_2048x2048x2048", "repeat": 2, "dev_us": 81.975, "ref_dev_us": 59.634, "vs_ref_device": 0.72746327, "ker_tflops": 209.58, "ref_tflops": 288.09, "valid": true, "hbr_k": 0.0289, "hbr_r": 0.112}
+[[N]]gemm_timing {"label": "gemm_2048x2048x4096", "repeat": 0, "dev_us": 153.519, "ref_dev_us": 104.78, "vs_ref_device": 0.68252432, "ker_tflops": 223.81, "ref_tflops": 327.92, "valid": true, "hbr_k": 0.0155, "hbr_r": 0.0789}
+[[N]]gemm_timing {"label": "gemm_2048x2048x4096", "repeat": 1, "dev_us": 153.492, "ref_dev_us": 104.762, "vs_ref_device": 0.68251944, "ker_tflops": 223.85, "ref_tflops": 327.98, "valid": true, "hbr_k": 0.0155, "hbr_r": 0.0779}
+[[N]]gemm_timing {"label": "gemm_2048x2048x4096", "repeat": 2, "dev_us": 153.445, "ref_dev_us": 104.784, "vs_ref_device": 0.68287959, "ker_tflops": 223.92, "ref_tflops": 327.91, "valid": true, "hbr_k": 0.0165, "hbr_r": 0.0785}
+[[N]]gemm_timing {"label": "gemm_4096x4096x2048", "repeat": 0, "dev_us": 235.653, "ref_dev_us": 180.645, "vs_ref_device": 0.76657247, "ker_tflops": 291.61, "ref_tflops": 380.41, "valid": true, "hbr_k": 0.0101, "hbr_r": 0.0372}
+[[N]]gemm_timing {"label": "gemm_4096x4096x2048", "repeat": 1, "dev_us": 235.632, "ref_dev_us": 180.623, "vs_ref_device": 0.7665458, "ker_tflops": 291.64, "ref_tflops": 380.46, "valid": true, "hbr_k": 0.0102, "hbr_r": 0.0369}
+[[N]]gemm_timing {"label": "gemm_4096x4096x2048", "repeat": 2, "dev_us": 235.615, "ref_dev_us": 180.65, "vs_ref_device": 0.76671774, "ker_tflops": 291.66, "ref_tflops": 380.4, "valid": true, "hbr_k": 0.0101, "hbr_r": 0.0369}
+PROBE PASS max_diff=0.0 # op-e2e-acceptance rmsnorm_cases=8 gemm_cases=6

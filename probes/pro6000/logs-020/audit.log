@@ -1,0 +1,18 @@
+PARSER_VERDICT ProbeVerdict(passed=True, max_diff=0.0, numeric=True, found=True, reason='', contracts=(ProbeContract(index=1, verdict='PASS', raw='0.0', note='op-e2e-acceptance rmsnorm_cases=8 gemm_cases=6'),), reading=None)
+FUNC _Z17gemm_bf16_sm120_kPK13__nv_bfloat16S1_PS_iii STATIC 848 KEY {'LDL': 0, 'STL': 0, 'HMMA': 64, 'LDSM': 24, 'LDGSTS': 24, 'LDG_256': 0, 'STG_256': 0, 'F2FP': 32, 'SHFL': 0}
+FUNC _Z19rmsnorm_bf16_fast_kILi1EEvPK13__nv_bfloat16S2_PS0_iif STATIC 216 KEY {'LDL': 0, 'STL': 0, 'HMMA': 0, 'LDSM': 0, 'LDGSTS': 0, 'LDG_256': 2, 'STG_256': 1, 'F2FP': 8, 'SHFL': 15}
+FUNC _Z19rmsnorm_bf16_fast_kILi2EEvPK13__nv_bfloat16S2_PS0_iif STATIC 304 KEY {'LDL': 0, 'STL': 0, 'HMMA': 0, 'LDSM': 0, 'LDGSTS': 0, 'LDG_256': 4, 'STG_256': 2, 'F2FP': 16, 'SHFL': 15}
+FUNC _Z22rmsnorm_bf16_generic_kPK13__nv_bfloat16S1_PS_iif STATIC 584 KEY {'LDL': 0, 'STL': 0, 'HMMA': 0, 'LDSM': 0, 'LDGSTS': 0, 'LDG_256': 5, 'STG_256': 1, 'F2FP': 13, 'SHFL': 15}
+
+--- RMSNORM TIMINGS ---
+RMSNORM decode_64x4096 vs pytorch_unfused: dev=4.100us [4.097,4.102] ref=50.891us [50.839,50.942] speedup=12.413x [12.393,12.433] gbps=257.8 hbr=(0.626,0.997)
+RMSNORM decode_64x4096 vs torch_F_rms_norm: dev=3.932us [3.767,4.096] ref=7.789us [7.784,7.795] speedup=1.984x [1.903,2.066] gbps=269.2 hbr=(0.647,0.989)
+RMSNORM prefill_4096x4096 vs pytorch_unfused: dev=12.362us [12.359,12.365] ref=230.124us [230.083,230.166] speedup=18.615x [18.614,18.616] gbps=5429.1 hbr=(0.213,0.218)
+RMSNORM prefill_4096x4096 vs torch_F_rms_norm: dev=12.356us [12.355,12.357] ref=16.557us [16.555,16.559] speedup=1.340x [1.340,1.340] gbps=5432.0 hbr=(0.200,0.462)
+RMSNORM prefill_4096x8192 vs pytorch_unfused: dev=23.693us [23.690,23.697] ref=858.539us [858.525,858.553] speedup=36.236x [36.231,36.240] gbps=5665.5 hbr=(0.105,0.059)
+RMSNORM prefill_4096x8192 vs torch_F_rms_norm: dev=23.708us [23.692,23.724] ref=33.032us [33.032,33.033] speedup=1.393x [1.392,1.394] gbps=5662.0 hbr=(0.106,0.235)
+
+--- GEMM TIMINGS ---
+GEMM gemm_2048x2048x2048: dev=81.979us [81.975,81.992] ref=59.638us [59.634,59.642] vs_cublas=0.727x [0.727,0.727] tflops=209.6 vs 288.1 hbr=(0.030,0.113)
+GEMM gemm_2048x2048x4096: dev=153.492us [153.445,153.519] ref=104.780us [104.762,104.784] vs_cublas=0.683x [0.683,0.683] tflops=223.8 vs 327.9 hbr=(0.016,0.079)
+GEMM gemm_4096x4096x2048: dev=235.632us [235.615,235.653] ref=180.645us [180.623,180.650] vs_cublas=0.767x [0.767,0.767] tflops=291.6 vs 380.4 hbr=(0.010,0.037)

@@ -1,0 +1,30 @@
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = /ssd1/zhennanc/pro6000-validation-020-20261125T155500Z/build/fk_kernel_b19393975b73/op_e2e_acceptance.cu
+
+Resource usage:
+ Common:
+  GLOBAL:28 CONSTANT[4]:224
+ Function _Z17gemm_bf16_sm120_kPK13__nv_bfloat16S1_PS_iii:
+  REG:156 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:932 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z19rmsnorm_bf16_fast_kILi2EEvPK13__nv_bfloat16S2_PS0_iif:
+  REG:62 STACK:0 SHARED:1152 LOCAL:0 CONSTANT[0]:932 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z19rmsnorm_bf16_fast_kILi1EEvPK13__nv_bfloat16S2_PS0_iif:
+  REG:40 STACK:0 SHARED:1152 LOCAL:0 CONSTANT[0]:932 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z22rmsnorm_bf16_generic_kPK13__nv_bfloat16S1_PS_iif:
+  REG:56 STACK:0 SHARED:1152 LOCAL:0 CONSTANT[0]:932 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin ptx code:
+================
+arch = sm_120
+code version = [9,0]
+host = linux
+compile_size = 64bit
+compressed
+identifier = /ssd1/zhennanc/pro6000-validation-020-20261125T155500Z/build/fk_kernel_b19393975b73/op_e2e_acceptance.cu
+ptxasOptions =  --generate-line-info 

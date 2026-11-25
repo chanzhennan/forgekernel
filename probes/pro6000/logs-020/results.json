@@ -1,0 +1,1507 @@
+{
+  "seed": 20261125,
+  "has_F_rms_norm": true,
+  "rmsnorm_correct": [
+    {
+      "M": 64,
+      "N": 4096,
+      "aligned": true,
+      "max_abs": 0.0,
+      "max_rel": 0.0
+    },
+    {
+      "M": 4096,
+      "N": 4096,
+      "aligned": true,
+      "max_abs": 0.015625,
+      "max_rel": 0.0072463094256818295
+    },
+    {
+      "M": 4096,
+      "N": 8192,
+      "aligned": true,
+      "max_abs": 0.015625,
+      "max_rel": 0.007653723005205393
+    },
+    {
+      "M": 17,
+      "N": 15,
+      "aligned": true,
+      "max_abs": 0.0,
+      "max_rel": 0.0
+    },
+    {
+      "M": 33,
+      "N": 129,
+      "aligned": true,
+      "max_abs": 0.0,
+      "max_rel": 0.0
+    },
+    {
+      "M": 64,
+      "N": 1027,
+      "aligned": true,
+      "max_abs": 0.0,
+      "max_rel": 0.0
+    },
+    {
+      "M": 128,
+      "N": 4099,
+      "aligned": true,
+      "max_abs": 0.0,
+      "max_rel": 0.0
+    },
+    {
+      "M": 32,
+      "N": 4096,
+      "aligned": false,
+      "max_abs": 0.0,
+      "max_rel": 0.0
+    }
+  ],
+  "rmsnorm_timings": [
+    {
+      "op": "rmsnorm_bf16",
+      "label": "decode_64x4096",
+      "M": 64,
+      "N": 4096,
+      "reference": "pytorch_unfused",
+      "repeat": 0,
+      "pre_max_abs": 0.0,
+      "device_window_valid": false,
+      "effective_gbps": 257.6,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.00848000030964613,
+          "min_ms": 0.008063999935984612,
+          "device_median_ms": 0.004102399945259095,
+          "host_enqueue_ms": 0.0025661755353212357,
+          "host_bound_ratio": 0.6255303162937138,
+          "device_readings_ms": [
+            0.004119679927825927,
+            0.004085119962692261
+          ]
+        },
+        "ref": {
+          "median_ms": 0.05894399993121624,
+          "min_ms": 0.05798399820923805,
+          "device_median_ms": 0.05083904027938843,
+          "host_enqueue_ms": 0.050628501921892166,
+          "host_bound_ratio": 0.9958587267513462,
+          "device_readings_ms": [
+            0.05073408126831055,
+            0.05094399929046631
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 47418
+      },
+      "performance": {
+        "op_median_ms": 0.00848,
+        "min_ms": 0.008064,
+        "device_median_ms": 0.0041024,
+        "device_readings_ms": [
+          0.00411968,
+          0.00408512
+        ],
+        "host_enqueue_ms": 0.00256618,
+        "host_bound_ratio": 0.626,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.058944,
+        "vs_ref": 6.95094313,
+        "ref_device_ms": 0.05083904,
+        "vs_ref_device": 12.39251193,
+        "ref_device_readings_ms": [
+          0.05073408,
+          0.050944
+        ],
+        "ref_host_enqueue_ms": 0.0506285,
+        "ref_host_bound_ratio": 0.996
+      }
+    },
+    {
+      "op": "rmsnorm_bf16",
+      "label": "decode_64x4096",
+      "M": 64,
+      "N": 4096,
+      "reference": "pytorch_unfused",
+      "repeat": 1,
+      "pre_max_abs": 0.0,
+      "device_window_valid": false,
+      "effective_gbps": 257.92,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.008511999621987343,
+          "min_ms": 0.007327999919652939,
+          "device_median_ms": 0.004097279906272888,
+          "host_enqueue_ms": 0.0024764612317085266,
+          "host_bound_ratio": 0.6044159267510851,
+          "device_readings_ms": [
+            0.004081279933452606,
+            0.00411327987909317
+          ]
+        },
+        "ref": {
+          "median_ms": 0.058880001306533813,
+          "min_ms": 0.05734400078654289,
+          "device_median_ms": 0.05094239950180054,
+          "host_enqueue_ms": 0.05079486407339573,
+          "host_bound_ratio": 0.9971038775195582,
+          "device_readings_ms": [
+            0.05096511840820313,
+            0.05091968059539795
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 47596
+      },
+      "performance": {
+        "op_median_ms": 0.008512,
+        "min_ms": 0.007328,
+        "device_median_ms": 0.00409728,
+        "device_readings_ms": [
+          0.00408128,
+          0.00411328
+        ],
+        "host_enqueue_ms": 0.00247646,
+        "host_bound_ratio": 0.604,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.05888,
+        "vs_ref": 6.91729369,
+        "ref_device_ms": 0.0509424,
+        "vs_ref_device": 12.43322416,
+        "ref_device_readings_ms": [
+          0.05096512,
+          0.05091968
+        ],
+        "ref_host_enqueue_ms": 0.05079486,
+        "ref_host_bound_ratio": 0.997
+      }
+    },
+    {
+      "op": "rmsnorm_bf16",
+      "label": "decode_64x4096",
+      "M": 64,
+      "N": 4096,
+      "reference": "torch_F_rms_norm",
+      "repeat": 0,
+      "pre_max_abs": 0.0,
+      "device_window_valid": false,
+      "effective_gbps": 280.51,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.008511999621987343,
+          "min_ms": 0.007519999984651804,
+          "device_median_ms": 0.0037673600018024445,
+          "host_enqueue_ms": 0.0024391990154981613,
+          "host_bound_ratio": 0.6474557818555058,
+          "device_readings_ms": [
+            0.003424000144004822,
+            0.004110719859600067
+          ]
+        },
+        "ref": {
+          "median_ms": 0.014368000440299511,
+          "min_ms": 0.01375999953597784,
+          "device_median_ms": 0.007784000039100647,
+          "host_enqueue_ms": 0.007645618170499802,
+          "host_bound_ratio": 0.9822222677407856,
+          "device_readings_ms": [
+            0.007771520018577576,
+            0.007796480059623718
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 47665
+      },
+      "performance": {
+        "op_median_ms": 0.008512,
+        "min_ms": 0.00752,
+        "device_median_ms": 0.00376736,
+        "device_readings_ms": [
+          0.003424,
+          0.00411072
+        ],
+        "host_enqueue_ms": 0.0024392,
+        "host_bound_ratio": 0.647,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.014368,
+        "vs_ref": 1.68797005,
+        "ref_device_ms": 0.007784,
+        "vs_ref_device": 2.06616836,
+        "ref_device_readings_ms": [
+          0.00777152,
+          0.00779648
+        ],
+        "ref_host_enqueue_ms": 0.00764562,
+        "ref_host_bound_ratio": 0.982
+      }
+    },
+    {
+      "op": "rmsnorm_bf16",
+      "label": "decode_64x4096",
+      "M": 64,
+      "N": 4096,
+      "reference": "torch_F_rms_norm",
+      "repeat": 1,
+      "pre_max_abs": 0.0,
+      "device_window_valid": false,
+      "effective_gbps": 257.98,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.008576000109314919,
+          "min_ms": 0.0080960001796484,
+          "device_median_ms": 0.004096320122480393,
+          "host_enqueue_ms": 0.0024781934916973114,
+          "host_bound_ratio": 0.6049804257477617,
+          "device_readings_ms": [
+            0.0041068801283836364,
+            0.004085760116577148
+          ]
+        },
+        "ref": {
+          "median_ms": 0.014303999952971935,
+          "min_ms": 0.013919999822974205,
+          "device_median_ms": 0.007794559895992279,
+          "host_enqueue_ms": 0.007710680365562439,
+          "host_bound_ratio": 0.9892387085930319,
+          "device_readings_ms": [
+            0.007828480005264283,
+            0.0077606397867202755
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 47437
+      },
+      "performance": {
+        "op_median_ms": 0.008576,
+        "min_ms": 0.008096,
+        "device_median_ms": 0.00409632,
+        "device_readings_ms": [
+          0.00410688,
+          0.00408576
+        ],
+        "host_enqueue_ms": 0.00247819,
+        "host_bound_ratio": 0.605,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.014304,
+        "vs_ref": 1.66791042,
+        "ref_device_ms": 0.00779456,
+        "vs_ref_device": 1.90282001,
+        "ref_device_readings_ms": [
+          0.00782848,
+          0.00776064
+        ],
+        "ref_host_enqueue_ms": 0.00771068,
+        "ref_host_bound_ratio": 0.989
+      }
+    },
+    {
+      "op": "rmsnorm_bf16",
+      "label": "prefill_4096x4096",
+      "M": 4096,
+      "N": 4096,
+      "reference": "pytorch_unfused",
+      "repeat": 0,
+      "pre_max_abs": 0.03125,
+      "device_window_valid": true,
+      "effective_gbps": 5427.79,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.01664000004529953,
+          "min_ms": 0.014303999952971935,
+          "device_median_ms": 0.012365440130233765,
+          "host_enqueue_ms": 0.002556862309575081,
+          "host_bound_ratio": 0.2067748727619891,
+          "device_readings_ms": [
+            0.012368639707565307,
+            0.012362240552902222
+          ]
+        },
+        "ref": {
+          "median_ms": 0.22547200322151184,
+          "min_ms": 0.22124800086021423,
+          "device_median_ms": 0.23016608238220215,
+          "host_enqueue_ms": 0.05006837658584118,
+          "host_bound_ratio": 0.21753151492885978,
+          "device_readings_ms": [
+            0.23003007888793944,
+            0.23030208587646483
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 14400
+      },
+      "performance": {
+        "op_median_ms": 0.01664,
+        "min_ms": 0.014304,
+        "device_median_ms": 0.01236544,
+        "device_readings_ms": [
+          0.01236864,
+          0.01236224
+        ],
+        "host_enqueue_ms": 0.00255686,
+        "host_bound_ratio": 0.207,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.225472,
+        "vs_ref": 13.55000016,
+        "ref_device_ms": 0.23016608,
+        "vs_ref_device": 18.61365871,
+        "ref_device_readings_ms": [
+          0.23003008,
+          0.23030209
+        ],
+        "ref_host_enqueue_ms": 0.05006838,
+        "ref_host_bound_ratio": 0.218
+      }
+    },
+    {
+      "op": "rmsnorm_bf16",
+      "label": "prefill_4096x4096",
+      "M": 4096,
+      "N": 4096,
+      "reference": "pytorch_unfused",
+      "repeat": 1,
+      "pre_max_abs": 0.03125,
+      "device_window_valid": true,
+      "effective_gbps": 5430.46,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.01603199914097786,
+          "min_ms": 0.014368000440299511,
+          "device_median_ms": 0.012359359860420228,
+          "host_enqueue_ms": 0.002635503187775612,
+          "host_bound_ratio": 0.21323945718382883,
+          "device_readings_ms": [
+            0.012365440130233765,
+            0.01235327959060669
+          ]
+        },
+        "ref": {
+          "median_ms": 0.2255679965019226,
+          "min_ms": 0.21807999908924103,
+          "device_median_ms": 0.23008255958557128,
+          "host_enqueue_ms": 0.050151580944657326,
+          "host_bound_ratio": 0.21797210981567325,
+          "device_readings_ms": [
+            0.2301081657409668,
+            0.2300569534301758
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 15748
+      },
+      "performance": {
+        "op_median_ms": 0.016032,
+        "min_ms": 0.014368,
+        "device_median_ms": 0.01235936,
+        "device_readings_ms": [
+          0.01236544,
+          0.01235328
+        ],
+        "host_enqueue_ms": 0.0026355,
+        "host_bound_ratio": 0.213,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.225568,
+        "vs_ref": 14.06986082,
+        "ref_device_ms": 0.23008256,
+        "vs_ref_device": 18.61605797,
+        "ref_device_readings_ms": [
+          0.23010817,
+          0.23005695
+        ],
+        "ref_host_enqueue_ms": 0.05015158,
+        "ref_host_bound_ratio": 0.218
+      }
+    },
+    {
+      "op": "rmsnorm_bf16",
+      "label": "prefill_4096x4096",
+      "M": 4096,
+      "N": 4096,
+      "reference": "torch_F_rms_norm",
+      "repeat": 0,
+      "pre_max_abs": 0.03125,
+      "device_window_valid": true,
+      "effective_gbps": 5432.43,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.016672000288963318,
+          "min_ms": 0.014816000126302242,
+          "device_median_ms": 0.012354879975318908,
+          "host_enqueue_ms": 0.0024677161127328873,
+          "host_bound_ratio": 0.19973614617564828,
+          "device_readings_ms": [
+            0.012361600399017333,
+            0.012348159551620483
+          ]
+        },
+        "ref": {
+          "median_ms": 0.024320000782608986,
+          "min_ms": 0.02348800003528595,
+          "device_median_ms": 0.01655936002731323,
+          "host_enqueue_ms": 0.007649902254343033,
+          "host_bound_ratio": 0.46196847231566807,
+          "device_readings_ms": [
+            0.016558719873428343,
+            0.01656000018119812
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 15715
+      },
+      "performance": {
+        "op_median_ms": 0.016672,
+        "min_ms": 0.014816,
+        "device_median_ms": 0.01235488,
+        "device_readings_ms": [
+          0.0123616,
+          0.01234816
+        ],
+        "host_enqueue_ms": 0.00246772,
+        "host_bound_ratio": 0.2,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.02432,
+        "vs_ref": 1.45873323,
+        "ref_device_ms": 0.01655936,
+        "vs_ref_device": 1.34030926,
+        "ref_device_readings_ms": [
+          0.01655872,
+          0.01656
+        ],
+        "ref_host_enqueue_ms": 0.0076499,
+        "ref_host_bound_ratio": 0.462
+      }
+    },
+    {
+      "op": "rmsnorm_bf16",
+      "label": "prefill_4096x4096",
+      "M": 4096,
+      "N": 4096,
+      "reference": "torch_F_rms_norm",
+      "repeat": 1,
+      "pre_max_abs": 0.03125,
+      "device_window_valid": true,
+      "effective_gbps": 5431.59,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.01532800029963255,
+          "min_ms": 0.014240000396966934,
+          "device_median_ms": 0.012356799840927125,
+          "host_enqueue_ms": 0.0024700630456209183,
+          "host_bound_ratio": 0.19989504381545364,
+          "device_readings_ms": [
+            0.012352639436721801,
+            0.012360960245132446
+          ]
+        },
+        "ref": {
+          "median_ms": 0.02420799992978573,
+          "min_ms": 0.02252800017595291,
+          "device_median_ms": 0.016555199623107912,
+          "host_enqueue_ms": 0.007637497037649155,
+          "host_bound_ratio": 0.4613352427951796,
+          "device_readings_ms": [
+            0.01655359983444214,
+            0.01655679941177368
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 15757
+      },
+      "performance": {
+        "op_median_ms": 0.015328,
+        "min_ms": 0.01424,
+        "device_median_ms": 0.0123568,
+        "device_readings_ms": [
+          0.01235264,
+          0.01236096
+        ],
+        "host_enqueue_ms": 0.00247006,
+        "host_bound_ratio": 0.2,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.024208,
+        "vs_ref": 1.57933191,
+        "ref_device_ms": 0.0165552,
+        "vs_ref_device": 1.33976433,
+        "ref_device_readings_ms": [
+          0.0165536,
+          0.0165568
+        ],
+        "ref_host_enqueue_ms": 0.0076375,
+        "ref_host_bound_ratio": 0.461
+      }
+    },
+    {
+      "op": "rmsnorm_bf16",
+      "label": "prefill_4096x8192",
+      "M": 4096,
+      "N": 8192,
+      "reference": "pytorch_unfused",
+      "repeat": 0,
+      "pre_max_abs": 0.015625,
+      "device_window_valid": true,
+      "effective_gbps": 5664.69,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.026016000658273697,
+          "min_ms": 0.024320000782608986,
+          "device_median_ms": 0.02369663953781128,
+          "host_enqueue_ms": 0.0024729594588279724,
+          "host_bound_ratio": 0.10435907820946604,
+          "device_readings_ms": [
+            0.02371903896331787,
+            0.02367424011230469
+          ]
+        },
+        "ref": {
+          "median_ms": 0.8551200032234192,
+          "min_ms": 0.8494719862937927,
+          "device_median_ms": 0.8585529708862305,
+          "host_enqueue_ms": 0.049882521852850914,
+          "host_bound_ratio": 0.05810069214641504,
+          "device_readings_ms": [
+            0.8583846282958985,
+            0.8587213134765626
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 8353
+      },
+      "performance": {
+        "op_median_ms": 0.026016,
+        "min_ms": 0.02432,
+        "device_median_ms": 0.02369664,
+        "device_readings_ms": [
+          0.02371904,
+          0.02367424
+        ],
+        "host_enqueue_ms": 0.00247296,
+        "host_bound_ratio": 0.104,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.85512,
+        "vs_ref": 32.86900298,
+        "ref_device_ms": 0.85855297,
+        "vs_ref_device": 36.231001,
+        "ref_device_readings_ms": [
+          0.85838463,
+          0.85872131
+        ],
+        "ref_host_enqueue_ms": 0.04988252,
+        "ref_host_bound_ratio": 0.058
+      }
+    },
+    {
+      "op": "rmsnorm_bf16",
+      "label": "prefill_4096x8192",
+      "M": 4096,
+      "N": 8192,
+      "reference": "pytorch_unfused",
+      "repeat": 1,
+      "pre_max_abs": 0.015625,
+      "device_window_valid": true,
+      "effective_gbps": 5666.3,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.025439999997615814,
+          "min_ms": 0.022975999861955643,
+          "device_median_ms": 0.023689919710159303,
+          "host_enqueue_ms": 0.0024884752929210663,
+          "host_bound_ratio": 0.10504363557863373,
+          "device_readings_ms": [
+            0.023680639266967774,
+            0.02369920015335083
+          ]
+        },
+        "ref": {
+          "median_ms": 0.8558080196380615,
+          "min_ms": 0.8500480055809021,
+          "device_median_ms": 0.8585254287719726,
+          "host_enqueue_ms": 0.05026321858167648,
+          "host_bound_ratio": 0.05854598698791317,
+          "device_readings_ms": [
+            0.8585919952392578,
+            0.8584588623046875
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 8353
+      },
+      "performance": {
+        "op_median_ms": 0.02544,
+        "min_ms": 0.022976,
+        "device_median_ms": 0.02368992,
+        "device_readings_ms": [
+          0.02368064,
+          0.0236992
+        ],
+        "host_enqueue_ms": 0.00248848,
+        "host_bound_ratio": 0.105,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.85580802,
+        "vs_ref": 33.64025235,
+        "ref_device_ms": 0.85852543,
+        "vs_ref_device": 36.2401156,
+        "ref_device_readings_ms": [
+          0.858592,
+          0.85845886
+        ],
+        "ref_host_enqueue_ms": 0.05026322,
+        "ref_host_bound_ratio": 0.059
+      }
+    },
+    {
+      "op": "rmsnorm_bf16",
+      "label": "prefill_4096x8192",
+      "M": 4096,
+      "N": 8192,
+      "reference": "torch_F_rms_norm",
+      "repeat": 0,
+      "pre_max_abs": 0.015625,
+      "device_window_valid": true,
+      "effective_gbps": 5658.27,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.025407999753952026,
+          "min_ms": 0.02380800060927868,
+          "device_median_ms": 0.023723520040512085,
+          "host_enqueue_ms": 0.0025048572570085526,
+          "host_bound_ratio": 0.10558539595857057,
+          "device_readings_ms": [
+            0.023700480461120606,
+            0.023746559619903563
+          ]
+        },
+        "ref": {
+          "median_ms": 0.04062400013208389,
+          "min_ms": 0.0395519994199276,
+          "device_median_ms": 0.03303264021873474,
+          "host_enqueue_ms": 0.0075982604175806046,
+          "host_bound_ratio": 0.2300228006985402,
+          "device_readings_ms": [
+            0.033133440017700196,
+            0.032931840419769286
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 8352
+      },
+      "performance": {
+        "op_median_ms": 0.025408,
+        "min_ms": 0.023808,
+        "device_median_ms": 0.02372352,
+        "device_readings_ms": [
+          0.02370048,
+          0.02374656
+        ],
+        "host_enqueue_ms": 0.00250486,
+        "host_bound_ratio": 0.106,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.040624,
+        "vs_ref": 1.59886652,
+        "ref_device_ms": 0.03303264,
+        "vs_ref_device": 1.39240046,
+        "ref_device_readings_ms": [
+          0.03313344,
+          0.03293184
+        ],
+        "ref_host_enqueue_ms": 0.00759826,
+        "ref_host_bound_ratio": 0.23
+      }
+    },
+    {
+      "op": "rmsnorm_bf16",
+      "label": "prefill_4096x8192",
+      "M": 4096,
+      "N": 8192,
+      "reference": "torch_F_rms_norm",
+      "repeat": 1,
+      "pre_max_abs": 0.015625,
+      "device_window_valid": true,
+      "effective_gbps": 5665.68,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.026016000658273697,
+          "min_ms": 0.024351999163627625,
+          "device_median_ms": 0.02369248032569885,
+          "host_enqueue_ms": 0.0024987757205963135,
+          "host_bound_ratio": 0.10546703790594401,
+          "device_readings_ms": [
+            0.023671679496765137,
+            0.02371328115463257
+          ]
+        },
+        "ref": {
+          "median_ms": 0.04064000025391579,
+          "min_ms": 0.03929600119590759,
+          "device_median_ms": 0.033032000064849854,
+          "host_enqueue_ms": 0.007749572396278381,
+          "host_bound_ratio": 0.23460802800508856,
+          "device_readings_ms": [
+            0.03296960115432739,
+            0.033094398975372315
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 8353
+      },
+      "performance": {
+        "op_median_ms": 0.026016,
+        "min_ms": 0.024352,
+        "device_median_ms": 0.02369248,
+        "device_readings_ms": [
+          0.02367168,
+          0.02371328
+        ],
+        "host_enqueue_ms": 0.00249878,
+        "host_bound_ratio": 0.105,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.04064,
+        "vs_ref": 1.56211559,
+        "ref_device_ms": 0.033032,
+        "vs_ref_device": 1.39419764,
+        "ref_device_readings_ms": [
+          0.0329696,
+          0.0330944
+        ],
+        "ref_host_enqueue_ms": 0.00774957,
+        "ref_host_bound_ratio": 0.235
+      }
+    }
+  ],
+  "gemm_correct": [
+    {
+      "M": 128,
+      "N": 128,
+      "K": 64,
+      "dist": "exact_int",
+      "max_abs": 0.0,
+      "max_rel": 0.0
+    },
+    {
+      "M": 256,
+      "N": 256,
+      "K": 128,
+      "dist": "exact_int",
+      "max_abs": 0.0,
+      "max_rel": 0.0
+    },
+    {
+      "M": 512,
+      "N": 512,
+      "K": 256,
+      "dist": "exact_int",
+      "max_abs": 0.0,
+      "max_rel": 0.0
+    },
+    {
+      "M": 2048,
+      "N": 2048,
+      "K": 2048,
+      "dist": "randn_0.05",
+      "max_abs_vs_f32": 0.001953125,
+      "max_abs_vs_cublas": 0.0,
+      "rel_l2_vs_f32": 0.00010426532389828935
+    },
+    {
+      "M": 2048,
+      "N": 2048,
+      "K": 4096,
+      "dist": "randn_0.05",
+      "max_abs_vs_f32": 0.00390625,
+      "max_abs_vs_cublas": 0.00390625,
+      "rel_l2_vs_f32": 0.00014798701158724725
+    },
+    {
+      "M": 4096,
+      "N": 4096,
+      "K": 2048,
+      "dist": "randn_0.05",
+      "max_abs_vs_f32": 0.001953125,
+      "max_abs_vs_cublas": 0.0,
+      "rel_l2_vs_f32": 0.00010186540021095425
+    }
+  ],
+  "gemm_timings": [
+    {
+      "op": "gemm_bf16",
+      "label": "gemm_2048x2048x2048",
+      "M": 2048,
+      "N": 2048,
+      "K": 2048,
+      "reference": "torch_mm_cublas",
+      "repeat": 0,
+      "pre_max_abs_vs_cublas": 0.0,
+      "device_window_valid": true,
+      "kernel_tflops": 209.53,
+      "ref_tflops": 288.05,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.08444800227880478,
+          "min_ms": 0.08361600339412689,
+          "device_median_ms": 0.0819916820526123,
+          "host_enqueue_ms": 0.0023821834474802017,
+          "host_bound_ratio": 0.029053964839404145,
+          "device_readings_ms": [
+            0.08197888374328613,
+            0.08200448036193847
+          ]
+        },
+        "ref": {
+          "median_ms": 0.06825599819421768,
+          "min_ms": 0.06694400310516357,
+          "device_median_ms": 0.05964224100112915,
+          "host_enqueue_ms": 0.006727483123540878,
+          "host_bound_ratio": 0.11279728948168653,
+          "device_readings_ms": [
+            0.05964992046356201,
+            0.05963456153869629
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 2431
+      },
+      "performance": {
+        "op_median_ms": 0.084448,
+        "min_ms": 0.083616,
+        "device_median_ms": 0.08199168,
+        "device_readings_ms": [
+          0.08197888,
+          0.08200448
+        ],
+        "host_enqueue_ms": 0.00238218,
+        "host_bound_ratio": 0.029,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.068256,
+        "vs_ref": 0.80826066,
+        "ref_device_ms": 0.05964224,
+        "vs_ref_device": 0.72741819,
+        "ref_device_readings_ms": [
+          0.05964992,
+          0.05963456
+        ],
+        "ref_host_enqueue_ms": 0.00672748,
+        "ref_host_bound_ratio": 0.113
+      }
+    },
+    {
+      "op": "gemm_bf16",
+      "label": "gemm_2048x2048x2048",
+      "M": 2048,
+      "N": 2048,
+      "K": 2048,
+      "reference": "torch_mm_cublas",
+      "repeat": 1,
+      "pre_max_abs_vs_cublas": 0.0,
+      "device_window_valid": true,
+      "kernel_tflops": 209.56,
+      "ref_tflops": 288.07,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.08420800045132637,
+          "min_ms": 0.08348800241947174,
+          "device_median_ms": 0.08197887897491456,
+          "host_enqueue_ms": 0.0024626776576042175,
+          "host_bound_ratio": 0.03004039196922654,
+          "device_readings_ms": [
+            0.081976957321167,
+            0.08198080062866211
+          ]
+        },
+        "ref": {
+          "median_ms": 0.06825599819421768,
+          "min_ms": 0.06719999760389328,
+          "device_median_ms": 0.05963840007781983,
+          "host_enqueue_ms": 0.006709219887852669,
+          "host_bound_ratio": 0.11249832120073759,
+          "device_readings_ms": [
+            0.05964928150177002,
+            0.05962751865386963
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 2431
+      },
+      "performance": {
+        "op_median_ms": 0.084208,
+        "min_ms": 0.083488,
+        "device_median_ms": 0.08197888,
+        "device_readings_ms": [
+          0.08197696,
+          0.0819808
+        ],
+        "host_enqueue_ms": 0.00246268,
+        "host_bound_ratio": 0.03,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.068256,
+        "vs_ref": 0.81056429,
+        "ref_device_ms": 0.0596384,
+        "vs_ref_device": 0.72748494,
+        "ref_device_readings_ms": [
+          0.05964928,
+          0.05962752
+        ],
+        "ref_host_enqueue_ms": 0.00670922,
+        "ref_host_bound_ratio": 0.112
+      }
+    },
+    {
+      "op": "gemm_bf16",
+      "label": "gemm_2048x2048x2048",
+      "M": 2048,
+      "N": 2048,
+      "K": 2048,
+      "reference": "torch_mm_cublas",
+      "repeat": 2,
+      "pre_max_abs_vs_cublas": 0.0,
+      "device_window_valid": true,
+      "kernel_tflops": 209.58,
+      "ref_tflops": 288.09,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.08393599838018417,
+          "min_ms": 0.0835840031504631,
+          "device_median_ms": 0.08197472095489503,
+          "host_enqueue_ms": 0.002367282286286354,
+          "host_bound_ratio": 0.02887819877531397,
+          "device_readings_ms": [
+            0.08197312355041504,
+            0.081976318359375
+          ]
+        },
+        "ref": {
+          "median_ms": 0.0682239979505539,
+          "min_ms": 0.06732799857854843,
+          "device_median_ms": 0.05963359832763672,
+          "host_enqueue_ms": 0.006677480414509773,
+          "host_bound_ratio": 0.11197513820686464,
+          "device_readings_ms": [
+            0.05963647842407226,
+            0.05963071823120117
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 2432
+      },
+      "performance": {
+        "op_median_ms": 0.083936,
+        "min_ms": 0.083584,
+        "device_median_ms": 0.08197472,
+        "device_readings_ms": [
+          0.08197312,
+          0.08197632
+        ],
+        "host_enqueue_ms": 0.00236728,
+        "host_bound_ratio": 0.029,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.068224,
+        "vs_ref": 0.81280975,
+        "ref_device_ms": 0.0596336,
+        "vs_ref_device": 0.72746327,
+        "ref_device_readings_ms": [
+          0.05963648,
+          0.05963072
+        ],
+        "ref_host_enqueue_ms": 0.00667748,
+        "ref_host_bound_ratio": 0.112
+      }
+    },
+    {
+      "op": "gemm_bf16",
+      "label": "gemm_2048x2048x4096",
+      "M": 2048,
+      "N": 2048,
+      "K": 4096,
+      "reference": "torch_mm_cublas",
+      "repeat": 0,
+      "pre_max_abs_vs_cublas": 0.00390625,
+      "device_window_valid": true,
+      "kernel_tflops": 223.81,
+      "ref_tflops": 327.92,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.1557759940624237,
+          "min_ms": 0.1552640050649643,
+          "device_median_ms": 0.15351903915405274,
+          "host_enqueue_ms": 0.0023773033171892166,
+          "host_bound_ratio": 0.015485397318072377,
+          "device_readings_ms": [
+            0.15350912094116212,
+            0.15352895736694336
+          ]
+        },
+        "ref": {
+          "median_ms": 0.11355200037360191,
+          "min_ms": 0.11244799941778183,
+          "device_median_ms": 0.10478047847747803,
+          "host_enqueue_ms": 0.008263839408755302,
+          "host_bound_ratio": 0.0788681205586551,
+          "device_readings_ms": [
+            0.10475775718688965,
+            0.1048031997680664
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 1301
+      },
+      "performance": {
+        "op_median_ms": 0.15577599,
+        "min_ms": 0.15526401,
+        "device_median_ms": 0.15351904,
+        "device_readings_ms": [
+          0.15350912,
+          0.15352896
+        ],
+        "host_enqueue_ms": 0.0023773,
+        "host_bound_ratio": 0.015,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.113552,
+        "vs_ref": 0.72894416,
+        "ref_device_ms": 0.10478048,
+        "vs_ref_device": 0.68252432,
+        "ref_device_readings_ms": [
+          0.10475776,
+          0.1048032
+        ],
+        "ref_host_enqueue_ms": 0.00826384,
+        "ref_host_bound_ratio": 0.079
+      }
+    },
+    {
+      "op": "gemm_bf16",
+      "label": "gemm_2048x2048x4096",
+      "M": 2048,
+      "N": 2048,
+      "K": 4096,
+      "reference": "torch_mm_cublas",
+      "repeat": 1,
+      "pre_max_abs_vs_cublas": 0.00390625,
+      "device_window_valid": true,
+      "kernel_tflops": 223.85,
+      "ref_tflops": 327.98,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.15572799742221832,
+          "min_ms": 0.1552319973707199,
+          "device_median_ms": 0.15349247932434082,
+          "host_enqueue_ms": 0.002374853938817978,
+          "host_bound_ratio": 0.015472119215689637,
+          "device_readings_ms": [
+            0.15349247932434082,
+            0.15349247932434082
+          ]
+        },
+        "ref": {
+          "median_ms": 0.11337599903345108,
+          "min_ms": 0.11238399893045425,
+          "device_median_ms": 0.10476160049438477,
+          "host_enqueue_ms": 0.008156727999448776,
+          "host_bound_ratio": 0.07785990249247841,
+          "device_readings_ms": [
+            0.10476415634155273,
+            0.1047590446472168
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 1302
+      },
+      "performance": {
+        "op_median_ms": 0.155728,
+        "min_ms": 0.155232,
+        "device_median_ms": 0.15349248,
+        "device_readings_ms": [
+          0.15349248,
+          0.15349248
+        ],
+        "host_enqueue_ms": 0.00237485,
+        "host_bound_ratio": 0.015,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.113376,
+        "vs_ref": 0.72803864,
+        "ref_device_ms": 0.1047616,
+        "vs_ref_device": 0.68251944,
+        "ref_device_readings_ms": [
+          0.10476416,
+          0.10475904
+        ],
+        "ref_host_enqueue_ms": 0.00815673,
+        "ref_host_bound_ratio": 0.078
+      }
+    },
+    {
+      "op": "gemm_bf16",
+      "label": "gemm_2048x2048x4096",
+      "M": 2048,
+      "N": 2048,
+      "K": 4096,
+      "reference": "torch_mm_cublas",
+      "repeat": 2,
+      "pre_max_abs_vs_cublas": 0.00390625,
+      "device_window_valid": true,
+      "kernel_tflops": 223.92,
+      "ref_tflops": 327.91,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.15568000078201294,
+          "min_ms": 0.15433600544929504,
+          "device_median_ms": 0.1534448003768921,
+          "host_enqueue_ms": 0.0025245361030101776,
+          "host_bound_ratio": 0.016452405665160343,
+          "device_readings_ms": [
+            0.15343999862670898,
+            0.1534496021270752
+          ]
+        },
+        "ref": {
+          "median_ms": 0.1138399988412857,
+          "min_ms": 0.11247999966144562,
+          "device_median_ms": 0.10478432178497316,
+          "host_enqueue_ms": 0.00822792761027813,
+          "host_bound_ratio": 0.07852250670823233,
+          "device_readings_ms": [
+            0.10477184295654297,
+            0.10479680061340332
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 1302
+      },
+      "performance": {
+        "op_median_ms": 0.15568,
+        "min_ms": 0.15433601,
+        "device_median_ms": 0.1534448,
+        "device_readings_ms": [
+          0.15344,
+          0.1534496
+        ],
+        "host_enqueue_ms": 0.00252454,
+        "host_bound_ratio": 0.016,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.11384,
+        "vs_ref": 0.73124357,
+        "ref_device_ms": 0.10478432,
+        "vs_ref_device": 0.68287959,
+        "ref_device_readings_ms": [
+          0.10477184,
+          0.1047968
+        ],
+        "ref_host_enqueue_ms": 0.00822793,
+        "ref_host_bound_ratio": 0.079
+      }
+    },
+    {
+      "op": "gemm_bf16",
+      "label": "gemm_4096x4096x2048",
+      "M": 4096,
+      "N": 4096,
+      "K": 2048,
+      "reference": "torch_mm_cublas",
+      "repeat": 0,
+      "pre_max_abs_vs_cublas": 0.0,
+      "device_window_valid": true,
+      "kernel_tflops": 291.61,
+      "ref_tflops": 380.41,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.24038399755954742,
+          "min_ms": 0.23900799453258514,
+          "device_median_ms": 0.2356534481048584,
+          "host_enqueue_ms": 0.0023739412426948547,
+          "host_bound_ratio": 0.010073865932309743,
+          "device_readings_ms": [
+            0.23565696716308593,
+            0.23564992904663085
+          ]
+        },
+        "ref": {
+          "median_ms": 0.1931840032339096,
+          "min_ms": 0.1908479928970337,
+          "device_median_ms": 0.18064544677734373,
+          "host_enqueue_ms": 0.00672253780066967,
+          "host_bound_ratio": 0.03721398972737795,
+          "device_readings_ms": [
+            0.18066688537597655,
+            0.18062400817871094
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 848
+      },
+      "performance": {
+        "op_median_ms": 0.240384,
+        "min_ms": 0.23900799,
+        "device_median_ms": 0.23565345,
+        "device_readings_ms": [
+          0.23565697,
+          0.23564993
+        ],
+        "host_enqueue_ms": 0.00237394,
+        "host_bound_ratio": 0.01,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.193184,
+        "vs_ref": 0.80364752,
+        "ref_device_ms": 0.18064545,
+        "vs_ref_device": 0.76657247,
+        "ref_device_readings_ms": [
+          0.18066689,
+          0.18062401
+        ],
+        "ref_host_enqueue_ms": 0.00672254,
+        "ref_host_bound_ratio": 0.037
+      }
+    },
+    {
+      "op": "gemm_bf16",
+      "label": "gemm_4096x4096x2048",
+      "M": 4096,
+      "N": 4096,
+      "K": 2048,
+      "reference": "torch_mm_cublas",
+      "repeat": 1,
+      "pre_max_abs_vs_cublas": 0.0,
+      "device_window_valid": true,
+      "kernel_tflops": 291.64,
+      "ref_tflops": 380.46,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.2404320016503334,
+          "min_ms": 0.23942400515079498,
+          "device_median_ms": 0.23563199996948242,
+          "host_enqueue_ms": 0.0023973174393177032,
+          "host_bound_ratio": 0.01017398926982833,
+          "device_readings_ms": [
+            0.23564607620239258,
+            0.23561792373657225
+          ]
+        },
+        "ref": {
+          "median_ms": 0.1931840032339096,
+          "min_ms": 0.1908479928970337,
+          "device_median_ms": 0.18062272071838378,
+          "host_enqueue_ms": 0.006659319624304771,
+          "host_bound_ratio": 0.036868670773083895,
+          "device_readings_ms": [
+            0.18061183929443358,
+            0.18063360214233398
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 848
+      },
+      "performance": {
+        "op_median_ms": 0.240432,
+        "min_ms": 0.23942401,
+        "device_median_ms": 0.235632,
+        "device_readings_ms": [
+          0.23564608,
+          0.23561792
+        ],
+        "host_enqueue_ms": 0.00239732,
+        "host_bound_ratio": 0.01,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.193184,
+        "vs_ref": 0.80348706,
+        "ref_device_ms": 0.18062272,
+        "vs_ref_device": 0.7665458,
+        "ref_device_readings_ms": [
+          0.18061184,
+          0.1806336
+        ],
+        "ref_host_enqueue_ms": 0.00665932,
+        "ref_host_bound_ratio": 0.037
+      }
+    },
+    {
+      "op": "gemm_bf16",
+      "label": "gemm_4096x4096x2048",
+      "M": 4096,
+      "N": 4096,
+      "K": 2048,
+      "reference": "torch_mm_cublas",
+      "repeat": 2,
+      "pre_max_abs_vs_cublas": 0.0,
+      "device_window_valid": true,
+      "kernel_tflops": 291.66,
+      "ref_tflops": 380.4,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.23983999341726303,
+          "min_ms": 0.23923200368881226,
+          "device_median_ms": 0.23561504364013672,
+          "host_enqueue_ms": 0.002373103052377701,
+          "host_bound_ratio": 0.010071950482084776,
+          "device_readings_ms": [
+            0.2356153678894043,
+            0.23561471939086914
+          ]
+        },
+        "ref": {
+          "median_ms": 0.19315199553966522,
+          "min_ms": 0.19123199582099915,
+          "device_median_ms": 0.1806502342224121,
+          "host_enqueue_ms": 0.006664842367172241,
+          "host_bound_ratio": 0.03689362704598906,
+          "device_readings_ms": [
+            0.1806502342224121,
+            0.1806502342224121
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 848
+      },
+      "performance": {
+        "op_median_ms": 0.23983999,
+        "min_ms": 0.239232,
+        "device_median_ms": 0.23561504,
+        "device_readings_ms": [
+          0.23561537,
+          0.23561472
+        ],
+        "host_enqueue_ms": 0.0023731,
+        "host_bound_ratio": 0.01,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.193152,
+        "vs_ref": 0.80533689,
+        "ref_device_ms": 0.18065023,
+        "vs_ref_device": 0.76671774,
+        "ref_device_readings_ms": [
+          0.18065023,
+          0.18065023
+        ],
+        "ref_host_enqueue_ms": 0.00666484,
+        "ref_host_bound_ratio": 0.037
+      }
+    }
+  ],
+  "exact_gemm_max_diff": 0.0,
+  "max_rmsnorm_abs": 0.015625,
+  "max_gemm_randn_abs": 0.00390625,
+  "timing_sha256": "7496d5996f0c5cdb5a4afc2fe8e33a61f4d101df5ad4c2d82ed71cc9e56bd4a5",
+  "builder_sha256": "f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228"
+}

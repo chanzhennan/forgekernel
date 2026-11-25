@@ -1,0 +1,12 @@
+Wed Nov 25 07:55:39 AM UTC 2026
+index, uuid, utilization.gpu [%], memory.used [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu
+0, GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 0 %, 75467 MiB, 2302 MHz, 12481 MHz, 33
+pid, process_name, used_gpu_memory [MiB]
+9639, sgl_diffusion::scheduler_U0, 75444 MiB
+9640, sgl_diffusion::scheduler_U1, 75444 MiB
+9641, sgl_diffusion::scheduler_U2, 75444 MiB
+9642, sgl_diffusion::scheduler_U3, 75444 MiB
+9643, sgl_diffusion::scheduler_U4, 75444 MiB
+9644, sgl_diffusion::scheduler_U5, 75444 MiB
+9645, sgl_diffusion::scheduler_U6, 75444 MiB
+9646, sgl_diffusion::scheduler_U7, 75444 MiB
