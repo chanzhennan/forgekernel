@@ -139,9 +139,26 @@
 
    - 状态：**已实现并通过全部单测与性能验收，待主代理审核后在 `aiak_sglang` 统一 commit**。
 
-5. **Op-02B：`mhc_post_tilelang` + `sm120_tf32_hc_prenorm_gemm` 后续融合**
-   - 框架入口：`kernels/ops/layernorm/mhc.py:1198/:1054`、`srt/layers/fused_hc_boundary.py:28`
-   - 状态：待启动。
+5. **Op-02B：SM120 256-bit 零共享内存 `mhc_post` CUDA JIT（替换 `mhc_post_tilelang`，暂存待合入）**
+   - 框架入口：`python/sglang/kernels/ops/layernorm/mhc.py:1247`（`mhc_post`，默认通过 `SGLANG_MHC_JIT_POST=True` 启用，不满足或置 0 时回退 `mhc_post_tilelang`）
+   - 暂存位置（保持 `aiak_sglang` 干净 `ahead 1` commit `73aac70f16`）：[`probes/pro6000/ops/wip-mhc-post/`](../../probes/pro6000/ops/wip-mhc-post/)（含 `mhc_post_jit.cuh`、`mhc_post_jit.py`、`test_mhc_post_jit.py`、`mhc_post_wiring.patch`）
+   - 架构设计（应用 `gmem_256bit_ldg_stg.md` & `mufu_f2fp_ffma2_issue_overlap.md`）：特化 `hc=4, H%16==0`，2D Grid `(ceil_div(H/16, 128), N)`，零 shared memory 搬运；每线程 5 次 `LDG.E.ENL2.256` 读入 `x` 和 4 路 `residual`、显式 `__fmaf_rn(..., __fmaf_rn(p, x, __fmul_rn(a0, r0)))` 锁定与 TileLang 逐 bit 一致的累加顺序、32 次 `F2FP` (`cvt.rn.bf16x2.f32`) 打包、4 次 `STG.E.ENL2.256` 直接写出。
+   - 验证（`yanghanshuo-dev` 隔离副本 `/ssd1/zhennanc/aiak_sglang_cr5_mhc_post_fix`，`CUDA_VISIBLE_DEVICES=0`）：
+     - 单测：`test_mhc_post_jit.py` + 既有 `test_mhc_kernels.py`（含 `atol=0, rtol=0` 的 `test_mhc_fused_post_pre_matches_unfused`）**60 passed, 0 failed**，与 `mhc_post_tilelang` 逐 bit 100% 一致；
+     - 资源与 SASS（`cuobjdump -res-usage` / `--dump-sass`）：`REG:72, STACK:0, SHARED:0, LOCAL:0, 0 LDL/STL`，`LDG.256=5, STG.256=4, F2FP=32`；
+     - 冷 GDDR7 DRAM 轮换 ABBA 配对性能（`H=5120, hc=4`，工作集 `336–1511 MB > 128 MB L2`，3 次独立 ABBA 中位数，峰值参考 `1792 GB/s ≈ 1.79 TB/s`）：
+
+| `N` | 轮换工作集 | 原 `mhc_post_tilelang` (μs / GB/s) | SM120 JIT (μs / GB/s / 峰值占比) | 加速比 | 3 次 ABBA 波动范围 (μs) |
+|---|---|---|---|---|---|
+| 64 | 336.5 MB (57 槽) | 20.94 / 281.9 | **5.70 / 1035.8 (57.8%)** | **3.674x** | TL `[20.33,21.65]` vs JIT `[5.51,5.85]` |
+| 384 | 354.2 MB (10 槽) | 25.25 / 1402.7 | **23.98 / 1477.2 (82.4%)** | **1.053x** | TL `[24.82,25.27]` vs JIT `[23.91,24.05]` |
+| 512 | 377.8 MB (8 槽) | 32.23 / 1465.1 | **31.70 / 1489.8 (83.1%)** | **1.017x** | TL `[32.21,32.52]` vs JIT `[31.68,31.71]` |
+| 1024 | 377.8 MB (4 槽) | 64.92 / 1454.9 | **64.14 / 1472.7 (82.2%)** | **1.012x** | TL `[64.78,65.10]` vs JIT `[63.98,64.15]` |
+| 4096 | 755.6 MB (2 槽) | 259.18 / 1457.7 | **257.28 / 1468.5 (81.9%)** | **1.007x** | TL `[259.07,259.69]` vs JIT `[257.04,257.31]` |
+| 8192 | 1511.3 MB (2 槽) | 517.65 / 1459.7 | **515.73 / 1465.2 (81.8%)** | **1.004x** | TL `[517.47,517.71]` vs JIT `[514.91,515.86]` |
+
+   - 观察：小 batch（`N=64`）因 2D Grid 铺满 188 SM 且消除 smem staging，加速达 **`3.67x`**（`20.94 → 5.70 μs`）；大 batch（`N >= 512`）两者均已贴近 GDDR7 有效带宽上限，SM120 JIT 稳定达 **`1465–1490 GB/s`（`81.8%–83.1%` 物理峰值）**，稳赢 `mhc_post_tilelang` 约 `0.4%–1.7%` 且 0 shared memory。
+   - 状态：**已修复并通过全量 60 项单测与冷 DRAM 验收（暂存于 `wip-mhc-post/`，待当前 CR `73aac70f16` 合入后再合入 `aiak_sglang`）**。
 
 6. **Op-03：MoE PrefixSum + `expandInputRows` + `computeStridesTma` 5-kernel 融合**
    - 框架入口：`srt/layers/moe/moe_runner/flashinfer_cutlass.py:115/:316/:348`

@@ -1,0 +1,33 @@
+diff --git a/python/sglang/kernels/ops/layernorm/mhc.py b/python/sglang/kernels/ops/layernorm/mhc.py
+index 08da23b50a..cfe1d7f400 100644
+--- a/python/sglang/kernels/ops/layernorm/mhc.py
++++ b/python/sglang/kernels/ops/layernorm/mhc.py
+@@ -1255,6 +1255,14 @@ def mhc_post(
+         residual = strict_contiguous(residual)
+         post_layer_mix = strict_contiguous(post_layer_mix)
+         comb_res_mix = strict_contiguous(comb_res_mix)
++    if envs.SGLANG_MHC_JIT_POST.get():
++        from sglang.kernels.ops.layernorm.mhc_post_jit import (
++            is_jit_mhc_post_supported,
++            mhc_post_jit,
++        )
++
++        if is_jit_mhc_post_supported(x, residual, post_layer_mix, comb_res_mix):
++            return mhc_post_jit(x, residual, post_layer_mix, comb_res_mix)
+     out = torch.empty_like(residual)
+     mhc_post_tilelang(
+         comb_res_mix,
+diff --git a/python/sglang/srt/environ.py b/python/sglang/srt/environ.py
+index 1dc5888c8a..405de1f301 100644
+--- a/python/sglang/srt/environ.py
++++ b/python/sglang/srt/environ.py
+@@ -1727,6 +1727,9 @@ class Envs:
+     # JIT CUDA register-resident split-K reduction + Sinkhorn for MHC (hc=4);
+     # falls back to Triton when unsupported or set to 0.
+     SGLANG_MHC_JIT_SINKHORN = EnvBool(True)
++    # Zero-smem 256-bit JIT CUDA kernel for mhc_post (hc=4, H%16==0);
++    # falls back to TileLang when unsupported or set to 0.
++    SGLANG_MHC_JIT_POST = EnvBool(True)
+     # Opt-in perf path for --dsa-prefill-backend flashmla_sparse_q8: fuse the
+     # absorbed q bmm with the nope/rope concat + fp8 cast so q is written
+     # directly in fp8 ("born fp8") and the standalone concat-cast kernel

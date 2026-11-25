@@ -27,3 +27,8 @@
 ### R006：Op-02A 单测对 20 轮 Sinkhorn 行和收敛容差假设过严
 - **现象**：`test_hc_mix_reduce_sinkhorn.py` 首轮中 JIT 与 Triton 逐元素 `max_abs <= 1e-5` 全通过，但测试里额外断言 `(row_sums - 1.0).abs().max() < 1e-3` 失败（部分随机矩阵 20 轮有限迭代后行和与 1.0 差约 `0.038`，与原 Triton 行为一致）。
 - **修复**：改为验证最终列归一化 `(col_sums - 1.0).abs().max() < 1e-4` 以及行和与原 Triton 参考严格一致 `(row_sums - ref_row_sums).abs().max() <= 4e-5`，复测 `test_hc_mix_reduce_sinkhorn.py` + `test_mhc_kernels.py` 共 **108 passed**。
+
+### R007：Op-02B `mhc_post_jit.cuh` 与 `test_mhc_fused_post_pre_matches_unfused`（`atol=0, rtol=0`）存在 1-ULP 差异
+- **现象**：在 `yanghanshuo-dev` 上测试 `mhc_post_jit.cuh` 时，`test_mhc_kernels.py::test_mhc_fused_post_pre_matches_unfused`（断言 `residual_out` 与 `residual_ref` `atol=0, rtol=0` 位级相等）出现 20 项失败（如 `N=32, H=4096` 下 `8 / 524288` 个元素差 1 ULP）。
+- **根因**：TileLang 生成的 `mhc_post_tilelang`（以及小 batch `mhc_fused_post_pre_fma_tilelang`）虽然源码写为 `x_local = c * d; x_local += a[0] * b[0];`，但 `nvcc` 将第一项合并为 `fma(p, x, a0 * r0)`（即先算 `a0 * r0` 再与 `p * x` 做 FMA），而 `mhc_post_jit.cuh` 原先写的是 `fmaf(a0, r0, p * x)`（先算 `p * x` 再与 `a0 * r0` 做 FMA），在极少数处于 BF16 舍入中点附近的样本上差 1 ULP。
+- **修复**：在 [`wip-mhc-post/mhc_post_jit.cuh`](probes/pro6000/ops/wip-mhc-post/mhc_post_jit.cuh) 中改为显式 `__fmaf_rn(a3, r3, __fmaf_rn(a2, r2, __fmaf_rn(a1, r1, __fmaf_rn(p, x, __fmul_rn(a0, r0)))))` 锁定与 TileLang 完全一致的 FMA 收缩顺序（不受 `--use_fast_math` 重排影响）；在隔离目录 `/ssd1/zhennanc/aiak_sglang_cr5_mhc_post_fix` 复测 `test_mhc_post_jit.py` + `test_mhc_kernels.py` **60 passed (0 failed)**，与 TileLang 逐 bit 100% 一致。
