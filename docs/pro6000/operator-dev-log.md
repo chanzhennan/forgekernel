@@ -183,6 +183,39 @@
 
    - 状态：**全 `T` 区间（`T=64..8192`）均显著快于分离 4 步路径（`1.34x–1.67x`）与原版融合路径（`1.02x–2.50x`），精度全部达标；暂存于 `wip-fused-hc-boundary/`，待当前 CR 合入后再落入 `aiak_sglang`**。
 
-7. **Op-03：MoE PrefixSum + `expandInputRows` + `computeStridesTma` 5-kernel 融合**
-   - 框架入口：`srt/layers/moe/moe_runner/flashinfer_cutlass.py:115/:316/:348`（底层在第三方 `flashinfer` 包内）
-   - 状态：已评估，需在 FlashInfer 仓库修改，不适合仅在 `aiak_sglang` 单仓 CR 落地。
+7. **Op-03：FlashInfer `cutlass_fused_moe` 5-kernel Prologue 融合实测评估**
+   - 框架入口：`srt/layers/moe/moe_runner/flashinfer_cutlass.py:115/:316/:348` → FlashInfer `0.6.18` JIT 源码 `csrc/fused_moe/cutlass_backend/cutlass_fused_moe_kernels.cuh`（`:664` `blockExpertPrefixSumKernel`、`:750/:797` `globalExpertPrefixSum[Large]Kernel`、`:876` `mergeExpertPrefixSumKernel`、`:1574` `expandInputRowsKernel`、`:1392` `computeStridesTmaWarpSpecializedKernel`）。
+   - 实验与日志（未改动 `aiak_sglang` 及 Pod 系统 `flashinfer`）：[`probes/pro6000/ops/wip-flashinfer-moe/`](../../probes/pro6000/ops/wip-flashinfer-moe/)（`profile_baseline_moe.py`、`moe_prologue_fused.cu`、`run_moe_prologue_fused.py`、`logs/baseline_profile.log`、`logs/proto_execution.log`、`logs/proto_results.json`）。
+   - **(1) 端到端 `cutlass_fused_moe` 基线剖析（`yanghanshuo-dev`, PRO 6000 SM120, `top_k=8, H=5120, inter=1536`, BF16）**：
+
+| `(E, T)` | `cutlass_fused_moe` 总耗时 (μs) | 5-kernel Prologue 总计 (μs / 占比) | 各 kernel 拆分 (μs) |
+|---|---|---|---|
+| `(64, 64)` | 2095.59 | 9.70 (0.5%) | `fusedBuildExpertMaps=6.09`, `expandInputRows=3.62` |
+| `(64, 512)` | 2457.59 | 26.12 (1.1%) | `block=6.99`, `global=1.63`, `merge=1.69`, `expand=15.81` |
+| `(64, 2048)` | 4835.11 | 104.12 (2.2%) | `block=7.96`, `global=1.64`, `merge=1.64`, `expand=92.88` |
+| `(64, 4096)` | 9313.68 | 274.55 (2.9%) | `block=8.58`, `global=1.74`, `merge=2.04`, `expand=262.19` |
+| `(256, 64)` | 6893.56 | 11.53 (0.2%) | `fusedBuildExpertMaps=7.81`, `expandInputRows=3.72` |
+| `(256, 512)` | 8319.51 | 26.43 (0.3%) | `block=7.57`, `global=1.65`, `merge=1.68`, `expand=15.52` |
+| `(256, 2048)` | 9528.53 | 112.13 (1.2%) | `block=12.34`, `global=1.72`, `merge=3.37`, `expand=94.71` |
+| `(256, 4096)` | 10923.43 | 288.83 (2.6%) | `block=18.96`, `global=1.94`, `merge=5.57`, `expand=262.36` |
+
+   - **(2) 独立 SM120 融合原型实测（`moe_prologue_fused.cu`，30 组配置全部 8 项输出逐 bit 一致 `max_diff=0.0`，3 次 ABBA 中位数，μs）**：
+     - `fused_3k`：合并 `globalExpertPrefixSum + computeStridesTma` 与 `mergeExpertPrefixSum + 256-bit expandInputRows`（5 核 → 3 核）；
+     - `fused_4k_256`：合并 `globalExpertPrefixSum + computeStridesTma` + 独立 256-bit `expandInputRows`（5 核 → 4 核）。
+
+| `(E, T)` | 基线 5-kernel (μs) | `fused_3k` (μs / 倍率) | `fused_4k_256` (μs / 倍率) |
+|---|---|---|---|
+| `(32, 64)` | 12.67 | 23.17 (0.55x) | 13.30 (0.95x) |
+| `(32, 1024)` | 42.63 | 65.06 (0.66x) | 41.32 (1.03x) |
+| `(32, 4096)` | 286.68 | 292.19 (0.98x) | 283.70 (1.01x) |
+| `(64, 1024)` | 41.44 | 51.50 (0.81x) | 41.09 (1.01x) |
+| `(64, 4096)` | 289.22 | 289.09 (1.00x) | 283.29 (1.02x) |
+| `(256, 1024)` | 43.56 | 50.36 (0.86x) | 43.23 (1.00x) |
+| `(256, 4096)` | 298.94 | 298.63 (1.00x) | 293.72 (1.02x) |
+
+   - **结论与负结果记录**：
+     1. FlashInfer 在 `T <= 256` 已内置单核 `fusedBuildExpertMapsSortFirstToken`（仅 6–8 μs）；在 `T >= 512` 走 3 步 prefix sum，但 3 步总计仅 `10–26 μs`（占整次 MoE 不到 **0.3%–1.1%**），真正的大头是 `expandInputRows`（`T=4096` 时 `262 μs`）；
+     2. 强行将 `mergeExpertPrefixSum` 与 `expandInputRows` 融合成 `fused_3k`（按 `[E, num_blocks_per_seq]` 起 grid）在 `T=64..1024` 反慢 **`0.55x–0.88x`**，根因是每个 `(expert, block)` 分配的行数负载不均且 CTA 并行度远低于独立 `expandInputRows`（1 CTA/row）；
+     3. 仅合并 `global + computeStridesTma` 并把 `expandInputRows` 升级为 256-bit（`fused_4k_256`）在 `T=4096` 也仅省 **`3–6 μs`（1.01x–1.02x，占整次 MoE 约 0.05%）**，因为 `expandInputRows` 在 `T=4096` 时需搬运 `32768 × 10KB ≈ 335 MB` 已被 GDDR7 带宽打满；
+     4. 因此 **Op-03 收益极微且需改动第三方 FlashInfer 仓库，投入产出比低，实测证伪后不建议强推合入**。
+   - 状态：**已完成实测与融合原型验证（负结果证伪，不建议改 FlashInfer）**。

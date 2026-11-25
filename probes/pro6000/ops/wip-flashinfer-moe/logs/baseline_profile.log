@@ -1,0 +1,24 @@
+USDT:2026-11-26 01:08:50 24932:24932 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 01:08:50 24932:24932 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 01:08:50 24932:24932 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 01:08:50 24932:24932 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 01:08:50 24932:24932 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 01:08:50 24932:24932 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 01:08:51 24932:24932 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 01:08:51 24932:24932 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 01:08:51 24932:24932 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 01:08:51 24932:24932 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 01:08:51 24932:24932 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 01:08:51 24932:24932 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 01:08:51 24932:24932 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 01:08:51 24932:24932 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 01:08:51 24932:24932 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 01:08:51 24932:24932 SyncActivityProfilerHandler.cpp:59] profiler_stop
+E= 64 T=  64 total= 2095.59us prologue=   9.70us (  0.5%) | fusedBuildExpertMaps=6.09us expandInputRows=3.62us
+E= 64 T= 512 total= 2457.59us prologue=  26.12us (  1.1%) | blockExpertPrefixSum=6.99us globalExpertPrefixSum=1.63us mergeExpertPrefixSum=1.69us expandInputRows=15.81us
+E= 64 T=2048 total= 4835.11us prologue= 104.12us (  2.2%) | blockExpertPrefixSum=7.96us globalExpertPrefixSum=1.64us mergeExpertPrefixSum=1.64us expandInputRows=92.88us
+E= 64 T=4096 total= 9313.68us prologue= 274.55us (  2.9%) | blockExpertPrefixSum=8.58us globalExpertPrefixSum=1.74us mergeExpertPrefixSum=2.04us expandInputRows=262.19us
+E=256 T=  64 total= 6893.56us prologue=  11.53us (  0.2%) | fusedBuildExpertMaps=7.81us expandInputRows=3.72us
+E=256 T= 512 total= 8319.51us prologue=  26.43us (  0.3%) | blockExpertPrefixSum=7.57us globalExpertPrefixSum=1.65us mergeExpertPrefixSum=1.68us expandInputRows=15.52us
+E=256 T=2048 total= 9528.53us prologue= 112.13us (  1.2%) | blockExpertPrefixSum=12.34us globalExpertPrefixSum=1.72us mergeExpertPrefixSum=3.37us expandInputRows=94.71us
+E=256 T=4096 total=10923.43us prologue= 288.83us (  2.6%) | blockExpertPrefixSum=18.96us globalExpertPrefixSum=1.94us mergeExpertPrefixSum=5.57us expandInputRows=262.36us
