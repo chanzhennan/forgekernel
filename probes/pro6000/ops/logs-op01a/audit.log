@@ -1,0 +1,15 @@
+PARSER_VERDICT ProbeVerdict(passed=True, max_diff=0.0, numeric=True, found=True, reason='', contracts=(ProbeContract(index=1, verdict='PASS', raw='0.0', note='fp8-gather-index-k cases=36 tokens=304896'),), reading=None)
+FUNC _ZN54_GLOBAL__N__52425bfd_21_fp8_gather_index_k_cu_5185e9af26gather_index_k_scale_256_kIiLb0EEEvPKhPKT_PhPfll REG=26 STACK=0 SHARED=0 STATIC=72 LDG=4 STG=3
+FUNC _ZN54_GLOBAL__N__52425bfd_21_fp8_gather_index_k_cu_5185e9af26gather_index_k_scale_256_kIiLb1EEEvPKhPKT_PhPfll REG=26 STACK=0 SHARED=0 STATIC=72 LDG=4 STG=3
+FUNC _ZN54_GLOBAL__N__52425bfd_21_fp8_gather_index_k_cu_5185e9af26gather_index_k_scale_256_kIlLb0EEEvPKhPKT_PhPfll REG=26 STACK=0 SHARED=0 STATIC=72 LDG=4 STG=3
+FUNC _ZN54_GLOBAL__N__52425bfd_21_fp8_gather_index_k_cu_5185e9af26gather_index_k_scale_256_kIlLb1EEEvPKhPKT_PhPfll REG=26 STACK=0 SHARED=0 STATIC=72 LDG=4 STG=3
+TIMING seq_len=2048 cand=cuda_256_na_ef ref_e2e=25.26us cand_e2e=9.06us ref_dev=17.266us[17.169,17.269] cand_dev=2.672us[2.660,2.676] vs_ref=6.4542x[6.4518,6.4638] bw=31.3->202.4GB/s hb_ref=0.987..0.996 hb_cand=0.964..0.970
+TIMING seq_len=2048 cand=cuda_256_nc ref_e2e=25.22us cand_e2e=9.18us ref_dev=17.339us[17.216,17.431] cand_dev=2.665us[2.660,2.672] vs_ref=6.4883x[6.4726,6.5408] bw=31.2->202.9GB/s hb_ref=0.986..1.021 hb_cand=0.962..0.965
+TIMING seq_len=8192 cand=cuda_256_na_ef ref_e2e=25.30us cand_e2e=9.15us ref_dev=17.273us[17.167,17.277] cand_dev=3.090us[3.084,3.111] vs_ref=5.5675x[5.5529,5.5901] bw=125.2->699.9GB/s hb_ref=0.986..0.993 hb_cand=0.825..0.840
+TIMING seq_len=8192 cand=cuda_256_nc ref_e2e=25.04us cand_e2e=9.18us ref_dev=17.150us[17.135,17.308] cand_dev=3.053us[2.854,3.114] vs_ref=5.6165x[5.5026,6.0636] bw=126.1->708.3GB/s hb_ref=0.988..0.999 hb_cand=0.824..0.904
+TIMING seq_len=32768 cand=cuda_256_na_ef ref_e2e=36.94us cand_e2e=9.12us ref_dev=20.776us[20.752,20.776] cand_dev=4.123us[4.113,4.124] vs_ref=5.0392x[5.0384,5.0455] bw=416.4->2098.2GB/s hb_ref=0.829..0.838 hb_cand=0.630..0.633
+TIMING seq_len=32768 cand=cuda_256_nc ref_e2e=36.91us cand_e2e=9.18us ref_dev=20.781us[20.757,20.795] cand_dev=4.134us[4.124,4.155] vs_ref=5.0209x[5.0054,5.0389] bw=416.3->2092.6GB/s hb_ref=0.822..0.831 hb_cand=0.606..0.660
+TIMING seq_len=65536 cand=cuda_256_na_ef ref_e2e=54.05us cand_e2e=9.41us ref_dev=37.238us[37.231,37.242] cand_dev=6.186us[6.183,6.186] vs_ref=6.0198x[6.0190,6.0235] bw=464.6->2797.1GB/s hb_ref=0.460..0.469 hb_cand=0.411..0.413
+TIMING seq_len=65536 cand=cuda_256_nc ref_e2e=54.06us cand_e2e=9.52us ref_dev=37.246us[37.242,37.249] cand_dev=6.190us[6.189,6.192] vs_ref=6.0173x[6.0145,6.0185] bw=464.5->2795.2GB/s hb_ref=0.462..0.472 hb_cand=0.410..0.431
+TIMING seq_len=131072 cand=cuda_256_na_ef ref_e2e=88.83us cand_e2e=10.64us ref_dev=72.050us[72.033,72.055] cand_dev=8.253us[8.252,8.262] vs_ref=8.7306x[8.7182,8.7313] bw=480.3->4192.7GB/s hb_ref=0.237..0.242 hb_cand=0.312..0.317
+TIMING seq_len=131072 cand=cuda_256_nc ref_e2e=88.82us cand_e2e=10.66us ref_dev=72.061us[72.034,72.063] cand_dev=8.254us[8.250,8.266] vs_ref=8.7304x[8.7184,8.7318] bw=480.2->4192.2GB/s hb_ref=0.240..0.243 hb_cand=0.305..0.312

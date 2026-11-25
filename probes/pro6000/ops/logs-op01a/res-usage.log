@@ -1,0 +1,30 @@
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = /ssd1/zhennanc/pro6000-op01a-fp8-gather-20261125/build/fk_kernel_93e79b8a3aba/fp8_gather_index_k.cu
+
+Resource usage:
+ Common:
+  GLOBAL:28 CONSTANT[4]:224
+ Function _ZN54_GLOBAL__N__52425bfd_21_fp8_gather_index_k_cu_5185e9af26gather_index_k_scale_256_kIlLb0EEEvPKhPKT_PhPfll:
+  REG:26 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:944 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN54_GLOBAL__N__52425bfd_21_fp8_gather_index_k_cu_5185e9af26gather_index_k_scale_256_kIlLb1EEEvPKhPKT_PhPfll:
+  REG:26 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:944 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN54_GLOBAL__N__52425bfd_21_fp8_gather_index_k_cu_5185e9af26gather_index_k_scale_256_kIiLb0EEEvPKhPKT_PhPfll:
+  REG:26 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:944 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN54_GLOBAL__N__52425bfd_21_fp8_gather_index_k_cu_5185e9af26gather_index_k_scale_256_kIiLb1EEEvPKhPKT_PhPfll:
+  REG:26 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:944 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin ptx code:
+================
+arch = sm_120
+code version = [9,0]
+host = linux
+compile_size = 64bit
+compressed
+identifier = /ssd1/zhennanc/pro6000-op01a-fp8-gather-20261125/build/fk_kernel_93e79b8a3aba/fp8_gather_index_k.cu
+ptxasOptions =  --generate-line-info 

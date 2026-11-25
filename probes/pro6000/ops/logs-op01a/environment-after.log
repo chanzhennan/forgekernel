@@ -1,0 +1,16 @@
+index, name, uuid, utilization.gpu [%], memory.used [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], driver_version
+0, CF-NG-RPBZZZ6-P, GPU-2c5d213e-219e-a207-4cba-39179b84b601, 0 %, 0 MiB, 180 MHz, 405 MHz, 580.105.08
+1, CF-NG-RPBZZZ6-P, GPU-31bd7029-9fa7-f02f-e9b0-25119c764105, 0 %, 0 MiB, 180 MHz, 405 MHz, 580.105.08
+2, CF-NG-RPBZZZ6-P, GPU-752fce9b-5e94-8641-b7e9-5eda37ae8370, 0 %, 0 MiB, 180 MHz, 405 MHz, 580.105.08
+3, CF-NG-RPBZZZ6-P, GPU-d3ae853c-410a-f94f-44f8-e5a856ed88ee, 0 %, 0 MiB, 180 MHz, 405 MHz, 580.105.08
+4, CF-NG-RPBZZZ6-P, GPU-cd4026e9-0e75-cdac-e1c2-1177e3c65f7c, 0 %, 0 MiB, 180 MHz, 405 MHz, 580.105.08
+5, CF-NG-RPBZZZ6-P, GPU-519a7590-2af8-2016-91dd-788a84dcd0a2, 0 %, 0 MiB, 180 MHz, 405 MHz, 580.105.08
+6, CF-NG-RPBZZZ6-P, GPU-cfe0249d-f223-ef72-b800-c7a2f92f40c2, 0 %, 0 MiB, 180 MHz, 405 MHz, 580.105.08
+7, CF-NG-RPBZZZ6-P, GPU-f25ab8f9-9148-54df-82a9-a13dda9c1deb, 0 %, 0 MiB, 180 MHz, 405 MHz, 580.105.08
+gpu_uuid, pid, process_name, used_gpu_memory [MiB]
+ELF file    1: fp8_gather_index_k.sm_120.cubin
+cc5e5c908ea98136857b2e53c03e49cedbe37f8ac45adcbe5149be0a0896b2e0  /ssd1/zhennanc/pro6000-op01a-fp8-gather-20261125/fp8_gather_index_k.cu
+308e280955cc8433383c12e5d1222dc67937227488ae5805de3b67e377787152  /ssd1/zhennanc/pro6000-op01a-fp8-gather-20261125/run_fp8_gather_index_k.py
+f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228  /ssd1/zhennanc/pro6000-op01a-fp8-gather-20261125/builder/leaderboard.py
+7496d5996f0c5cdb5a4afc2fe8e33a61f4d101df5ad4c2d82ed71cc9e56bd4a5  /ssd1/zhennanc/pro6000-op01a-fp8-gather-20261125/builder/timing.py
+10dd0ca64a7f8c9d66c4e127bfa41db051d89f84441b9a9f97b847424ab21587  /ssd1/zhennanc/pro6000-op01a-fp8-gather-20261125/build/fk_kernel_93e79b8a3aba/fk_kernel_93e79b8a3aba.so

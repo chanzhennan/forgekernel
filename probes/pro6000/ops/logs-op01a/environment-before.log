@@ -1,0 +1,13 @@
+index, name, uuid, utilization.gpu [%], memory.used [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], driver_version
+0, CF-NG-RPBZZZ6-P, GPU-2c5d213e-219e-a207-4cba-39179b84b601, 0 %, 0 MiB, 180 MHz, 405 MHz, 580.105.08
+1, CF-NG-RPBZZZ6-P, GPU-31bd7029-9fa7-f02f-e9b0-25119c764105, 0 %, 0 MiB, 180 MHz, 405 MHz, 580.105.08
+2, CF-NG-RPBZZZ6-P, GPU-752fce9b-5e94-8641-b7e9-5eda37ae8370, 0 %, 0 MiB, 180 MHz, 405 MHz, 580.105.08
+3, CF-NG-RPBZZZ6-P, GPU-d3ae853c-410a-f94f-44f8-e5a856ed88ee, 0 %, 0 MiB, 180 MHz, 405 MHz, 580.105.08
+4, CF-NG-RPBZZZ6-P, GPU-cd4026e9-0e75-cdac-e1c2-1177e3c65f7c, 0 %, 0 MiB, 180 MHz, 405 MHz, 580.105.08
+5, CF-NG-RPBZZZ6-P, GPU-519a7590-2af8-2016-91dd-788a84dcd0a2, 0 %, 0 MiB, 180 MHz, 405 MHz, 580.105.08
+6, CF-NG-RPBZZZ6-P, GPU-cfe0249d-f223-ef72-b800-c7a2f92f40c2, 0 %, 0 MiB, 180 MHz, 405 MHz, 580.105.08
+7, CF-NG-RPBZZZ6-P, GPU-f25ab8f9-9148-54df-82a9-a13dda9c1deb, 0 %, 0 MiB, 180 MHz, 405 MHz, 580.105.08
+gpu_uuid, pid, process_name, used_gpu_memory [MiB]
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+torch 2.13.0+cu130 triton 3.7.1

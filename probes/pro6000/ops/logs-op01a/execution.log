@@ -1,0 +1,39 @@
+[[BEGIN]]compile
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]compile=PASS {"module": "fk_kernel_93e79b8a3aba", "binary": "/ssd1/zhennanc/pro6000-op01a-fp8-gather-20261125/build/fk_kernel_93e79b8a3aba/fk_kernel_93e79b8a3aba.so", "binary_sha256": "10dd0ca64a7f8c9d66c4e127bfa41db051d89f84441b9a9f97b847424ab21587", "source_sha256": "cc5e5c908ea98136857b2e53c03e49cedbe37f8ac45adcbe5149be0a0896b2e0", "flags": ["-O3", "--use_fast_math", "-arch=sm_120", "-lineinfo"]}
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+PROBE PASS max_diff=0.0 # fp8-gather-index-k cases=36 tokens=304896
+[[N]]paired seq_len=2048 cand=cuda_256_na_ef rep=0 ref_us=17.266 cand_us=2.676 vs_ref=6.4518 hb_ref=0.987 hb_cand=0.964 ref_gbps=31.3 cand_gbps=202.0
+[[N]]paired seq_len=2048 cand=cuda_256_na_ef rep=1 ref_us=17.269 cand_us=2.672 vs_ref=6.4638 hb_ref=0.992 hb_cand=0.970 ref_gbps=31.3 cand_gbps=202.4
+[[N]]paired seq_len=2048 cand=cuda_256_na_ef rep=2 ref_us=17.169 cand_us=2.660 vs_ref=6.4542 hb_ref=0.996 hb_cand=0.966 ref_gbps=31.5 cand_gbps=203.2
+[[N]]paired seq_len=2048 cand=cuda_256_nc rep=0 ref_us=17.216 cand_us=2.660 vs_ref=6.4726 hb_ref=0.986 hb_cand=0.965 ref_gbps=31.4 cand_gbps=203.3
+[[N]]paired seq_len=2048 cand=cuda_256_nc rep=1 ref_us=17.431 cand_us=2.665 vs_ref=6.5408 hb_ref=1.021 hb_cand=0.964 ref_gbps=31.0 cand_gbps=202.9
+[[N]]paired seq_len=2048 cand=cuda_256_nc rep=2 ref_us=17.339 cand_us=2.672 vs_ref=6.4883 hb_ref=0.997 hb_cand=0.962 ref_gbps=31.2 cand_gbps=202.3
+[[N]]paired seq_len=8192 cand=cuda_256_na_ef rep=0 ref_us=17.277 cand_us=3.111 vs_ref=5.5529 hb_ref=0.986 hb_cand=0.825 ref_gbps=125.2 cand_gbps=695.1
+[[N]]paired seq_len=8192 cand=cuda_256_na_ef rep=1 ref_us=17.273 cand_us=3.090 vs_ref=5.5901 hb_ref=0.993 hb_cand=0.840 ref_gbps=125.2 cand_gbps=699.9
+[[N]]paired seq_len=8192 cand=cuda_256_na_ef rep=2 ref_us=17.167 cand_us=3.084 vs_ref=5.5675 hb_ref=0.993 hb_cand=0.829 ref_gbps=126.0 cand_gbps=701.4
+[[N]]paired seq_len=8192 cand=cuda_256_nc rep=0 ref_us=17.150 cand_us=3.053 vs_ref=5.6165 hb_ref=0.999 hb_cand=0.835 ref_gbps=126.1 cand_gbps=708.3
+[[N]]paired seq_len=8192 cand=cuda_256_nc rep=1 ref_us=17.308 cand_us=2.854 vs_ref=6.0636 hb_ref=0.988 hb_cand=0.904 ref_gbps=125.0 cand_gbps=757.7
+[[N]]paired seq_len=8192 cand=cuda_256_nc rep=2 ref_us=17.135 cand_us=3.114 vs_ref=5.5026 hb_ref=0.994 hb_cand=0.824 ref_gbps=126.2 cand_gbps=694.5
+[[N]]paired seq_len=32768 cand=cuda_256_na_ef rep=0 ref_us=20.752 cand_us=4.113 vs_ref=5.0455 hb_ref=0.829 hb_cand=0.633 ref_gbps=416.9 cand_gbps=2103.3
+[[N]]paired seq_len=32768 cand=cuda_256_na_ef rep=1 ref_us=20.776 cand_us=4.124 vs_ref=5.0384 hb_ref=0.830 hb_cand=0.632 ref_gbps=416.4 cand_gbps=2097.9
+[[N]]paired seq_len=32768 cand=cuda_256_na_ef rep=2 ref_us=20.776 cand_us=4.123 vs_ref=5.0392 hb_ref=0.838 hb_cand=0.630 ref_gbps=416.4 cand_gbps=2098.2
+[[N]]paired seq_len=32768 cand=cuda_256_nc rep=0 ref_us=20.795 cand_us=4.155 vs_ref=5.0054 hb_ref=0.822 hb_cand=0.606 ref_gbps=416.0 cand_gbps=2082.2
+[[N]]paired seq_len=32768 cand=cuda_256_nc rep=1 ref_us=20.781 cand_us=4.124 vs_ref=5.0389 hb_ref=0.831 hb_cand=0.660 ref_gbps=416.3 cand_gbps=2097.6
+[[N]]paired seq_len=32768 cand=cuda_256_nc rep=2 ref_us=20.757 cand_us=4.134 vs_ref=5.0209 hb_ref=0.831 hb_cand=0.617 ref_gbps=416.8 cand_gbps=2092.5
+[[N]]paired seq_len=65536 cand=cuda_256_na_ef rep=0 ref_us=37.242 cand_us=6.183 vs_ref=6.0235 hb_ref=0.463 hb_cand=0.413 ref_gbps=464.6 cand_gbps=2798.4
+[[N]]paired seq_len=65536 cand=cuda_256_na_ef rep=1 ref_us=37.231 cand_us=6.186 vs_ref=6.0190 hb_ref=0.469 hb_cand=0.411 ref_gbps=464.7 cand_gbps=2797.1
+[[N]]paired seq_len=65536 cand=cuda_256_na_ef rep=2 ref_us=37.238 cand_us=6.186 vs_ref=6.0198 hb_ref=0.460 hb_cand=0.412 ref_gbps=464.6 cand_gbps=2796.9
+[[N]]paired seq_len=65536 cand=cuda_256_nc rep=0 ref_us=37.246 cand_us=6.190 vs_ref=6.0173 hb_ref=0.462 hb_cand=0.431 ref_gbps=464.5 cand_gbps=2795.2
+[[N]]paired seq_len=65536 cand=cuda_256_nc rep=1 ref_us=37.242 cand_us=6.192 vs_ref=6.0145 hb_ref=0.463 hb_cand=0.410 ref_gbps=464.6 cand_gbps=2794.2
+[[N]]paired seq_len=65536 cand=cuda_256_nc rep=2 ref_us=37.249 cand_us=6.189 vs_ref=6.0185 hb_ref=0.472 hb_cand=0.413 ref_gbps=464.5 cand_gbps=2795.5
+[[N]]paired seq_len=131072 cand=cuda_256_na_ef rep=0 ref_us=72.050 cand_us=8.252 vs_ref=8.7313 hb_ref=0.242 hb_cand=0.315 ref_gbps=480.3 cand_gbps=4193.4
+[[N]]paired seq_len=131072 cand=cuda_256_na_ef rep=1 ref_us=72.033 cand_us=8.262 vs_ref=8.7182 hb_ref=0.239 hb_cand=0.312 ref_gbps=480.4 cand_gbps=4188.0
+[[N]]paired seq_len=131072 cand=cuda_256_na_ef rep=2 ref_us=72.055 cand_us=8.253 vs_ref=8.7306 hb_ref=0.237 hb_cand=0.317 ref_gbps=480.2 cand_gbps=4192.7
+[[N]]paired seq_len=131072 cand=cuda_256_nc rep=0 ref_us=72.061 cand_us=8.254 vs_ref=8.7304 hb_ref=0.241 hb_cand=0.312 ref_gbps=480.2 cand_gbps=4192.2
+[[N]]paired seq_len=131072 cand=cuda_256_nc rep=1 ref_us=72.034 cand_us=8.250 vs_ref=8.7318 hb_ref=0.243 hb_cand=0.309 ref_gbps=480.4 cand_gbps=4194.5
+[[N]]paired seq_len=131072 cand=cuda_256_nc rep=2 ref_us=72.063 cand_us=8.266 vs_ref=8.7184 hb_ref=0.240 hb_cand=0.305 ref_gbps=480.2 cand_gbps=4186.4
+DIGEST [{"stage": "compile", "exit": 0, "wall_seconds": 41.912, "pass": true}, {"stage": "run", "exit": 0, "wall_seconds": 34.653, "pass": true}]
+REMOTE_EXIT=0
+KUBECTL_EXIT=0

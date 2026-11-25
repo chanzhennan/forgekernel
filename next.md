@@ -25,11 +25,12 @@
 - 已完成：019实测TMA 2D/3D（`UTMALDG.2D`/`UTMASTG.2D`/`UTMALDG.3D`，box上限256确认；`.shared::cta` 0 CALL/STACK=0/915.6cyc vs `.shared::cluster` 1 CALL/STACK=8/1048.1cyc）、`mbarrier` Ring 4种形态（`S=3` running counter 消 `IMAD.HI`；`S=4` 较 `S=3` 快约20%–22%）与CLC动态队列（188 CTA启动并动态认领1860项，2048项精确1次，误差0）；已限定收录SM120 KB（5条目），原loader/lint复验通过（精确30文件，lint 0）。
 - 已完成：020基于SM120 KB的端到端高性能算子验收（全4个kernel `STACK=0, 0 LDL/STL`）：(A) Fused BF16 RMSNorm 8组测试（含非16对齐尾部与2B偏移回退）误差0.0，`4096×4096` / `4096×8192` 较 PyTorch unfused 快 `18.62x / 36.24x`，较 `torch.F.rms_norm` 快 `1.340x / 1.393x`；(B) Tensor Core BF16 GEMM（`mma.sync.m16n8k16` + 3-stage `cp.async` + SW128 + `ldmatrix.x4`）3组小整数误差0.0、`4096×4096×2048` 达 `291.6 TFLOPS`（`76.7%` cuBLAS，`2048³` / `2048²×4096` 为 `209.6 / 223.8 TFLOPS`，`72.7% / 68.3%` cuBLAS）。
 - 已完成：021切换至新授权 Pod `yanghanshuo-dev`（容器 `dev`，GPU0 UUID `GPU-2c5d213e-219e-a207-4cba-39179b84b601`）完成三目标编译矩阵与实测：确立 `-gencode=arch=compute_120a,code=sm_120a` 为 `setmaxnreg` 与 MXFP8/NVFP4 block-scaled 必需目标（`-arch=sm_120a` 降级 `.target sm_120` 失败），`tcgen05` 三目标全拒；FP8/MXFP8/NVFP4（`.scale_vec::4X`）、`setmaxnreg` 与 TMA `gather4` 27 项全部 `max_diff=0.0`，已收录 3 条目至 SM120 KB（精确 33 文件，原 loader/lint 0 issues）。
-- 未完成：用户指定的高性能算子开发及实际 LLM 驱动的完整 `forge run` 闭环验收。
+- 已完成：Op-01A 完成 SM120 256-bit CUDA JIT FP8 `gather_index_k_scale_prefix_into` 算子与配对验收，36 组测试与原 Triton 位级一致，有效窗口下（`seq_len=65536/131072`）较原 Triton 快 `6.02x / 8.73x`（详见 `docs/pro6000/operator-dev-log.md`）。
+- 未完成：Op-01B（`topk_ragged` 后处理融合）、Op-02（MHC 融合）、Op-03（MoE PrefixSum 融合）。
 - 当前分支 `feat/pro6000-sm120`；已配置远端 `origin -> https://github.com/chanzhennan/forgekernel.git`（原上游保留为 `upstream`）；当前授权测试 Pod 为 `yanghanshuo-dev`（目录 `/ssd1/zhennanc`）。
 
 ## 下一项
-SM120 硬件知识库核心 spec 已全部对齐并实测认证（33 文件全部通过原 `lint_kb_dir`），等待用户指定目标算子，直接开始在 `yanghanshuo-dev` 上开发与验收。
+继续 Op-01B（`topk_ragged_kernel` + 升序/槽位映射后处理融合），随后推进 Op-02 与 Op-03。
 用户已确认服务 sleep、允许测试；绝不 kill/restart/修改服务。008单卡计时阶段限90秒、显式buffers≤128MiB，实际48MiB；编译限180秒。
 已查到 probe 结构示例、CUDA builder 和计时工具；builder 默认 SM100a，SM120 须显式指定目标。
 官方网页获取失败，硬件能力原文核验待完成。

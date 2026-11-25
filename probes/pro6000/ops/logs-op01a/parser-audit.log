@@ -1,0 +1,1 @@
+ProbeVerdict(passed=True, max_diff=0.0, numeric=True, found=True, reason='', contracts=(ProbeContract(index=1, verdict='PASS', raw='0.0', note='fp8-gather-index-k cases=36 tokens=304896'),), reading=None)

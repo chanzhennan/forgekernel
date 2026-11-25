@@ -1,0 +1,222 @@
+{
+  "_ZN54_GLOBAL__N__52425bfd_21_fp8_gather_index_k_cu_5185e9af26gather_index_k_scale_256_kIlLb0EEEvPKhPKT_PhPfll": {
+    "all_static_instructions": 72,
+    "all_histogram": {
+      "LDC": 1,
+      "S2R": 2,
+      "LDCU.64": 6,
+      "IMAD.WIDE.U32": 5,
+      "IADD.64": 6,
+      "ISETP.GE.S64.AND": 1,
+      "EXIT": 5,
+      "LDC.64": 2,
+      "LDG.E.64.CONSTANT": 1,
+      "ISETP.GT.U64.AND": 1,
+      "BSSY.RECONVERGENT": 1,
+      "SHF.R.U32.HI": 1,
+      "SEL": 1,
+      "ISETP.GE.AND": 2,
+      "IMAD": 2,
+      "IADD3": 1,
+      "BRA": 3,
+      "IMAD.SHL.U32": 3,
+      "HFMA2": 2,
+      "LDG.E.ENL2.256.CONSTANT": 2,
+      "MOV": 2,
+      "ISETP.NE.AND": 1,
+      "SHF.L.U64.HI": 1,
+      "LOP3.LUT": 1,
+      "STG.E.ENL2.256": 2,
+      "ISETP.GT.U32.AND": 1,
+      "LEA": 2,
+      "LEA.HI.X": 2,
+      "BSYNC.RECONVERGENT": 1,
+      "LDG.E.CONSTANT": 1,
+      "STG.E": 1,
+      "NOP": 9
+    },
+    "ldg_instructions": [
+      "LDG.E.64.CONSTANT R6, desc[UR4][R6.64]",
+      "LDG.E.ENL2.256.CONSTANT R8, R4, desc[UR4][R4.64]",
+      "LDG.E.ENL2.256.CONSTANT R16, R8, desc[UR4][R14.64+0x2000]",
+      "LDG.E.CONSTANT R15, desc[UR4][R14.64+0x2000]"
+    ],
+    "stg_instructions": [
+      "STG.E.ENL2.256 desc[UR4][R16.64], R4, R8",
+      "STG.E.ENL2.256 desc[UR4][R4.64], R8, R16",
+      "STG.E desc[UR4][R4.64], R15"
+    ],
+    "spills": 0,
+    "res_usage": {
+      "REG": 26,
+      "STACK": 0,
+      "SHARED": 0,
+      "LOCAL": 0
+    }
+  },
+  "_ZN54_GLOBAL__N__52425bfd_21_fp8_gather_index_k_cu_5185e9af26gather_index_k_scale_256_kIlLb1EEEvPKhPKT_PhPfll": {
+    "all_static_instructions": 72,
+    "all_histogram": {
+      "LDC": 1,
+      "S2R": 2,
+      "LDCU.64": 6,
+      "IMAD.WIDE.U32": 5,
+      "IADD.64": 6,
+      "ISETP.GE.S64.AND": 1,
+      "EXIT": 5,
+      "LDC.64": 2,
+      "LDG.E.64.CONSTANT": 1,
+      "ISETP.GT.U64.AND": 1,
+      "BSSY.RECONVERGENT": 1,
+      "SHF.R.U32.HI": 1,
+      "SEL": 1,
+      "ISETP.GE.AND": 2,
+      "IMAD": 2,
+      "IADD3": 1,
+      "BRA": 3,
+      "IMAD.SHL.U32": 3,
+      "HFMA2": 2,
+      "LDG.E.NA.ENL2.256.CONSTANT": 2,
+      "MOV": 2,
+      "ISETP.NE.AND": 1,
+      "SHF.L.U64.HI": 1,
+      "LOP3.LUT": 1,
+      "STG.E.EF.ENL2.256": 2,
+      "ISETP.GT.U32.AND": 1,
+      "LEA": 2,
+      "LEA.HI.X": 2,
+      "BSYNC.RECONVERGENT": 1,
+      "LDG.E.CONSTANT": 1,
+      "STG.E": 1,
+      "NOP": 9
+    },
+    "ldg_instructions": [
+      "LDG.E.64.CONSTANT R6, desc[UR4][R6.64]",
+      "LDG.E.NA.ENL2.256.CONSTANT R8, R4, desc[UR4][R4.64]",
+      "LDG.E.NA.ENL2.256.CONSTANT R16, R8, desc[UR4][R14.64+0x2000]",
+      "LDG.E.CONSTANT R15, desc[UR4][R14.64+0x2000]"
+    ],
+    "stg_instructions": [
+      "STG.E.EF.ENL2.256 desc[UR4][R16.64], R4, R8",
+      "STG.E.EF.ENL2.256 desc[UR4][R4.64], R8, R16",
+      "STG.E desc[UR4][R4.64], R15"
+    ],
+    "spills": 0,
+    "res_usage": {
+      "REG": 26,
+      "STACK": 0,
+      "SHARED": 0,
+      "LOCAL": 0
+    }
+  },
+  "_ZN54_GLOBAL__N__52425bfd_21_fp8_gather_index_k_cu_5185e9af26gather_index_k_scale_256_kIiLb0EEEvPKhPKT_PhPfll": {
+    "all_static_instructions": 72,
+    "all_histogram": {
+      "LDC": 1,
+      "S2R": 2,
+      "LDCU.64": 6,
+      "IMAD.WIDE.U32": 5,
+      "IADD.64": 6,
+      "ISETP.GE.S64.AND": 1,
+      "EXIT": 5,
+      "LDC.64": 2,
+      "LDG.E.CONSTANT": 2,
+      "ISETP.GT.U64.AND": 1,
+      "BSSY.RECONVERGENT": 1,
+      "SHF.R.U32.HI": 1,
+      "SEL": 1,
+      "ISETP.GE.AND": 2,
+      "SHF.R.S32.HI": 1,
+      "IMAD": 2,
+      "IADD3": 1,
+      "BRA": 3,
+      "IMAD.SHL.U32": 3,
+      "HFMA2": 2,
+      "LDG.E.ENL2.256.CONSTANT": 2,
+      "MOV": 2,
+      "ISETP.NE.AND": 1,
+      "SHF.L.U64.HI": 1,
+      "LOP3.LUT": 1,
+      "STG.E.ENL2.256": 2,
+      "ISETP.GT.U32.AND": 1,
+      "LEA": 2,
+      "LEA.HI.X": 2,
+      "BSYNC.RECONVERGENT": 1,
+      "STG.E": 1,
+      "NOP": 8
+    },
+    "ldg_instructions": [
+      "LDG.E.CONSTANT R7, desc[UR4][R6.64]",
+      "LDG.E.ENL2.256.CONSTANT R8, R4, desc[UR4][R4.64]",
+      "LDG.E.ENL2.256.CONSTANT R16, R8, desc[UR4][R14.64+0x2000]",
+      "LDG.E.CONSTANT R15, desc[UR4][R14.64+0x2000]"
+    ],
+    "stg_instructions": [
+      "STG.E.ENL2.256 desc[UR4][R16.64], R4, R8",
+      "STG.E.ENL2.256 desc[UR4][R4.64], R8, R16",
+      "STG.E desc[UR4][R4.64], R15"
+    ],
+    "spills": 0,
+    "res_usage": {
+      "REG": 26,
+      "STACK": 0,
+      "SHARED": 0,
+      "LOCAL": 0
+    }
+  },
+  "_ZN54_GLOBAL__N__52425bfd_21_fp8_gather_index_k_cu_5185e9af26gather_index_k_scale_256_kIiLb1EEEvPKhPKT_PhPfll": {
+    "all_static_instructions": 72,
+    "all_histogram": {
+      "LDC": 1,
+      "S2R": 2,
+      "LDCU.64": 6,
+      "IMAD.WIDE.U32": 5,
+      "IADD.64": 6,
+      "ISETP.GE.S64.AND": 1,
+      "EXIT": 5,
+      "LDC.64": 2,
+      "LDG.E.CONSTANT": 2,
+      "ISETP.GT.U64.AND": 1,
+      "BSSY.RECONVERGENT": 1,
+      "SHF.R.U32.HI": 1,
+      "SEL": 1,
+      "ISETP.GE.AND": 2,
+      "SHF.R.S32.HI": 1,
+      "IMAD": 2,
+      "IADD3": 1,
+      "BRA": 3,
+      "IMAD.SHL.U32": 3,
+      "HFMA2": 2,
+      "LDG.E.NA.ENL2.256.CONSTANT": 2,
+      "MOV": 2,
+      "ISETP.NE.AND": 1,
+      "SHF.L.U64.HI": 1,
+      "LOP3.LUT": 1,
+      "STG.E.EF.ENL2.256": 2,
+      "ISETP.GT.U32.AND": 1,
+      "LEA": 2,
+      "LEA.HI.X": 2,
+      "BSYNC.RECONVERGENT": 1,
+      "STG.E": 1,
+      "NOP": 8
+    },
+    "ldg_instructions": [
+      "LDG.E.CONSTANT R7, desc[UR4][R6.64]",
+      "LDG.E.NA.ENL2.256.CONSTANT R8, R4, desc[UR4][R4.64]",
+      "LDG.E.NA.ENL2.256.CONSTANT R16, R8, desc[UR4][R14.64+0x2000]",
+      "LDG.E.CONSTANT R15, desc[UR4][R14.64+0x2000]"
+    ],
+    "stg_instructions": [
+      "STG.E.EF.ENL2.256 desc[UR4][R16.64], R4, R8",
+      "STG.E.EF.ENL2.256 desc[UR4][R4.64], R8, R16",
+      "STG.E desc[UR4][R4.64], R15"
+    ],
+    "spills": 0,
+    "res_usage": {
+      "REG": 26,
+      "STACK": 0,
+      "SHARED": 0,
+      "LOCAL": 0
+    }
+  }
+}

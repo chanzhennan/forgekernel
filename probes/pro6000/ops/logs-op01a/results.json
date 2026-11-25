@@ -1,0 +1,2114 @@
+{
+  "correct_cases_count": 36,
+  "total_tokens_checked": 304896,
+  "correct_cases": [
+    {
+      "seq_len": 0,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 0,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 0,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 0,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 1,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 1,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 1,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 1,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 63,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 63,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 63,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 63,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 64,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 64,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 64,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 64,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 65,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 65,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 65,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 65,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 255,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 255,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 255,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 255,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 2048,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 2048,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 2048,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 2048,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 8192,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 8192,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 8192,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 8192,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 65536,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 65536,
+      "idx_dtype": "torch.int32",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 65536,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_na_ef",
+      "max_diff": 0.0
+    },
+    {
+      "seq_len": 65536,
+      "idx_dtype": "torch.int64",
+      "variant": "cuda_256_nc",
+      "max_diff": 0.0
+    }
+  ],
+  "measurements": [
+    {
+      "seq_len": 2048,
+      "n_pages": 32,
+      "bytes_moved": 540672,
+      "candidate": "cuda_256_na_ef",
+      "rep": 0,
+      "performance": {
+        "gather_median_ms": 0.009136,
+        "min_ms": 0.008608,
+        "device_median_ms": 0.00267616,
+        "device_readings_ms": [
+          0.00267136,
+          0.00268096
+        ],
+        "host_enqueue_ms": 0.00258021,
+        "host_bound_ratio": 0.964,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.025424,
+        "vs_ref": 2.7828372,
+        "ref_device_ms": 0.01726592,
+        "vs_ref_device": 6.45175169,
+        "ref_device_readings_ms": [
+          0.01732288,
+          0.01720896
+        ],
+        "ref_host_enqueue_ms": 0.0170435,
+        "ref_host_bound_ratio": 0.987
+      },
+      "ref_gbps": 31.31,
+      "cand_gbps": 202.03,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009135999716818333,
+          "min_ms": 0.008608000352978706,
+          "device_median_ms": 0.0026761600375175476,
+          "host_enqueue_ms": 0.002580210566520691,
+          "host_bound_ratio": 0.9641465870307737,
+          "device_readings_ms": [
+            0.0026713600754737854,
+            0.0026809599995613097
+          ]
+        },
+        "ref": {
+          "median_ms": 0.02542399987578392,
+          "min_ms": 0.024159999564290047,
+          "device_median_ms": 0.01726592004299164,
+          "host_enqueue_ms": 0.017043501138687134,
+          "host_bound_ratio": 0.987118039250113,
+          "device_readings_ms": [
+            0.017322880029678345,
+            0.017208960056304932
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 17348
+      }
+    },
+    {
+      "seq_len": 2048,
+      "n_pages": 32,
+      "bytes_moved": 540672,
+      "candidate": "cuda_256_na_ef",
+      "rep": 1,
+      "performance": {
+        "gather_median_ms": 0.009056,
+        "min_ms": 0.008672,
+        "device_median_ms": 0.00267168,
+        "device_readings_ms": [
+          0.0026752,
+          0.00266816
+        ],
+        "host_enqueue_ms": 0.00259191,
+        "host_bound_ratio": 0.97,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.025264,
+        "vs_ref": 2.7897527,
+        "ref_device_ms": 0.01726912,
+        "vs_ref_device": 6.46376819,
+        "ref_device_readings_ms": [
+          0.0173024,
+          0.01723584
+        ],
+        "ref_host_enqueue_ms": 0.01712553,
+        "ref_host_bound_ratio": 0.992
+      },
+      "ref_gbps": 31.31,
+      "cand_gbps": 202.37,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009056000038981438,
+          "min_ms": 0.008671999908983707,
+          "device_median_ms": 0.0026716800034046174,
+          "host_enqueue_ms": 0.0025919079780578613,
+          "host_bound_ratio": 0.9701416242794423,
+          "device_readings_ms": [
+            0.00267520010471344,
+            0.0026681599020957946
+          ]
+        },
+        "ref": {
+          "median_ms": 0.02526400052011013,
+          "min_ms": 0.024159999564290047,
+          "device_median_ms": 0.01726912021636963,
+          "host_enqueue_ms": 0.017125532031059265,
+          "host_bound_ratio": 0.9916852634348879,
+          "device_readings_ms": [
+            0.01730239987373352,
+            0.017235840559005736
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 17385
+      }
+    },
+    {
+      "seq_len": 2048,
+      "n_pages": 32,
+      "bytes_moved": 540672,
+      "candidate": "cuda_256_na_ef",
+      "rep": 2,
+      "performance": {
+        "gather_median_ms": 0.009024,
+        "min_ms": 0.008544,
+        "device_median_ms": 0.00266016,
+        "device_readings_ms": [
+          0.00266688,
+          0.00265344
+        ],
+        "host_enqueue_ms": 0.0025709,
+        "host_bound_ratio": 0.966,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.024912,
+        "vs_ref": 2.76063833,
+        "ref_device_ms": 0.01716928,
+        "vs_ref_device": 6.45422854,
+        "ref_device_readings_ms": [
+          0.01718272,
+          0.01715584
+        ],
+        "ref_host_enqueue_ms": 0.01710892,
+        "ref_host_bound_ratio": 0.996
+      },
+      "ref_gbps": 31.49,
+      "cand_gbps": 203.25,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.00902399979531765,
+          "min_ms": 0.00854399986565113,
+          "device_median_ms": 0.0026601599156856537,
+          "host_enqueue_ms": 0.002570897340774536,
+          "host_bound_ratio": 0.9664446583136675,
+          "device_readings_ms": [
+            0.002666879892349243,
+            0.002653439939022064
+          ]
+        },
+        "ref": {
+          "median_ms": 0.024911999702453613,
+          "min_ms": 0.02380800060927868,
+          "device_median_ms": 0.017169280052185057,
+          "host_enqueue_ms": 0.017108917236328125,
+          "host_bound_ratio": 0.9964842546878225,
+          "device_readings_ms": [
+            0.017182719707489014,
+            0.017155840396881103
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 17285
+      }
+    },
+    {
+      "seq_len": 2048,
+      "n_pages": 32,
+      "bytes_moved": 540672,
+      "candidate": "cuda_256_nc",
+      "rep": 0,
+      "performance": {
+        "gather_median_ms": 0.009056,
+        "min_ms": 0.008736,
+        "device_median_ms": 0.00265984,
+        "device_readings_ms": [
+          0.00267776,
+          0.00264192
+        ],
+        "host_enqueue_ms": 0.00256777,
+        "host_bound_ratio": 0.965,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.024736,
+        "vs_ref": 2.73144878,
+        "ref_device_ms": 0.017216,
+        "vs_ref_device": 6.47256979,
+        "ref_device_readings_ms": [
+          0.01728768,
+          0.01714432
+        ],
+        "ref_host_enqueue_ms": 0.01696855,
+        "ref_host_bound_ratio": 0.986
+      },
+      "ref_gbps": 31.41,
+      "cand_gbps": 203.27,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009056000038981438,
+          "min_ms": 0.008736000396311283,
+          "device_median_ms": 0.0026598399877548217,
+          "host_enqueue_ms": 0.002567768096923828,
+          "host_bound_ratio": 0.9653844249071871,
+          "device_readings_ms": [
+            0.002677760124206543,
+            0.0026419198513031004
+          ]
+        },
+        "ref": {
+          "median_ms": 0.02473600022494793,
+          "min_ms": 0.023744000121951103,
+          "device_median_ms": 0.017215999960899356,
+          "host_enqueue_ms": 0.01696854829788208,
+          "host_bound_ratio": 0.9856266459352182,
+          "device_readings_ms": [
+            0.01728767991065979,
+            0.017144320011138917
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 17479
+      }
+    },
+    {
+      "seq_len": 2048,
+      "n_pages": 32,
+      "bytes_moved": 540672,
+      "candidate": "cuda_256_nc",
+      "rep": 1,
+      "performance": {
+        "gather_median_ms": 0.009184,
+        "min_ms": 0.00864,
+        "device_median_ms": 0.00266496,
+        "device_readings_ms": [
+          0.00266688,
+          0.00266304
+        ],
+        "host_enqueue_ms": 0.00256822,
+        "host_bound_ratio": 0.964,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.0256,
+        "vs_ref": 2.78745635,
+        "ref_device_ms": 0.01743104,
+        "vs_ref_device": 6.54082658,
+        "ref_device_readings_ms": [
+          0.01747776,
+          0.01738432
+        ],
+        "ref_host_enqueue_ms": 0.01780547,
+        "ref_host_bound_ratio": 1.021
+      },
+      "ref_gbps": 31.02,
+      "cand_gbps": 202.88,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009184000082314014,
+          "min_ms": 0.00863999966531992,
+          "device_median_ms": 0.002664959877729416,
+          "host_enqueue_ms": 0.0025682151317596436,
+          "host_bound_ratio": 0.9636974849872035,
+          "device_readings_ms": [
+            0.002666879892349243,
+            0.0026630398631095884
+          ]
+        },
+        "ref": {
+          "median_ms": 0.025599999353289604,
+          "min_ms": 0.02380800060927868,
+          "device_median_ms": 0.01743104040622711,
+          "host_enqueue_ms": 0.017805472016334534,
+          "host_bound_ratio": 1.0214807378894986,
+          "device_readings_ms": [
+            0.017477760314941405,
+            0.017384320497512817
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 17528
+      }
+    },
+    {
+      "seq_len": 2048,
+      "n_pages": 32,
+      "bytes_moved": 540672,
+      "candidate": "cuda_256_nc",
+      "rep": 2,
+      "performance": {
+        "gather_median_ms": 0.009296,
+        "min_ms": 0.008896,
+        "device_median_ms": 0.00267232,
+        "device_readings_ms": [
+          0.00267648,
+          0.00266816
+        ],
+        "host_enqueue_ms": 0.00257134,
+        "host_bound_ratio": 0.962,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.025216,
+        "vs_ref": 2.71256456,
+        "ref_device_ms": 0.01733888,
+        "vs_ref_device": 6.48832484,
+        "ref_device_readings_ms": [
+          0.01742336,
+          0.0172544
+        ],
+        "ref_host_enqueue_ms": 0.01728103,
+        "ref_host_bound_ratio": 0.997
+      },
+      "ref_gbps": 31.18,
+      "cand_gbps": 202.32,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009296000003814697,
+          "min_ms": 0.008895999751985073,
+          "device_median_ms": 0.002672320008277893,
+          "host_enqueue_ms": 0.0025713443756103516,
+          "host_bound_ratio": 0.9622142436703857,
+          "device_readings_ms": [
+            0.0026764801144599916,
+            0.0026681599020957946
+          ]
+        },
+        "ref": {
+          "median_ms": 0.02521600015461445,
+          "min_ms": 0.02396799996495247,
+          "device_median_ms": 0.01733888030052185,
+          "host_enqueue_ms": 0.017281025648117065,
+          "host_bound_ratio": 0.9966632993940765,
+          "device_readings_ms": [
+            0.0174233603477478,
+            0.017254400253295898
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 17553
+      }
+    },
+    {
+      "seq_len": 8192,
+      "n_pages": 128,
+      "bytes_moved": 2162688,
+      "candidate": "cuda_256_na_ef",
+      "rep": 0,
+      "performance": {
+        "gather_median_ms": 0.00912,
+        "min_ms": 0.008736,
+        "device_median_ms": 0.00311136,
+        "device_readings_ms": [
+          0.00314944,
+          0.00307328
+        ],
+        "host_enqueue_ms": 0.00256665,
+        "host_bound_ratio": 0.825,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.025392,
+        "vs_ref": 2.78421061,
+        "ref_device_ms": 0.01727712,
+        "vs_ref_device": 5.55291582,
+        "ref_device_readings_ms": [
+          0.01735104,
+          0.0172032
+        ],
+        "ref_host_enqueue_ms": 0.01703463,
+        "ref_host_bound_ratio": 0.986
+      },
+      "ref_gbps": 125.18,
+      "cand_gbps": 695.09,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009119999594986439,
+          "min_ms": 0.008736000396311283,
+          "device_median_ms": 0.003111359924077988,
+          "host_enqueue_ms": 0.0025666505098342896,
+          "host_bound_ratio": 0.8249288325569997,
+          "device_readings_ms": [
+            0.0031494399905204772,
+            0.003073279857635498
+          ]
+        },
+        "ref": {
+          "median_ms": 0.025391999632120132,
+          "min_ms": 0.02364799939095974,
+          "device_median_ms": 0.017277119755744932,
+          "host_enqueue_ms": 0.017034634947776794,
+          "host_bound_ratio": 0.9859649749844729,
+          "device_readings_ms": [
+            0.01735103964805603,
+            0.017203199863433837
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 13811
+      }
+    },
+    {
+      "seq_len": 8192,
+      "n_pages": 128,
+      "bytes_moved": 2162688,
+      "candidate": "cuda_256_na_ef",
+      "rep": 1,
+      "performance": {
+        "gather_median_ms": 0.009152,
+        "min_ms": 0.008608,
+        "device_median_ms": 0.00308992,
+        "device_readings_ms": [
+          0.00308992,
+          0.00308992
+        ],
+        "host_enqueue_ms": 0.00259526,
+        "host_bound_ratio": 0.84,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.02488,
+        "vs_ref": 2.71853146,
+        "ref_device_ms": 0.01727296,
+        "vs_ref_device": 5.59009943,
+        "ref_device_readings_ms": [
+          0.0172416,
+          0.01730432
+        ],
+        "ref_host_enqueue_ms": 0.01714654,
+        "ref_host_bound_ratio": 0.993
+      },
+      "ref_gbps": 125.21,
+      "cand_gbps": 699.92,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009151999838650227,
+          "min_ms": 0.008608000352978706,
+          "device_median_ms": 0.0030899199843406676,
+          "host_enqueue_ms": 0.002595260739326477,
+          "host_bound_ratio": 0.8399119564516031,
+          "device_readings_ms": [
+            0.0030899199843406676,
+            0.0030899199843406676
+          ]
+        },
+        "ref": {
+          "median_ms": 0.024879999458789825,
+          "min_ms": 0.02364799939095974,
+          "device_median_ms": 0.01727295994758606,
+          "host_enqueue_ms": 0.01714654266834259,
+          "host_bound_ratio": 0.9926812034748488,
+          "device_readings_ms": [
+            0.017241599559783934,
+            0.017304320335388184
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 14823
+      }
+    },
+    {
+      "seq_len": 8192,
+      "n_pages": 128,
+      "bytes_moved": 2162688,
+      "candidate": "cuda_256_na_ef",
+      "rep": 2,
+      "performance": {
+        "gather_median_ms": 0.009184,
+        "min_ms": 0.0088,
+        "device_median_ms": 0.00308352,
+        "device_readings_ms": [
+          0.00308928,
+          0.00307776
+        ],
+        "host_enqueue_ms": 0.00255696,
+        "host_bound_ratio": 0.829,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.025296,
+        "vs_ref": 2.75435546,
+        "ref_device_ms": 0.01716736,
+        "vs_ref_device": 5.56745528,
+        "ref_device_readings_ms": [
+          0.01715072,
+          0.017184
+        ],
+        "ref_host_enqueue_ms": 0.01704022,
+        "ref_host_bound_ratio": 0.993
+      },
+      "ref_gbps": 125.98,
+      "cand_gbps": 701.37,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009184000082314014,
+          "min_ms": 0.008799999952316284,
+          "device_median_ms": 0.003083520084619522,
+          "host_enqueue_ms": 0.0025569647550582886,
+          "host_bound_ratio": 0.8292356413737433,
+          "device_readings_ms": [
+            0.0030892801284790037,
+            0.0030777600407600404
+          ]
+        },
+        "ref": {
+          "median_ms": 0.025296000763773918,
+          "min_ms": 0.02396799996495247,
+          "device_median_ms": 0.017167360186576844,
+          "host_enqueue_ms": 0.017040222883224487,
+          "host_bound_ratio": 0.9925942426808424,
+          "device_readings_ms": [
+            0.0171507203578949,
+            0.01718400001525879
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 14540
+      }
+    },
+    {
+      "seq_len": 8192,
+      "n_pages": 128,
+      "bytes_moved": 2162688,
+      "candidate": "cuda_256_nc",
+      "rep": 0,
+      "performance": {
+        "gather_median_ms": 0.009216,
+        "min_ms": 0.008704,
+        "device_median_ms": 0.00305344,
+        "device_readings_ms": [
+          0.00307456,
+          0.00303232
+        ],
+        "host_enqueue_ms": 0.00254922,
+        "host_bound_ratio": 0.835,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.02512,
+        "vs_ref": 2.72569429,
+        "ref_device_ms": 0.01714976,
+        "vs_ref_device": 5.61653745,
+        "ref_device_readings_ms": [
+          0.0170848,
+          0.01721472
+        ],
+        "ref_host_enqueue_ms": 0.01713,
+        "ref_host_bound_ratio": 0.999
+      },
+      "ref_gbps": 126.11,
+      "cand_gbps": 708.28,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009216000325977802,
+          "min_ms": 0.008704000152647495,
+          "device_median_ms": 0.0030534400045871737,
+          "host_enqueue_ms": 0.002549216151237488,
+          "host_bound_ratio": 0.8348669524889332,
+          "device_readings_ms": [
+            0.0030745598673820496,
+            0.0030323201417922973
+          ]
+        },
+        "ref": {
+          "median_ms": 0.025119999423623085,
+          "min_ms": 0.02412799932062626,
+          "device_median_ms": 0.017149760127067565,
+          "host_enqueue_ms": 0.01713000237941742,
+          "host_bound_ratio": 0.9988479286296861,
+          "device_readings_ms": [
+            0.017084800004959107,
+            0.017214720249176026
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 14640
+      }
+    },
+    {
+      "seq_len": 8192,
+      "n_pages": 128,
+      "bytes_moved": 2162688,
+      "candidate": "cuda_256_nc",
+      "rep": 1,
+      "performance": {
+        "gather_median_ms": 0.009104,
+        "min_ms": 0.008704,
+        "device_median_ms": 0.0028544,
+        "device_readings_ms": [
+          0.00301888,
+          0.00268992
+        ],
+        "host_enqueue_ms": 0.00258043,
+        "host_bound_ratio": 0.904,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.02504,
+        "vs_ref": 2.75043936,
+        "ref_device_ms": 0.01730784,
+        "vs_ref_device": 6.06356506,
+        "ref_device_readings_ms": [
+          0.01734272,
+          0.01727296
+        ],
+        "ref_host_enqueue_ms": 0.01710378,
+        "ref_host_bound_ratio": 0.988
+      },
+      "ref_gbps": 124.95,
+      "cand_gbps": 757.67,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009103999938815832,
+          "min_ms": 0.008704000152647495,
+          "device_median_ms": 0.0028543999791145326,
+          "host_enqueue_ms": 0.0025804340839385986,
+          "host_bound_ratio": 0.9040197949900065,
+          "device_readings_ms": [
+            0.0030188798904418946,
+            0.0026899200677871706
+          ]
+        },
+        "ref": {
+          "median_ms": 0.02503999974578619,
+          "min_ms": 0.02396799996495247,
+          "device_median_ms": 0.01730783998966217,
+          "host_enqueue_ms": 0.017103776335716248,
+          "host_bound_ratio": 0.9882097561528297,
+          "device_readings_ms": [
+            0.01734272003173828,
+            0.01727295994758606
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 14720
+      }
+    },
+    {
+      "seq_len": 8192,
+      "n_pages": 128,
+      "bytes_moved": 2162688,
+      "candidate": "cuda_256_nc",
+      "rep": 2,
+      "performance": {
+        "gather_median_ms": 0.009184,
+        "min_ms": 0.0088,
+        "device_median_ms": 0.00311392,
+        "device_readings_ms": [
+          0.00307392,
+          0.00315392
+        ],
+        "host_enqueue_ms": 0.00256553,
+        "host_bound_ratio": 0.824,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.024768,
+        "vs_ref": 2.69686414,
+        "ref_device_ms": 0.01713472,
+        "vs_ref_device": 5.50262062,
+        "ref_device_readings_ms": [
+          0.01720256,
+          0.01706688
+        ],
+        "ref_host_enqueue_ms": 0.0170365,
+        "ref_host_bound_ratio": 0.994
+      },
+      "ref_gbps": 126.22,
+      "cand_gbps": 694.52,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009184000082314014,
+          "min_ms": 0.008799999952316284,
+          "device_median_ms": 0.0031139199435710908,
+          "host_enqueue_ms": 0.002565532922744751,
+          "host_bound_ratio": 0.8238917407114066,
+          "device_readings_ms": [
+            0.0030739200115203857,
+            0.003153919875621796
+          ]
+        },
+        "ref": {
+          "median_ms": 0.024768000468611717,
+          "min_ms": 0.024000000208616257,
+          "device_median_ms": 0.017134720087051393,
+          "host_enqueue_ms": 0.017036497592926025,
+          "host_bound_ratio": 0.9942676335751995,
+          "device_readings_ms": [
+            0.01720255970954895,
+            0.017066880464553832
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 14327
+      }
+    },
+    {
+      "seq_len": 32768,
+      "n_pages": 512,
+      "bytes_moved": 8650752,
+      "candidate": "cuda_256_na_ef",
+      "rep": 0,
+      "performance": {
+        "gather_median_ms": 0.00912,
+        "min_ms": 0.008192,
+        "device_median_ms": 0.00411296,
+        "device_readings_ms": [
+          0.00413184,
+          0.00409408
+        ],
+        "host_enqueue_ms": 0.00260361,
+        "host_bound_ratio": 0.633,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.03688,
+        "vs_ref": 4.04385999,
+        "ref_device_ms": 0.020752,
+        "vs_ref_device": 5.04551463,
+        "ref_device_readings_ms": [
+          0.02073664,
+          0.02076736
+        ],
+        "ref_host_enqueue_ms": 0.01720197,
+        "ref_host_bound_ratio": 0.829
+      },
+      "ref_gbps": 416.86,
+      "cand_gbps": 2103.29,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009119999594986439,
+          "min_ms": 0.008191999979317188,
+          "device_median_ms": 0.004112959951162338,
+          "host_enqueue_ms": 0.0026036053895950317,
+          "host_bound_ratio": 0.6330247365669687,
+          "device_readings_ms": [
+            0.004131839871406555,
+            0.004094080030918121
+          ]
+        },
+        "ref": {
+          "median_ms": 0.0368800014257431,
+          "min_ms": 0.03590400144457817,
+          "device_median_ms": 0.020751999616622926,
+          "host_enqueue_ms": 0.017201974987983704,
+          "host_bound_ratio": 0.828930961149616,
+          "device_readings_ms": [
+            0.020736639499664308,
+            0.020767359733581542
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 11393
+      }
+    },
+    {
+      "seq_len": 32768,
+      "n_pages": 512,
+      "bytes_moved": 8650752,
+      "candidate": "cuda_256_na_ef",
+      "rep": 1,
+      "performance": {
+        "gather_median_ms": 0.009024,
+        "min_ms": 0.008704,
+        "device_median_ms": 0.00412352,
+        "device_readings_ms": [
+          0.00412672,
+          0.00412032
+        ],
+        "host_enqueue_ms": 0.00260636,
+        "host_bound_ratio": 0.632,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.037408,
+        "vs_ref": 4.14539036,
+        "ref_device_ms": 0.020776,
+        "vs_ref_device": 5.03841366,
+        "ref_device_readings_ms": [
+          0.0207616,
+          0.0207904
+        ],
+        "ref_host_enqueue_ms": 0.01725286,
+        "ref_host_bound_ratio": 0.83
+      },
+      "ref_gbps": 416.38,
+      "cand_gbps": 2097.9,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.00902399979531765,
+          "min_ms": 0.008704000152647495,
+          "device_median_ms": 0.004123520106077194,
+          "host_enqueue_ms": 0.0026063621044158936,
+          "host_bound_ratio": 0.6320721222080786,
+          "device_readings_ms": [
+            0.004126720130443573,
+            0.004120320081710815
+          ]
+        },
+        "ref": {
+          "median_ms": 0.037408001720905304,
+          "min_ms": 0.03561599925160408,
+          "device_median_ms": 0.020776000022888184,
+          "host_enqueue_ms": 0.017252862453460693,
+          "host_bound_ratio": 0.8304227201797182,
+          "device_readings_ms": [
+            0.02076159954071045,
+            0.020790400505065917
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 11398
+      }
+    },
+    {
+      "seq_len": 32768,
+      "n_pages": 512,
+      "bytes_moved": 8650752,
+      "candidate": "cuda_256_na_ef",
+      "rep": 2,
+      "performance": {
+        "gather_median_ms": 0.00912,
+        "min_ms": 0.008672,
+        "device_median_ms": 0.00412288,
+        "device_readings_ms": [
+          0.00412224,
+          0.00412352
+        ],
+        "host_enqueue_ms": 0.00259683,
+        "host_bound_ratio": 0.63,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.036944,
+        "vs_ref": 4.05087738,
+        "ref_device_ms": 0.020776,
+        "vs_ref_device": 5.03919597,
+        "ref_device_readings_ms": [
+          0.02077824,
+          0.02077376
+        ],
+        "ref_host_enqueue_ms": 0.01741342,
+        "ref_host_bound_ratio": 0.838
+      },
+      "ref_gbps": 416.38,
+      "cand_gbps": 2098.23,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009119999594986439,
+          "min_ms": 0.008671999908983707,
+          "device_median_ms": 0.004122879952192307,
+          "host_enqueue_ms": 0.002596825361251831,
+          "host_bound_ratio": 0.6298571366044725,
+          "device_readings_ms": [
+            0.004122239947319031,
+            0.004123519957065582
+          ]
+        },
+        "ref": {
+          "median_ms": 0.03694400005042553,
+          "min_ms": 0.03577600046992302,
+          "device_median_ms": 0.020776000022888184,
+          "host_enqueue_ms": 0.017413422465324402,
+          "host_bound_ratio": 0.8381508686051526,
+          "device_readings_ms": [
+            0.020778241157531737,
+            0.02077375888824463
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 11390
+      }
+    },
+    {
+      "seq_len": 32768,
+      "n_pages": 512,
+      "bytes_moved": 8650752,
+      "candidate": "cuda_256_nc",
+      "rep": 0,
+      "performance": {
+        "gather_median_ms": 0.009216,
+        "min_ms": 0.008832,
+        "device_median_ms": 0.00415456,
+        "device_readings_ms": [
+          0.0041504,
+          0.00415872
+        ],
+        "host_enqueue_ms": 0.00251867,
+        "host_bound_ratio": 0.606,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.036928,
+        "vs_ref": 4.00694429,
+        "ref_device_ms": 0.0207952,
+        "vs_ref_device": 5.00539167,
+        "ref_device_readings_ms": [
+          0.02078528,
+          0.02080512
+        ],
+        "ref_host_enqueue_ms": 0.01708955,
+        "ref_host_bound_ratio": 0.822
+      },
+      "ref_gbps": 416.0,
+      "cand_gbps": 2082.23,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009216000325977802,
+          "min_ms": 0.008832000195980072,
+          "device_median_ms": 0.004154559969902038,
+          "host_enqueue_ms": 0.0025186687707901,
+          "host_bound_ratio": 0.6062420061418655,
+          "device_readings_ms": [
+            0.00415039986371994,
+            0.004158720076084137
+          ]
+        },
+        "ref": {
+          "median_ms": 0.036927999928593636,
+          "min_ms": 0.03580800071358681,
+          "device_median_ms": 0.020795199871063232,
+          "host_enqueue_ms": 0.017089545726776123,
+          "host_bound_ratio": 0.8218024271339863,
+          "device_readings_ms": [
+            0.020785279273986816,
+            0.02080512046813965
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 11348
+      }
+    },
+    {
+      "seq_len": 32768,
+      "n_pages": 512,
+      "bytes_moved": 8650752,
+      "candidate": "cuda_256_nc",
+      "rep": 1,
+      "performance": {
+        "gather_median_ms": 0.009184,
+        "min_ms": 0.008768,
+        "device_median_ms": 0.00412416,
+        "device_readings_ms": [
+          0.004128,
+          0.00412032
+        ],
+        "host_enqueue_ms": 0.0027205,
+        "host_bound_ratio": 0.66,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.036912,
+        "vs_ref": 4.01916391,
+        "ref_device_ms": 0.02078112,
+        "vs_ref_device": 5.03887325,
+        "ref_device_readings_ms": [
+          0.02077504,
+          0.0207872
+        ],
+        "ref_host_enqueue_ms": 0.0172767,
+        "ref_host_bound_ratio": 0.831
+      },
+      "ref_gbps": 416.28,
+      "cand_gbps": 2097.58,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009184000082314014,
+          "min_ms": 0.008767999708652496,
+          "device_median_ms": 0.00412416011095047,
+          "host_enqueue_ms": 0.0027205049991607666,
+          "host_bound_ratio": 0.6596506745548704,
+          "device_readings_ms": [
+            0.004128000140190125,
+            0.004120320081710815
+          ]
+        },
+        "ref": {
+          "median_ms": 0.03691200166940689,
+          "min_ms": 0.03587200120091438,
+          "device_median_ms": 0.020781120061874388,
+          "host_enqueue_ms": 0.01727670431137085,
+          "host_bound_ratio": 0.8313654057110793,
+          "device_readings_ms": [
+            0.020775039196014405,
+            0.020787200927734374
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 11365
+      }
+    },
+    {
+      "seq_len": 32768,
+      "n_pages": 512,
+      "bytes_moved": 8650752,
+      "candidate": "cuda_256_nc",
+      "rep": 2,
+      "performance": {
+        "gather_median_ms": 0.009088,
+        "min_ms": 0.008704,
+        "device_median_ms": 0.00413408,
+        "device_readings_ms": [
+          0.00415232,
+          0.00411584
+        ],
+        "host_enqueue_ms": 0.00255182,
+        "host_bound_ratio": 0.617,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.036896,
+        "vs_ref": 4.0598592,
+        "ref_device_ms": 0.0207568,
+        "vs_ref_device": 5.02089954,
+        "ref_device_readings_ms": [
+          0.02074368,
+          0.02076992
+        ],
+        "ref_host_enqueue_ms": 0.01724064,
+        "ref_host_bound_ratio": 0.831
+      },
+      "ref_gbps": 416.77,
+      "cand_gbps": 2092.55,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009088000282645226,
+          "min_ms": 0.008704000152647495,
+          "device_median_ms": 0.004134079962968827,
+          "host_enqueue_ms": 0.002551823854446411,
+          "host_bound_ratio": 0.617265238530572,
+          "device_readings_ms": [
+            0.004152320027351379,
+            0.004115839898586274
+          ]
+        },
+        "ref": {
+          "median_ms": 0.036896001547575,
+          "min_ms": 0.03580800071358681,
+          "device_median_ms": 0.020756800174713135,
+          "host_enqueue_ms": 0.01724064350128174,
+          "host_bound_ratio": 0.830602181269012,
+          "device_readings_ms": [
+            0.020743680000305176,
+            0.020769920349121094
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 11360
+      }
+    },
+    {
+      "seq_len": 65536,
+      "n_pages": 1024,
+      "bytes_moved": 17301504,
+      "candidate": "cuda_256_na_ef",
+      "rep": 0,
+      "performance": {
+        "gather_median_ms": 0.009408,
+        "min_ms": 0.008992,
+        "device_median_ms": 0.00618272,
+        "device_readings_ms": [
+          0.00620032,
+          0.00616512
+        ],
+        "host_enqueue_ms": 0.00255123,
+        "host_bound_ratio": 0.413,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.05416,
+        "vs_ref": 5.75680265,
+        "ref_device_ms": 0.03724192,
+        "vs_ref_device": 6.02354948,
+        "ref_device_readings_ms": [
+          0.03723328,
+          0.03725056
+        ],
+        "ref_host_enqueue_ms": 0.01724288,
+        "ref_host_bound_ratio": 0.463
+      },
+      "ref_gbps": 464.57,
+      "cand_gbps": 2798.36,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.00940799992531538,
+          "min_ms": 0.008991999551653862,
+          "device_median_ms": 0.006182720065116882,
+          "host_enqueue_ms": 0.0025512278079986572,
+          "host_bound_ratio": 0.41263841499031656,
+          "device_readings_ms": [
+            0.00620032012462616,
+            0.006165120005607605
+          ]
+        },
+        "ref": {
+          "median_ms": 0.05415999889373779,
+          "min_ms": 0.05286400020122528,
+          "device_median_ms": 0.03724192023277283,
+          "host_enqueue_ms": 0.017242878675460815,
+          "host_bound_ratio": 0.4629964987757831,
+          "device_readings_ms": [
+            0.037233281135559085,
+            0.037250559329986575
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 7819
+      }
+    },
+    {
+      "seq_len": 65536,
+      "n_pages": 1024,
+      "bytes_moved": 17301504,
+      "candidate": "cuda_256_na_ef",
+      "rep": 1,
+      "performance": {
+        "gather_median_ms": 0.009408,
+        "min_ms": 0.008896,
+        "device_median_ms": 0.0061856,
+        "device_readings_ms": [
+          0.00619072,
+          0.00618048
+        ],
+        "host_enqueue_ms": 0.0025437,
+        "host_bound_ratio": 0.411,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.05368,
+        "vs_ref": 5.70578245,
+        "ref_device_ms": 0.03723104,
+        "vs_ref_device": 6.01898588,
+        "ref_device_readings_ms": [
+          0.03722752,
+          0.03723456
+        ],
+        "ref_host_enqueue_ms": 0.0174512,
+        "ref_host_bound_ratio": 0.469
+      },
+      "ref_gbps": 464.71,
+      "cand_gbps": 2797.06,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.00940799992531538,
+          "min_ms": 0.008895999751985073,
+          "device_median_ms": 0.006185600161552429,
+          "host_enqueue_ms": 0.002543702721595764,
+          "host_bound_ratio": 0.4112297360257051,
+          "device_readings_ms": [
+            0.006190720200538635,
+            0.006180480122566223
+          ]
+        },
+        "ref": {
+          "median_ms": 0.05368000082671642,
+          "min_ms": 0.05238400027155876,
+          "device_median_ms": 0.037231040000915525,
+          "host_enqueue_ms": 0.017451196908950806,
+          "host_bound_ratio": 0.468727086552556,
+          "device_readings_ms": [
+            0.03722752094268799,
+            0.037234559059143066
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 7820
+      }
+    },
+    {
+      "seq_len": 65536,
+      "n_pages": 1024,
+      "bytes_moved": 17301504,
+      "candidate": "cuda_256_na_ef",
+      "rep": 2,
+      "performance": {
+        "gather_median_ms": 0.009456,
+        "min_ms": 0.008896,
+        "device_median_ms": 0.00618592,
+        "device_readings_ms": [
+          0.00617408,
+          0.00619776
+        ],
+        "host_enqueue_ms": 0.00254981,
+        "host_bound_ratio": 0.412,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.054048,
+        "vs_ref": 5.71573605,
+        "ref_device_ms": 0.03723808,
+        "vs_ref_device": 6.01981268,
+        "ref_device_readings_ms": [
+          0.03723712,
+          0.03723904
+        ],
+        "ref_host_enqueue_ms": 0.01714341,
+        "ref_host_bound_ratio": 0.46
+      },
+      "ref_gbps": 464.62,
+      "cand_gbps": 2796.92,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009456000290811062,
+          "min_ms": 0.008895999751985073,
+          "device_median_ms": 0.006185919940471649,
+          "host_enqueue_ms": 0.0025498121976852417,
+          "host_bound_ratio": 0.4121961199340756,
+          "device_readings_ms": [
+            0.006174079775810241,
+            0.006197760105133057
+          ]
+        },
+        "ref": {
+          "median_ms": 0.054048001766204834,
+          "min_ms": 0.052352000027894974,
+          "device_median_ms": 0.037238079309463504,
+          "host_enqueue_ms": 0.017143413424491882,
+          "host_bound_ratio": 0.4603731917004414,
+          "device_readings_ms": [
+            0.037237119674682614,
+            0.037239038944244386
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 7816
+      }
+    },
+    {
+      "seq_len": 65536,
+      "n_pages": 1024,
+      "bytes_moved": 17301504,
+      "candidate": "cuda_256_nc",
+      "rep": 0,
+      "performance": {
+        "gather_median_ms": 0.00952,
+        "min_ms": 0.009056,
+        "device_median_ms": 0.00618976,
+        "device_readings_ms": [
+          0.0062016,
+          0.00617792
+        ],
+        "host_enqueue_ms": 0.00266954,
+        "host_bound_ratio": 0.431,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.053792,
+        "vs_ref": 5.65042024,
+        "ref_device_ms": 0.03724576,
+        "vs_ref_device": 6.01731895,
+        "ref_device_readings_ms": [
+          0.03723584,
+          0.03725568
+        ],
+        "ref_host_enqueue_ms": 0.01722135,
+        "ref_host_bound_ratio": 0.462
+      },
+      "ref_gbps": 464.52,
+      "cand_gbps": 2795.18,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009519999846816063,
+          "min_ms": 0.009056000038981438,
+          "device_median_ms": 0.006189759969711304,
+          "host_enqueue_ms": 0.0026695430278778076,
+          "host_bound_ratio": 0.4312837720591478,
+          "device_readings_ms": [
+            0.006201599836349487,
+            0.00617792010307312
+          ]
+        },
+        "ref": {
+          "median_ms": 0.05379199981689453,
+          "min_ms": 0.052319999784231186,
+          "device_median_ms": 0.03724575996398925,
+          "host_enqueue_ms": 0.017221346497535706,
+          "host_bound_ratio": 0.46237065679921735,
+          "device_readings_ms": [
+            0.03723583936691284,
+            0.03725568056106567
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 7822
+      }
+    },
+    {
+      "seq_len": 65536,
+      "n_pages": 1024,
+      "bytes_moved": 17301504,
+      "candidate": "cuda_256_nc",
+      "rep": 1,
+      "performance": {
+        "gather_median_ms": 0.0096,
+        "min_ms": 0.009088,
+        "device_median_ms": 0.006192,
+        "device_readings_ms": [
+          0.00618624,
+          0.00619776
+        ],
+        "host_enqueue_ms": 0.00253692,
+        "host_bound_ratio": 0.41,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.054064,
+        "vs_ref": 5.6316664,
+        "ref_device_ms": 0.0372416,
+        "vs_ref_device": 6.0144703,
+        "ref_device_readings_ms": [
+          0.037264,
+          0.0372192
+        ],
+        "ref_host_enqueue_ms": 0.01723215,
+        "ref_host_bound_ratio": 0.463
+      },
+      "ref_gbps": 464.57,
+      "cand_gbps": 2794.17,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009600000455975533,
+          "min_ms": 0.009088000282645226,
+          "device_median_ms": 0.006191999912261963,
+          "host_enqueue_ms": 0.0025369226932525635,
+          "host_bound_ratio": 0.40970974308780556,
+          "device_readings_ms": [
+            0.006186239719390869,
+            0.006197760105133057
+          ]
+        },
+        "ref": {
+          "median_ms": 0.05406400002539158,
+          "min_ms": 0.05283199995756149,
+          "device_median_ms": 0.03724159955978394,
+          "host_enqueue_ms": 0.017232149839401245,
+          "host_bound_ratio": 0.4627123980466648,
+          "device_readings_ms": [
+            0.03726399898529053,
+            0.03721920013427735
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 7812
+      }
+    },
+    {
+      "seq_len": 65536,
+      "n_pages": 1024,
+      "bytes_moved": 17301504,
+      "candidate": "cuda_256_nc",
+      "rep": 2,
+      "performance": {
+        "gather_median_ms": 0.009504,
+        "min_ms": 0.009056,
+        "device_median_ms": 0.00618912,
+        "device_readings_ms": [
+          0.00618048,
+          0.00619776
+        ],
+        "host_enqueue_ms": 0.00255585,
+        "host_bound_ratio": 0.413,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.054208,
+        "vs_ref": 5.70370379,
+        "ref_device_ms": 0.03724928,
+        "vs_ref_device": 6.01850983,
+        "ref_device_readings_ms": [
+          0.03724736,
+          0.0372512
+        ],
+        "ref_host_enqueue_ms": 0.01759358,
+        "ref_host_bound_ratio": 0.472
+      },
+      "ref_gbps": 464.48,
+      "cand_gbps": 2795.47,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009503999724984169,
+          "min_ms": 0.009056000038981438,
+          "device_median_ms": 0.00618912011384964,
+          "host_enqueue_ms": 0.00255584716796875,
+          "host_bound_ratio": 0.4129580814321941,
+          "device_readings_ms": [
+            0.006180480122566223,
+            0.006197760105133057
+          ]
+        },
+        "ref": {
+          "median_ms": 0.054207999259233475,
+          "min_ms": 0.05238400027155876,
+          "device_median_ms": 0.03724928021430969,
+          "host_enqueue_ms": 0.01759357750415802,
+          "host_bound_ratio": 0.47231993216876356,
+          "device_readings_ms": [
+            0.03724735975265503,
+            0.03725120067596435
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 7819
+      }
+    },
+    {
+      "seq_len": 131072,
+      "n_pages": 2048,
+      "bytes_moved": 34603008,
+      "candidate": "cuda_256_na_ef",
+      "rep": 0,
+      "performance": {
+        "gather_median_ms": 0.009856,
+        "min_ms": 0.009536,
+        "device_median_ms": 0.00825184,
+        "device_readings_ms": [
+          0.00825024,
+          0.00825344
+        ],
+        "host_enqueue_ms": 0.00260174,
+        "host_bound_ratio": 0.315,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.088832,
+        "vs_ref": 9.01298721,
+        "ref_device_ms": 0.0720496,
+        "vs_ref_device": 8.73133744,
+        "ref_device_readings_ms": [
+          0.07204736,
+          0.07205184
+        ],
+        "ref_host_enqueue_ms": 0.01744039,
+        "ref_host_bound_ratio": 0.242
+      },
+      "ref_gbps": 480.27,
+      "cand_gbps": 4193.37,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.009855999611318111,
+          "min_ms": 0.009535999968647957,
+          "device_median_ms": 0.00825184017419815,
+          "host_enqueue_ms": 0.0026017427444458008,
+          "host_bound_ratio": 0.3152924304788317,
+          "device_readings_ms": [
+            0.008250240087509155,
+            0.008253440260887146
+          ]
+        },
+        "ref": {
+          "median_ms": 0.08883199840784073,
+          "min_ms": 0.08764799684286118,
+          "device_median_ms": 0.07204960107803345,
+          "host_enqueue_ms": 0.017440393567085266,
+          "host_bound_ratio": 0.24206093172114052,
+          "device_readings_ms": [
+            0.07204736232757568,
+            0.07205183982849121
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 5862
+      }
+    },
+    {
+      "seq_len": 131072,
+      "n_pages": 2048,
+      "bytes_moved": 34603008,
+      "candidate": "cuda_256_na_ef",
+      "rep": 1,
+      "performance": {
+        "gather_median_ms": 0.01064,
+        "min_ms": 0.0096,
+        "device_median_ms": 0.0082624,
+        "device_readings_ms": [
+          0.0082656,
+          0.0082592
+        ],
+        "host_enqueue_ms": 0.002582,
+        "host_bound_ratio": 0.312,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.088896,
+        "vs_ref": 8.35488712,
+        "ref_device_ms": 0.07203328,
+        "vs_ref_device": 8.71820307,
+        "ref_device_readings_ms": [
+          0.07202432,
+          0.07204224
+        ],
+        "ref_host_enqueue_ms": 0.01724005,
+        "ref_host_bound_ratio": 0.239
+      },
+      "ref_gbps": 480.38,
+      "cand_gbps": 4188.01,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.010639999993145466,
+          "min_ms": 0.009600000455975533,
+          "device_median_ms": 0.008262400031089783,
+          "host_enqueue_ms": 0.0025819987058639526,
+          "host_bound_ratio": 0.3124998421945682,
+          "device_readings_ms": [
+            0.008265600204467774,
+            0.008259199857711792
+          ]
+        },
+        "ref": {
+          "median_ms": 0.0888959988951683,
+          "min_ms": 0.0878399983048439,
+          "device_median_ms": 0.07203328132629394,
+          "host_enqueue_ms": 0.017240047454833984,
+          "host_bound_ratio": 0.2393344734184827,
+          "device_readings_ms": [
+            0.07202432155609131,
+            0.07204224109649658
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 5852
+      }
+    },
+    {
+      "seq_len": 131072,
+      "n_pages": 2048,
+      "bytes_moved": 34603008,
+      "candidate": "cuda_256_na_ef",
+      "rep": 2,
+      "performance": {
+        "gather_median_ms": 0.0112,
+        "min_ms": 0.009472,
+        "device_median_ms": 0.00825312,
+        "device_readings_ms": [
+          0.00825216,
+          0.00825408
+        ],
+        "host_enqueue_ms": 0.00261255,
+        "host_bound_ratio": 0.317,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.088704,
+        "vs_ref": 7.92000005,
+        "ref_device_ms": 0.07205504,
+        "vs_ref_device": 8.73064252,
+        "ref_device_readings_ms": [
+          0.07204864,
+          0.07206144
+        ],
+        "ref_host_enqueue_ms": 0.01706414,
+        "ref_host_bound_ratio": 0.237
+      },
+      "ref_gbps": 480.23,
+      "cand_gbps": 4192.72,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.01119999960064888,
+          "min_ms": 0.009472000412642956,
+          "device_median_ms": 0.008253119885921478,
+          "host_enqueue_ms": 0.0026125460863113403,
+          "host_bound_ratio": 0.3165525428472125,
+          "device_readings_ms": [
+            0.00825215995311737,
+            0.008254079818725587
+          ]
+        },
+        "ref": {
+          "median_ms": 0.08870399743318558,
+          "min_ms": 0.08694399893283844,
+          "device_median_ms": 0.07205503940582275,
+          "host_enqueue_ms": 0.017064139246940613,
+          "host_bound_ratio": 0.23682089951867633,
+          "device_readings_ms": [
+            0.07204864025115967,
+            0.07206143856048584
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 5860
+      }
+    },
+    {
+      "seq_len": 131072,
+      "n_pages": 2048,
+      "bytes_moved": 34603008,
+      "candidate": "cuda_256_nc",
+      "rep": 0,
+      "performance": {
+        "gather_median_ms": 0.011072,
+        "min_ms": 0.009504,
+        "device_median_ms": 0.00825408,
+        "device_readings_ms": [
+          0.008256,
+          0.00825216
+        ],
+        "host_enqueue_ms": 0.00257306,
+        "host_bound_ratio": 0.312,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.0888,
+        "vs_ref": 8.02023137,
+        "ref_device_ms": 0.07206112,
+        "vs_ref_device": 8.7303637,
+        "ref_device_readings_ms": [
+          0.07207424,
+          0.072048
+        ],
+        "ref_host_enqueue_ms": 0.01736812,
+        "ref_host_bound_ratio": 0.241
+      },
+      "ref_gbps": 480.19,
+      "cand_gbps": 4192.23,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.011071999557316303,
+          "min_ms": 0.009503999724984169,
+          "device_median_ms": 0.008254080116748809,
+          "host_enqueue_ms": 0.002573058009147644,
+          "host_bound_ratio": 0.3117316494089402,
+          "device_readings_ms": [
+            0.00825600028038025,
+            0.00825215995311737
+          ]
+        },
+        "ref": {
+          "median_ms": 0.08879999816417694,
+          "min_ms": 0.08780799806118011,
+          "device_median_ms": 0.07206112146377563,
+          "host_enqueue_ms": 0.017368122935295105,
+          "host_bound_ratio": 0.24101932612894286,
+          "device_readings_ms": [
+            0.0720742416381836,
+            0.07204800128936767
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 5855
+      }
+    },
+    {
+      "seq_len": 131072,
+      "n_pages": 2048,
+      "bytes_moved": 34603008,
+      "candidate": "cuda_256_nc",
+      "rep": 1,
+      "performance": {
+        "gather_median_ms": 0.010656,
+        "min_ms": 0.009472,
+        "device_median_ms": 0.0082496,
+        "device_readings_ms": [
+          0.00824192,
+          0.00825728
+        ],
+        "host_enqueue_ms": 0.00254653,
+        "host_bound_ratio": 0.309,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.088816,
+        "vs_ref": 8.33483458,
+        "ref_device_ms": 0.07203392,
+        "vs_ref_device": 8.73180771,
+        "ref_device_readings_ms": [
+          0.0720448,
+          0.07202304
+        ],
+        "ref_host_enqueue_ms": 0.01752444,
+        "ref_host_bound_ratio": 0.243
+      },
+      "ref_gbps": 480.37,
+      "cand_gbps": 4194.51,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.01065600011497736,
+          "min_ms": 0.009472000412642956,
+          "device_median_ms": 0.008249599933624268,
+          "host_enqueue_ms": 0.002546533942222595,
+          "host_bound_ratio": 0.308685749940826,
+          "device_readings_ms": [
+            0.008241919875144959,
+            0.008257279992103577
+          ]
+        },
+        "ref": {
+          "median_ms": 0.08881599828600883,
+          "min_ms": 0.08700799942016602,
+          "device_median_ms": 0.07203392028808595,
+          "host_enqueue_ms": 0.017524436116218567,
+          "host_bound_ratio": 0.24328033301718027,
+          "device_readings_ms": [
+            0.07204480171203613,
+            0.07202303886413575
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 5866
+      }
+    },
+    {
+      "seq_len": 131072,
+      "n_pages": 2048,
+      "bytes_moved": 34603008,
+      "candidate": "cuda_256_nc",
+      "rep": 2,
+      "performance": {
+        "gather_median_ms": 0.010608,
+        "min_ms": 0.009536,
+        "device_median_ms": 0.0082656,
+        "device_readings_ms": [
+          0.00827392,
+          0.00825728
+        ],
+        "host_enqueue_ms": 0.00252299,
+        "host_bound_ratio": 0.305,
+        "in_job_ref": "paired",
+        "ref_median_ms": 0.088832,
+        "vs_ref": 8.37405736,
+        "ref_device_ms": 0.07206304,
+        "vs_ref_device": 8.71842837,
+        "ref_device_readings_ms": [
+          0.072048,
+          0.07207808
+        ],
+        "ref_host_enqueue_ms": 0.01725927,
+        "ref_host_bound_ratio": 0.24
+      },
+      "ref_gbps": 480.18,
+      "cand_gbps": 4186.39,
+      "paired": {
+        "kernel": {
+          "median_ms": 0.010607999749481678,
+          "min_ms": 0.009535999968647957,
+          "device_median_ms": 0.00826559990644455,
+          "host_enqueue_ms": 0.002522990107536316,
+          "host_bound_ratio": 0.3052398054700401,
+          "device_readings_ms": [
+            0.008273919820785522,
+            0.008257279992103577
+          ]
+        },
+        "ref": {
+          "median_ms": 0.08883199840784073,
+          "min_ms": 0.08748800307512283,
+          "device_median_ms": 0.0720630407333374,
+          "host_enqueue_ms": 0.017259269952774048,
+          "host_bound_ratio": 0.23950238259637663,
+          "device_readings_ms": [
+            0.07204800128936767,
+            0.07207808017730713
+          ]
+        },
+        "ref_error": null,
+        "order": [
+          "ref",
+          "kernel",
+          "kernel",
+          "ref"
+        ],
+        "burn_in_rounds": 5845
+      }
+    }
+  ]
+}
