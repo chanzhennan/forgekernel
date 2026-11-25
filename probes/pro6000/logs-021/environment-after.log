@@ -1,0 +1,19 @@
+Wed Nov 25 09:08:50 AM UTC 2026
+index, name, uuid, driver_version, utilization.gpu [%], memory.used [MiB], memory.total [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu
+0, CF-NG-RPBZZZ6-P, GPU-2c5d213e-219e-a207-4cba-39179b84b601, 580.105.08, 0 %, 0 MiB, 97887 MiB, 180 MHz, 405 MHz, 31
+1, CF-NG-RPBZZZ6-P, GPU-31bd7029-9fa7-f02f-e9b0-25119c764105, 580.105.08, 0 %, 0 MiB, 97887 MiB, 180 MHz, 405 MHz, 26
+2, CF-NG-RPBZZZ6-P, GPU-752fce9b-5e94-8641-b7e9-5eda37ae8370, 580.105.08, 0 %, 0 MiB, 97887 MiB, 180 MHz, 405 MHz, 25
+3, CF-NG-RPBZZZ6-P, GPU-d3ae853c-410a-f94f-44f8-e5a856ed88ee, 580.105.08, 0 %, 0 MiB, 97887 MiB, 180 MHz, 405 MHz, 26
+4, CF-NG-RPBZZZ6-P, GPU-cd4026e9-0e75-cdac-e1c2-1177e3c65f7c, 580.105.08, 0 %, 0 MiB, 97887 MiB, 180 MHz, 405 MHz, 26
+5, CF-NG-RPBZZZ6-P, GPU-519a7590-2af8-2016-91dd-788a84dcd0a2, 580.105.08, 0 %, 0 MiB, 97887 MiB, 180 MHz, 405 MHz, 26
+6, CF-NG-RPBZZZ6-P, GPU-cfe0249d-f223-ef72-b800-c7a2f92f40c2, 580.105.08, 0 %, 0 MiB, 97887 MiB, 180 MHz, 405 MHz, 27
+7, CF-NG-RPBZZZ6-P, GPU-f25ab8f9-9148-54df-82a9-a13dda9c1deb, 580.105.08, 0 %, 0 MiB, 97887 MiB, 180 MHz, 405 MHz, 27
+gpu_uuid, pid, process_name, used_gpu_memory [MiB]
+=== LIST ELF ===
+ELF file    1: fp8_fp4_ws_gather4_staged.sm_120a.cubin
+=== REMOTE SHA256 ===
+67120e51ab8f981cdb6286668fc3ca890c8f66350ed083fec369c0b495e4f527  /ssd1/zhennanc/pro6000-validation-021-20261125T170000Z-r3/fp8_fp4_ws_gather4.cu
+8e0c295ee71fe803ad960415ca2ef59b8a895da9b4306feb905bf86640090b11  /ssd1/zhennanc/pro6000-validation-021-20261125T170000Z-r3/run_fp8_fp4_ws_gather4.py
+3fc6e5394698fd3d9e23341c2f6e91cc25b415b931dc5127570e2fc8bd643b65  /ssd1/zhennanc/pro6000-validation-021-20261125T170000Z-r3/audit_fp8_fp4_ws_gather4.py
+f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228  /ssd1/zhennanc/pro6000-validation-021-20261125T170000Z-r3/builder/leaderboard.py
+383856a850589096c41fb08f0862fd93321bbf1bd26b7da069234529e3f613cd  /ssd1/zhennanc/pro6000-validation-021-20261125T170000Z-r3/build/fk_kernel_251163787be3/fk_kernel_251163787be3.so

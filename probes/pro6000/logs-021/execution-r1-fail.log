@@ -1,0 +1,65 @@
+[[BEGIN]]compile
+[[N]]compile_matrix snippet=mma_fp8_e4m3_e4m3 arch=sm_120 exit=0 key_sass_count=1
+[[N]]compile_matrix snippet=mma_fp8_e4m3_e4m3 arch=sm_120a exit=0 key_sass_count=1
+[[N]]compile_matrix snippet=mma_fp8_e5m2_e4m3 arch=sm_120 exit=0 key_sass_count=1
+[[N]]compile_matrix snippet=mma_fp8_e5m2_e4m3 arch=sm_120a exit=0 key_sass_count=1
+[[N]]compile_matrix snippet=mma_mxfp8_bs_e4m3 arch=sm_120 exit=255 key_sass_count=0
+[[N]]compile_matrix snippet=mma_mxfp8_bs_e4m3 arch=sm_120a exit=255 key_sass_count=0
+[[N]]compile_matrix snippet=mma_nvfp4_bs_e2m1 arch=sm_120 exit=255 key_sass_count=0
+[[N]]compile_matrix snippet=mma_nvfp4_bs_e2m1 arch=sm_120a exit=255 key_sass_count=0
+[[N]]compile_matrix snippet=setmaxnreg_inc_dec arch=sm_120 exit=255 key_sass_count=0
+[[N]]compile_matrix snippet=setmaxnreg_inc_dec arch=sm_120a exit=255 key_sass_count=0
+[[N]]compile_matrix snippet=tma_gather4_cta arch=sm_120 exit=0 key_sass_count=1
+[[N]]compile_matrix snippet=tma_gather4_cta arch=sm_120a exit=0 key_sass_count=1
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120a', '-lineinfo'] enable_bs=False
+Traceback (most recent call last):
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2893, in _run_ninja_build
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ninja', '-v', '-j', '1']' returned non-zero exit status 255.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/ssd1/zhennanc/pro6000-validation-021-20261125T170000Z/run_fp8_fp4_ws_gather4.py", line 431, in main
+    stage(args.stage)
+  File "/ssd1/zhennanc/pro6000-validation-021-20261125T170000Z/run_fp8_fp4_ws_gather4.py", line 237, in stage
+    fn = load_cuda_entry(staged_cu, "has_sm120a_blockscaled")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ssd1/zhennanc/pro6000-validation-021-20261125T170000Z/builder/leaderboard.py", line 480, in load_cuda_entry
+    mod = ext.load(name=module, sources=[str(build / path.name)],
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 1927, in load
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2382, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2543, in _write_ninja_file_and_build_library
+    _run_ninja_build(
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/cpp_extension.py", line 2910, in _run_ninja_build
+    raise RuntimeError(message) from e
+RuntimeError: Error building extension 'fk_kernel_82e3f85ec03a': [1/2] ccache /usr/local/cuda/bin/nvcc -MD -MF fp8_fp4_ws_gather4_staged.cuda.o.d -DTORCH_EXTENSION_NAME=fk_kernel_82e3f85ec03a -DTORCH_API_INCLUDE_EXTENSION_H -I/usr/local/cutlass/include -I/usr/local/cutlass/tools/util/include -isystem /opt/sglang/lib/python3.12/site-packages/torch/include -isystem /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 --use_fast_math -arch=sm_120a -lineinfo -std=c++20 -c /ssd1/zhennanc/pro6000-validation-021-20261125T170000Z/build/fk_kernel_82e3f85ec03a/fp8_fp4_ws_gather4_staged.cu -o fp8_fp4_ws_gather4_staged.cuda.o 
+FAILED: [code=255] fp8_fp4_ws_gather4_staged.cuda.o 
+ccache /usr/local/cuda/bin/nvcc -MD -MF fp8_fp4_ws_gather4_staged.cuda.o.d -DTORCH_EXTENSION_NAME=fk_kernel_82e3f85ec03a -DTORCH_API_INCLUDE_EXTENSION_H -I/usr/local/cutlass/include -I/usr/local/cutlass/tools/util/include -isystem /opt/sglang/lib/python3.12/site-packages/torch/include -isystem /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 --use_fast_math -arch=sm_120a -lineinfo -std=c++20 -c /ssd1/zhennanc/pro6000-validation-021-20261125T170000Z/build/fk_kernel_82e3f85ec03a/fp8_fp4_ws_gather4_staged.cu -o fp8_fp4_ws_gather4_staged.cuda.o 
+/ssd1/zhennanc/pro6000-validation-021-20261125T170000Z/build/fk_kernel_82e3f85ec03a/fp8_fp4_ws_gather4_staged.cu(224): warning #177-D: variable "sfa" was declared but never referenced
+    uint32_t sfa = in[6], sfb = in[7];
+             ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/ssd1/zhennanc/pro6000-validation-021-20261125T170000Z/build/fk_kernel_82e3f85ec03a/fp8_fp4_ws_gather4_staged.cu(224): warning #177-D: variable "sfb" was declared but never referenced
+    uint32_t sfa = in[6], sfb = in[7];
+                          ^
+
+ptxas /tmp/tmpxft_00003785_00000000-7_fp8_fp4_ws_gather4_staged.compute_120.ptx, line 1338; error   : Instruction 'setmaxnreg.dec' not supported on .target 'sm_120'
+ptxas /tmp/tmpxft_00003785_00000000-7_fp8_fp4_ws_gather4_staged.compute_120.ptx, line 1544; error   : Instruction 'setmaxnreg.inc' not supported on .target 'sm_120'
+ptxas fatal   : Ptx assembly aborted due to errors
+ninja: build stopped: subcommand failed.
+
+PROBE FAIL max_diff=nan # compile
+PROBE FAIL max_diff=nan # compile exit=1
+DIGEST [{"stage": "compile", "exit": 1, "wall_seconds": 37.307, "pass": false}]
+REMOTE_EXIT=1
+command terminated with exit code 1
+KUBECTL_EXIT=1

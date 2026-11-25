@@ -1,0 +1,110 @@
+[
+  {
+    "snippet": "mma_fp8_e4m3_e4m3",
+    "arch": "sm_120",
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*0060*/                   QMMA.16832.F32.E4M3.E4M3 R4, R4, R2, RZ ;  /* 0x000000020404727a */"
+    ]
+  },
+  {
+    "snippet": "mma_fp8_e4m3_e4m3",
+    "arch": "sm_120a",
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*0060*/                   QMMA.16832.F32.E4M3.E4M3 R4, R4, R2, RZ ;  /* 0x000000020404727a */"
+    ]
+  },
+  {
+    "snippet": "mma_fp8_e5m2_e4m3",
+    "arch": "sm_120",
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*0060*/                   QMMA.16832.F32.E5M2.E4M3 R4, R4, R2, RZ ;  /* 0x000000020404727a */"
+    ]
+  },
+  {
+    "snippet": "mma_fp8_e5m2_e4m3",
+    "arch": "sm_120a",
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*0060*/                   QMMA.16832.F32.E5M2.E4M3 R4, R4, R2, RZ ;  /* 0x000000020404727a */"
+    ]
+  },
+  {
+    "snippet": "mma_mxfp8_bs_e4m3",
+    "arch": "sm_120",
+    "exit_code": 255,
+    "passed": false,
+    "compiler_output": "ptxas /tmp/tmpxft_000036ea_00000000-6_mma_mxfp8_bs_e4m3.ptx, line 46; error   : Instruction 'mma with block scale' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_000036ea_00000000-6_mma_mxfp8_bs_e4m3.ptx, line 46; error   : Feature '.kind::mxf8f6f4' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_000036ea_00000000-6_mma_mxfp8_bs_e4m3.ptx, line 46; error   : Feature '.block_scale' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_000036ea_00000000-6_mma_mxfp8_bs_e4m3.ptx, line 46; error   : Feature '.scale_vec::1X' not supported on .target 'sm_120'\nptxas fatal   : Ptx assembly aborted due to errors",
+    "key_sass": []
+  },
+  {
+    "snippet": "mma_mxfp8_bs_e4m3",
+    "arch": "sm_120a",
+    "exit_code": 255,
+    "passed": false,
+    "compiler_output": "ptxas /tmp/tmpxft_000036f9_00000000-7_mma_mxfp8_bs_e4m3.compute_120.ptx, line 46; error   : Instruction 'mma with block scale' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_000036f9_00000000-7_mma_mxfp8_bs_e4m3.compute_120.ptx, line 46; error   : Feature '.kind::mxf8f6f4' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_000036f9_00000000-7_mma_mxfp8_bs_e4m3.compute_120.ptx, line 46; error   : Feature '.block_scale' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_000036f9_00000000-7_mma_mxfp8_bs_e4m3.compute_120.ptx, line 46; error   : Feature '.scale_vec::1X' not supported on .target 'sm_120'\nptxas fatal   : Ptx assembly aborted due to errors",
+    "key_sass": []
+  },
+  {
+    "snippet": "mma_nvfp4_bs_e2m1",
+    "arch": "sm_120",
+    "exit_code": 255,
+    "passed": false,
+    "compiler_output": "ptxas /tmp/tmpxft_00003708_00000000-6_mma_nvfp4_bs_e2m1.ptx, line 46; error   : Instruction 'mma with block scale' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003708_00000000-6_mma_nvfp4_bs_e2m1.ptx, line 46; error   : Illegal modifier '.scale_vec::2X' for instruction 'mma' with type '.ue4m3'\nptxas /tmp/tmpxft_00003708_00000000-6_mma_nvfp4_bs_e2m1.ptx, line 46; error   : Illegal modifier '.kind::mxf4nvf4' for instruction 'mma' with type '.ue4m3'\nptxas /tmp/tmpxft_00003708_00000000-6_mma_nvfp4_bs_e2m1.ptx, line 46; error   : Illegal modifier '.scale_vec::2X' for instruction 'mma' with type '.ue4m3'\nptxas /tmp/tmpxft_00003708_00000000-6_mma_nvfp4_bs_e2m1.ptx, line 46; error   : Feature '.kind::mxf4nvf4' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003708_00000000-6_mma_nvfp4_bs_e2m1.ptx, line 46; error   : Feature '.block_scale' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003708_00000000-6_mma_nvfp4_bs_e2m1.ptx, line 46; error   : Feature '.scale_vec::2X' not supported on .target 'sm_120'\nptxas fatal   : Ptx assembly aborted due to errors",
+    "key_sass": []
+  },
+  {
+    "snippet": "mma_nvfp4_bs_e2m1",
+    "arch": "sm_120a",
+    "exit_code": 255,
+    "passed": false,
+    "compiler_output": "ptxas /tmp/tmpxft_00003717_00000000-7_mma_nvfp4_bs_e2m1.compute_120.ptx, line 46; error   : Instruction 'mma with block scale' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003717_00000000-7_mma_nvfp4_bs_e2m1.compute_120.ptx, line 46; error   : Illegal modifier '.scale_vec::2X' for instruction 'mma' with type '.ue4m3'\nptxas /tmp/tmpxft_00003717_00000000-7_mma_nvfp4_bs_e2m1.compute_120.ptx, line 46; error   : Illegal modifier '.kind::mxf4nvf4' for instruction 'mma' with type '.ue4m3'\nptxas /tmp/tmpxft_00003717_00000000-7_mma_nvfp4_bs_e2m1.compute_120.ptx, line 46; error   : Illegal modifier '.scale_vec::2X' for instruction 'mma' with type '.ue4m3'\nptxas /tmp/tmpxft_00003717_00000000-7_mma_nvfp4_bs_e2m1.compute_120.ptx, line 46; error   : Feature '.kind::mxf4nvf4' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003717_00000000-7_mma_nvfp4_bs_e2m1.compute_120.ptx, line 46; error   : Feature '.block_scale' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003717_00000000-7_mma_nvfp4_bs_e2m1.compute_120.ptx, line 46; error   : Feature '.scale_vec::2X' not supported on .target 'sm_120'\nptxas fatal   : Ptx assembly aborted due to errors",
+    "key_sass": []
+  },
+  {
+    "snippet": "setmaxnreg_inc_dec",
+    "arch": "sm_120",
+    "exit_code": 255,
+    "passed": false,
+    "compiler_output": "ptxas /tmp/tmpxft_00003726_00000000-6_setmaxnreg_inc_dec.ptx, line 30; error   : Instruction 'setmaxnreg.dec' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003726_00000000-6_setmaxnreg_inc_dec.ptx, line 36; error   : Instruction 'setmaxnreg.inc' not supported on .target 'sm_120'\nptxas fatal   : Ptx assembly aborted due to errors",
+    "key_sass": []
+  },
+  {
+    "snippet": "setmaxnreg_inc_dec",
+    "arch": "sm_120a",
+    "exit_code": 255,
+    "passed": false,
+    "compiler_output": "ptxas /tmp/tmpxft_00003735_00000000-7_setmaxnreg_inc_dec.compute_120.ptx, line 30; error   : Instruction 'setmaxnreg.dec' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003735_00000000-7_setmaxnreg_inc_dec.compute_120.ptx, line 36; error   : Instruction 'setmaxnreg.inc' not supported on .target 'sm_120'\nptxas fatal   : Ptx assembly aborted due to errors",
+    "key_sass": []
+  },
+  {
+    "snippet": "tma_gather4_cta",
+    "arch": "sm_120",
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*01c0*/                   UTMALDG.2D.GATHER4 [UR8], [UR18] ;             /* 0x00000008120075b4 */"
+    ]
+  },
+  {
+    "snippet": "tma_gather4_cta",
+    "arch": "sm_120a",
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*01c0*/                   UTMALDG.2D.GATHER4 [UR8], [UR18] ;             /* 0x00000008120075b4 */"
+    ]
+  }
+]

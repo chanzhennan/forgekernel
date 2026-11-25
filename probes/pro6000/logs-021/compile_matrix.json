@@ -1,0 +1,258 @@
+[
+  {
+    "snippet": "mma_fp8_e4m3_e4m3",
+    "arch": "sm_120",
+    "nvcc_flags": [
+      "-arch=sm_120"
+    ],
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*0060*/                   QMMA.16832.F32.E4M3.E4M3 R4, R4, R2, RZ ;  /* 0x000000020404727a */"
+    ]
+  },
+  {
+    "snippet": "mma_fp8_e4m3_e4m3",
+    "arch": "arch_sm_120a",
+    "nvcc_flags": [
+      "-arch=sm_120a"
+    ],
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*0060*/                   QMMA.16832.F32.E4M3.E4M3 R4, R4, R2, RZ ;  /* 0x000000020404727a */"
+    ]
+  },
+  {
+    "snippet": "mma_fp8_e4m3_e4m3",
+    "arch": "gencode_compute_120a_sm_120a",
+    "nvcc_flags": [
+      "-gencode=arch=compute_120a,code=sm_120a"
+    ],
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*0060*/                   QMMA.16832.F32.E4M3.E4M3 R4, R4, R2, RZ ;  /* 0x000000020404727a */"
+    ]
+  },
+  {
+    "snippet": "mma_fp8_e5m2_e4m3",
+    "arch": "sm_120",
+    "nvcc_flags": [
+      "-arch=sm_120"
+    ],
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*0060*/                   QMMA.16832.F32.E5M2.E4M3 R4, R4, R2, RZ ;  /* 0x000000020404727a */"
+    ]
+  },
+  {
+    "snippet": "mma_fp8_e5m2_e4m3",
+    "arch": "arch_sm_120a",
+    "nvcc_flags": [
+      "-arch=sm_120a"
+    ],
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*0060*/                   QMMA.16832.F32.E5M2.E4M3 R4, R4, R2, RZ ;  /* 0x000000020404727a */"
+    ]
+  },
+  {
+    "snippet": "mma_fp8_e5m2_e4m3",
+    "arch": "gencode_compute_120a_sm_120a",
+    "nvcc_flags": [
+      "-gencode=arch=compute_120a,code=sm_120a"
+    ],
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*0060*/                   QMMA.16832.F32.E5M2.E4M3 R4, R4, R2, RZ ;  /* 0x000000020404727a */"
+    ]
+  },
+  {
+    "snippet": "mma_mxfp8_bs_e4m3",
+    "arch": "sm_120",
+    "nvcc_flags": [
+      "-arch=sm_120"
+    ],
+    "exit_code": 255,
+    "passed": false,
+    "compiler_output": "ptxas /tmp/tmpxft_00003bca_00000000-6_mma_mxfp8_bs_e4m3.ptx, line 46; error   : Instruction 'mma with block scale' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003bca_00000000-6_mma_mxfp8_bs_e4m3.ptx, line 46; error   : Feature '.kind::mxf8f6f4' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003bca_00000000-6_mma_mxfp8_bs_e4m3.ptx, line 46; error   : Feature '.block_scale' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003bca_00000000-6_mma_mxfp8_bs_e4m3.ptx, line 46; error   : Feature '.scale_vec::1X' not supported on .target 'sm_120'\nptxas fatal   : Ptx assembly aborted due to errors",
+    "key_sass": []
+  },
+  {
+    "snippet": "mma_mxfp8_bs_e4m3",
+    "arch": "arch_sm_120a",
+    "nvcc_flags": [
+      "-arch=sm_120a"
+    ],
+    "exit_code": 255,
+    "passed": false,
+    "compiler_output": "ptxas /tmp/tmpxft_00003bd9_00000000-7_mma_mxfp8_bs_e4m3.compute_120.ptx, line 46; error   : Instruction 'mma with block scale' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003bd9_00000000-7_mma_mxfp8_bs_e4m3.compute_120.ptx, line 46; error   : Feature '.kind::mxf8f6f4' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003bd9_00000000-7_mma_mxfp8_bs_e4m3.compute_120.ptx, line 46; error   : Feature '.block_scale' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003bd9_00000000-7_mma_mxfp8_bs_e4m3.compute_120.ptx, line 46; error   : Feature '.scale_vec::1X' not supported on .target 'sm_120'\nptxas fatal   : Ptx assembly aborted due to errors",
+    "key_sass": []
+  },
+  {
+    "snippet": "mma_mxfp8_bs_e4m3",
+    "arch": "gencode_compute_120a_sm_120a",
+    "nvcc_flags": [
+      "-gencode=arch=compute_120a,code=sm_120a"
+    ],
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*0060*/                   QMMA.SF.16832.F32.E4M3.E4M3.E8 R4, R4, R2, RZ, R8, R9, URZ ;  /* 0x709008020404747a */"
+    ]
+  },
+  {
+    "snippet": "mma_nvfp4_bs_e2m1",
+    "arch": "sm_120",
+    "nvcc_flags": [
+      "-arch=sm_120"
+    ],
+    "exit_code": 255,
+    "passed": false,
+    "compiler_output": "ptxas /tmp/tmpxft_00003bff_00000000-6_mma_nvfp4_bs_e2m1.ptx, line 46; error   : Instruction 'mma with block scale' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003bff_00000000-6_mma_nvfp4_bs_e2m1.ptx, line 46; error   : Feature '.kind::mxf4nvf4' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003bff_00000000-6_mma_nvfp4_bs_e2m1.ptx, line 46; error   : Feature '.block_scale' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003bff_00000000-6_mma_nvfp4_bs_e2m1.ptx, line 46; error   : Feature '.scale_vec::4X' not supported on .target 'sm_120'\nptxas fatal   : Ptx assembly aborted due to errors",
+    "key_sass": []
+  },
+  {
+    "snippet": "mma_nvfp4_bs_e2m1",
+    "arch": "arch_sm_120a",
+    "nvcc_flags": [
+      "-arch=sm_120a"
+    ],
+    "exit_code": 255,
+    "passed": false,
+    "compiler_output": "ptxas /tmp/tmpxft_00003c0e_00000000-7_mma_nvfp4_bs_e2m1.compute_120.ptx, line 46; error   : Instruction 'mma with block scale' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003c0e_00000000-7_mma_nvfp4_bs_e2m1.compute_120.ptx, line 46; error   : Feature '.kind::mxf4nvf4' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003c0e_00000000-7_mma_nvfp4_bs_e2m1.compute_120.ptx, line 46; error   : Feature '.block_scale' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003c0e_00000000-7_mma_nvfp4_bs_e2m1.compute_120.ptx, line 46; error   : Feature '.scale_vec::4X' not supported on .target 'sm_120'\nptxas fatal   : Ptx assembly aborted due to errors",
+    "key_sass": []
+  },
+  {
+    "snippet": "mma_nvfp4_bs_e2m1",
+    "arch": "gencode_compute_120a_sm_120a",
+    "nvcc_flags": [
+      "-gencode=arch=compute_120a,code=sm_120a"
+    ],
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*0060*/                   OMMA.SF.16864.F32.E2M1.E2M1.UE4M3.4X R4, R4, R2, RZ, R8, R9, URZ ;  /* 0x709008020404747f */"
+    ]
+  },
+  {
+    "snippet": "tcgen05_alloc_check",
+    "arch": "sm_120",
+    "nvcc_flags": [
+      "-arch=sm_120"
+    ],
+    "exit_code": 255,
+    "passed": false,
+    "compiler_output": "ptxas /tmp/tmpxft_00003c34_00000000-6_tcgen05_alloc_check.ptx, line 28; error   : Instruction 'tcgen05.alloc' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003c34_00000000-6_tcgen05_alloc_check.ptx, line 28; error   : Feature '.cta_group::1' not supported on .target 'sm_120'\nptxas fatal   : Ptx assembly aborted due to errors",
+    "key_sass": []
+  },
+  {
+    "snippet": "tcgen05_alloc_check",
+    "arch": "arch_sm_120a",
+    "nvcc_flags": [
+      "-arch=sm_120a"
+    ],
+    "exit_code": 255,
+    "passed": false,
+    "compiler_output": "ptxas /tmp/tmpxft_00003c43_00000000-7_tcgen05_alloc_check.compute_120.ptx, line 28; error   : Instruction 'tcgen05.alloc' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003c43_00000000-7_tcgen05_alloc_check.compute_120.ptx, line 28; error   : Feature '.cta_group::1' not supported on .target 'sm_120'\nptxas fatal   : Ptx assembly aborted due to errors",
+    "key_sass": []
+  },
+  {
+    "snippet": "tcgen05_alloc_check",
+    "arch": "gencode_compute_120a_sm_120a",
+    "nvcc_flags": [
+      "-gencode=arch=compute_120a,code=sm_120a"
+    ],
+    "exit_code": 255,
+    "passed": false,
+    "compiler_output": "ptxas /tmp/tmpxft_00003c52_00000000-6_tcgen05_alloc_check.ptx, line 28; error   : Instruction 'tcgen05.alloc' not supported on .target 'sm_120a'\nptxas /tmp/tmpxft_00003c52_00000000-6_tcgen05_alloc_check.ptx, line 28; error   : Feature '.cta_group::1' not supported on .target 'sm_120a'\nptxas fatal   : Ptx assembly aborted due to errors",
+    "key_sass": []
+  },
+  {
+    "snippet": "setmaxnreg_inc_dec",
+    "arch": "sm_120",
+    "nvcc_flags": [
+      "-arch=sm_120"
+    ],
+    "exit_code": 255,
+    "passed": false,
+    "compiler_output": "ptxas /tmp/tmpxft_00003c61_00000000-6_setmaxnreg_inc_dec.ptx, line 30; error   : Instruction 'setmaxnreg.dec' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003c61_00000000-6_setmaxnreg_inc_dec.ptx, line 36; error   : Instruction 'setmaxnreg.inc' not supported on .target 'sm_120'\nptxas fatal   : Ptx assembly aborted due to errors",
+    "key_sass": []
+  },
+  {
+    "snippet": "setmaxnreg_inc_dec",
+    "arch": "arch_sm_120a",
+    "nvcc_flags": [
+      "-arch=sm_120a"
+    ],
+    "exit_code": 255,
+    "passed": false,
+    "compiler_output": "ptxas /tmp/tmpxft_00003c70_00000000-7_setmaxnreg_inc_dec.compute_120.ptx, line 30; error   : Instruction 'setmaxnreg.dec' not supported on .target 'sm_120'\nptxas /tmp/tmpxft_00003c70_00000000-7_setmaxnreg_inc_dec.compute_120.ptx, line 36; error   : Instruction 'setmaxnreg.inc' not supported on .target 'sm_120'\nptxas fatal   : Ptx assembly aborted due to errors",
+    "key_sass": []
+  },
+  {
+    "snippet": "setmaxnreg_inc_dec",
+    "arch": "gencode_compute_120a_sm_120a",
+    "nvcc_flags": [
+      "-gencode=arch=compute_120a,code=sm_120a"
+    ],
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*0060*/                   USETMAXREG.DEALLOC.CTAPOOL 0x28 ;               /* 0x00000028000079c8 */",
+      "/*00b0*/                   USETMAXREG.TRY_ALLOC.CTAPOOL UP0, 0xa8 ;        /* 0x000000a8000079c8 */"
+    ]
+  },
+  {
+    "snippet": "tma_gather4_cta",
+    "arch": "sm_120",
+    "nvcc_flags": [
+      "-arch=sm_120"
+    ],
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*01c0*/                   UTMALDG.2D.GATHER4 [UR8], [UR18] ;             /* 0x00000008120075b4 */"
+    ]
+  },
+  {
+    "snippet": "tma_gather4_cta",
+    "arch": "arch_sm_120a",
+    "nvcc_flags": [
+      "-arch=sm_120a"
+    ],
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*01c0*/                   UTMALDG.2D.GATHER4 [UR8], [UR18] ;             /* 0x00000008120075b4 */"
+    ]
+  },
+  {
+    "snippet": "tma_gather4_cta",
+    "arch": "gencode_compute_120a_sm_120a",
+    "nvcc_flags": [
+      "-gencode=arch=compute_120a,code=sm_120a"
+    ],
+    "exit_code": 0,
+    "passed": true,
+    "compiler_output": "",
+    "key_sass": [
+      "/*01c0*/                   UTMALDG.2D.GATHER4 [UR8], [UR18] ;             /* 0x00000008120075b4 */"
+    ]
+  }
+]

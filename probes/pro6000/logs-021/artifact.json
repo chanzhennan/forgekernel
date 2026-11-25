@@ -1,0 +1,15 @@
+{
+  "module": "fk_kernel_251163787be3",
+  "binary": "/ssd1/zhennanc/pro6000-validation-021-20261125T170000Z-r3/build/fk_kernel_251163787be3/fk_kernel_251163787be3.so",
+  "binary_sha256": "383856a850589096c41fb08f0862fd93321bbf1bd26b7da069234529e3f613cd",
+  "source_sha256": "67120e51ab8f981cdb6286668fc3ca890c8f66350ed083fec369c0b495e4f527",
+  "staged_source_sha256": "387d4cae353e613c0a2fe22fd42de72769e6fbf8e917f530b21a68274e272b2a",
+  "flags": [
+    "-O3",
+    "--use_fast_math",
+    "-gencode=arch=compute_120a,code=sm_120a",
+    "-lineinfo",
+    "-DENABLE_SM120A_BLOCKSCALED=1"
+  ],
+  "enable_bs": true
+}

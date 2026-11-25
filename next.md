@@ -24,11 +24,12 @@
 - 已完成：018实测四项机制（PDL `PREEXIT`/`ACQBULK`、Softmax交接段ILP/max/16B flags、RMEM运行期下标栈帧spill、BF16瞬态拓宽），以及方法学2条目（`gpu_probe_ladder`/`smem_traffic_triage`），均已收录SM120 KB并通过原loader/lint复验（精确25文件，lint 0）。
 - 已完成：019实测TMA 2D/3D（`UTMALDG.2D`/`UTMASTG.2D`/`UTMALDG.3D`，box上限256确认；`.shared::cta` 0 CALL/STACK=0/915.6cyc vs `.shared::cluster` 1 CALL/STACK=8/1048.1cyc）、`mbarrier` Ring 4种形态（`S=3` running counter 消 `IMAD.HI`；`S=4` 较 `S=3` 快约20%–22%）与CLC动态队列（188 CTA启动并动态认领1860项，2048项精确1次，误差0）；已限定收录SM120 KB（5条目），原loader/lint复验通过（精确30文件，lint 0）。
 - 已完成：020基于SM120 KB的端到端高性能算子验收（全4个kernel `STACK=0, 0 LDL/STL`）：(A) Fused BF16 RMSNorm 8组测试（含非16对齐尾部与2B偏移回退）误差0.0，`4096×4096` / `4096×8192` 较 PyTorch unfused 快 `18.62x / 36.24x`，较 `torch.F.rms_norm` 快 `1.340x / 1.393x`；(B) Tensor Core BF16 GEMM（`mma.sync.m16n8k16` + 3-stage `cp.async` + SW128 + `ldmatrix.x4`）3组小整数误差0.0、`4096×4096×2048` 达 `291.6 TFLOPS`（`76.7%` cuBLAS，`2048³` / `2048²×4096` 为 `209.6 / 223.8 TFLOPS`，`72.7% / 68.3%` cuBLAS）。
-- 未完成：实际 LLM 模型驱动的完整 `forge run` 闭环验收（及按需迭代 GEMM Split-K / TMA 2D / `stmatrix` epilogue）。
-- 当前分支 `feat/pro6000-sm120`；已配置远端 `origin -> https://github.com/chanzhennan/forgekernel.git`（原上游保留为 `upstream`）；既有服务保留。
+- 已完成：021切换至新授权 Pod `yanghanshuo-dev`（容器 `dev`，GPU0 UUID `GPU-2c5d213e-219e-a207-4cba-39179b84b601`）完成三目标编译矩阵与实测：确立 `-gencode=arch=compute_120a,code=sm_120a` 为 `setmaxnreg` 与 MXFP8/NVFP4 block-scaled 必需目标（`-arch=sm_120a` 降级 `.target sm_120` 失败），`tcgen05` 三目标全拒；FP8/MXFP8/NVFP4（`.scale_vec::4X`）、`setmaxnreg` 与 TMA `gather4` 27 项全部 `max_diff=0.0`，已收录 3 条目至 SM120 KB（精确 33 文件，原 loader/lint 0 issues）。
+- 未完成：用户指定的高性能算子开发及实际 LLM 驱动的完整 `forge run` 闭环验收。
+- 当前分支 `feat/pro6000-sm120`；已配置远端 `origin -> https://github.com/chanzhennan/forgekernel.git`（原上游保留为 `upstream`）；当前授权测试 Pod 为 `yanghanshuo-dev`（目录 `/ssd1/zhennanc`）。
 
 ## 下一项
-001–020 全部实测与 30 文件 `hw_kb/cuda/sm120/` 已收口并提交；下一项可按需开启实际 LLM 驱动的 `forge run` 生成闭环或进一步迭代 GEMM（Split-K / TMA 2D / `stmatrix` epilogue）。
+SM120 硬件知识库核心 spec 已全部对齐并实测认证（33 文件全部通过原 `lint_kb_dir`），等待用户指定目标算子，直接开始在 `yanghanshuo-dev` 上开发与验收。
 用户已确认服务 sleep、允许测试；绝不 kill/restart/修改服务。008单卡计时阶段限90秒、显式buffers≤128MiB，实际48MiB；编译限180秒。
 已查到 probe 结构示例、CUDA builder 和计时工具；builder 默认 SM100a，SM120 须显式指定目标。
 官方网页获取失败，硬件能力原文核验待完成。
@@ -58,6 +59,7 @@
 | [018](docs/pro6000/benchmarks/018-pdl-ilp-rmem.md) | PDL(`PREEXIT`/`ACQBULK`)、Softmax交接段ILP/max/flags、RMEM运行期下标栈帧spill、BF16瞬态拓宽 | PASS | PASS：20项契约，overall_max_diff=3.24e-5 | PDL早触发B提前-129.9μs，16MiB paired快1.5%–1.8%；`fmaxf`(`FMNMX`)较三元快1.30x(324→249cyc)，16B flags `LDS.128`快15.0x(176.4→11.7cyc)；运行期表`STACK=48`(1638cyc)→游标/展开`STACK=0`(1301/1429cyc)；BF16上限溢出`STACK=184`(慢1.35x) |
 | [019](docs/pro6000/benchmarks/019-tma-mbarrier-clc.md) | TMA 2D/3D(`UTMALDG`/`UTMASTG`/box上限256)、`mbarrier` Ring 4形态(`S=3/4`)与CLC动态队列(`2048`项) | PASS | PASS：28项契约，max_diff=0.0（首轮r1主上下文201失败已留档） | TMA 2D `.shared::cta` 0 CALL/STACK=0(915.6cyc) vs `.shared::cluster` 1 CALL/STACK=8(1048.1cyc, 慢1.145x)；Ring `S=3` running counter 消`IMAD.HI`，`S=4`快~20%–22%；CLC 188 CTA动态认领1860项无重无漏 |
 | [020](docs/pro6000/benchmarks/020-op-e2e-acceptance.md) | 基于SM120 KB端到端算子验收：Fused BF16 RMSNorm & Tensor Core BF16 GEMM (`STACK=0`, 0 spill) | PASS | PASS：RMSNorm 8组误差0.0；GEMM 3组小整数0.0、3组随机rel_l2≤1.48e-4 | RMSNorm `4096×4096`/`4096×8192` 快 PyTorch unfused `18.62x/36.24x`、快 `F.rms_norm` `1.340x/1.393x`（`64×4096` host-bound）；GEMM `4096²×2048` 达 `291.6 TFLOPS`（`76.7%` cuBLAS），`2048³`/`2048²×4096` `209.6/223.8 TFLOPS`（`72.7%/68.3%` cuBLAS） |
+| [021](docs/pro6000/benchmarks/021-fp8-fp4-ws-gather4.md) | FP8/MXFP8/NVFP4(`.scale_vec::4X`) `mma.sync`、`setmaxnreg` WS与TMA `gather4`三目标矩阵与实测（新Pod `yanghanshuo-dev`） | PASS（`-gencode=arch=compute_120a,code=sm_120a` 必需，`tcgen05` 三目标全拒） | PASS：27项契约（16 MMA + 8 WS + 3 gather4），误差0.0（r1/r2失败留档） | 4种MMA链距周期一致：128T `D=1/2/4` 约 `30.2/23.1/20.0` cyc/MMA，256T 约 `33.2/31.8/32.3` cyc/MMA；`gather4` `1309–1833` cyc |
 
 ## 配置集成（非 microbenchmark）
 - [009](docs/pro6000/009-task-pipeline.md)：历史CPU配置验收 **FAIL**，证据保留。

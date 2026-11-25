@@ -1,0 +1,24 @@
+[[BEGIN]]compile
+[[N]]compile_matrix snippet=mma_fp8_e4m3_e4m3 arch=sm_120 exit=0 key_sass_count=1
+[[N]]compile_matrix snippet=mma_fp8_e4m3_e4m3 arch=arch_sm_120a exit=0 key_sass_count=1
+[[N]]compile_matrix snippet=mma_fp8_e4m3_e4m3 arch=gencode_compute_120a_sm_120a exit=0 key_sass_count=1
+[[N]]compile_matrix snippet=mma_fp8_e5m2_e4m3 arch=sm_120 exit=0 key_sass_count=1
+[[N]]compile_matrix snippet=mma_fp8_e5m2_e4m3 arch=arch_sm_120a exit=0 key_sass_count=1
+[[N]]compile_matrix snippet=mma_fp8_e5m2_e4m3 arch=gencode_compute_120a_sm_120a exit=0 key_sass_count=1
+[[N]]compile_matrix snippet=mma_mxfp8_bs_e4m3 arch=sm_120 exit=255 key_sass_count=0
+[[N]]compile_matrix snippet=mma_mxfp8_bs_e4m3 arch=arch_sm_120a exit=255 key_sass_count=0
+[[N]]compile_matrix snippet=mma_mxfp8_bs_e4m3 arch=gencode_compute_120a_sm_120a exit=0 key_sass_count=1
+[[N]]compile_matrix snippet=mma_nvfp4_bs_e2m1 arch=sm_120 exit=255 key_sass_count=0
+[[N]]compile_matrix snippet=mma_nvfp4_bs_e2m1 arch=arch_sm_120a exit=255 key_sass_count=0
+[[N]]compile_matrix snippet=mma_nvfp4_bs_e2m1 arch=gencode_compute_120a_sm_120a exit=0 key_sass_count=1
+[[N]]compile_matrix snippet=tcgen05_alloc_check arch=sm_120 exit=255 key_sass_count=0
+[[N]]compile_matrix snippet=tcgen05_alloc_check arch=arch_sm_120a exit=255 key_sass_count=0
+[[N]]compile_matrix snippet=tcgen05_alloc_check arch=gencode_compute_120a_sm_120a exit=255 key_sass_count=0
+[[N]]compile_matrix snippet=setmaxnreg_inc_dec arch=sm_120 exit=255 key_sass_count=0
+[[N]]compile_matrix snippet=setmaxnreg_inc_dec arch=arch_sm_120a exit=255 key_sass_count=0
+[[N]]compile_matrix snippet=setmaxnreg_inc_dec arch=gencode_compute_120a_sm_120a exit=0 key_sass_count=2
+[[N]]compile_matrix snippet=tma_gather4_cta arch=sm_120 exit=0 key_sass_count=1
+[[N]]compile_matrix snippet=tma_gather4_cta arch=arch_sm_120a exit=0 key_sass_count=1
+[[N]]compile_matrix snippet=tma_gather4_cta arch=gencode_compute_120a_sm_120a exit=0 key_sass_count=1
+[[N]]flags=['-O3', '--use_fast_math', '-gencode=arch=compute_120a,code=sm_120a', '-lineinfo', '-DENABLE_SM120A_BLOCKSCALED=1'] enable_bs=True
+[[N]]compile=PASS {"module": "fk_kernel_251163787be3", "binary": "/ssd1/zhennanc/pro6000-validation-021-20261125T170000Z-r3/build/fk_kernel_251163787be3/fk_kernel_251163787be3.so", "binary_sha256": "383856a850589096c41fb08f0862fd93321bbf1bd26b7da069234529e3f613cd", "source_sha256": "67120e51ab8f981cdb6286668fc3ca890c8f66350ed083fec369c0b495e4f527", "staged_source_sha256": "387d4cae353e613c0a2fe22fd42de72769e6fbf8e917f530b21a68274e272b2a", "flags": ["-O3", "--use_fast_math", "-gencode=arch=compute_120a,code=sm_120a", "-lineinfo", "-DENABLE_SM120A_BLOCKSCALED=1"], "enable_bs": true}

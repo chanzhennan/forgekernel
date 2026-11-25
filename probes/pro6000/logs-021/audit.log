@@ -1,0 +1,19 @@
+OVERALL_MAX_DIFF 0.0
+PARSER_VERDICT ProbeVerdict(passed=True, max_diff=0.0, numeric=True, found=True, reason='', contracts=(ProbeContract(index=1, verdict='PASS', raw='0.0', note='fp8-fp4-ws-gather4 cases=27'),), reading=None)
+FUNC _Z10mma_dist_kILi1ELi0EEvPKjPfPmi REG= 18 STACK= 0 static= 56
+FUNC _Z10mma_dist_kILi1ELi1EEvPKjPfPmi REG= 18 STACK= 0 static= 56
+FUNC _Z10mma_dist_kILi1ELi2EEvPKjPfPmi REG= 18 STACK= 0 static= 56
+FUNC _Z10mma_dist_kILi1ELi3EEvPKjPfPmi REG= 18 STACK= 0 static= 56
+FUNC _Z10mma_dist_kILi2ELi0EEvPKjPfPmi REG= 20 STACK= 0 static= 56
+FUNC _Z10mma_dist_kILi2ELi1EEvPKjPfPmi REG= 20 STACK= 0 static= 56
+FUNC _Z10mma_dist_kILi2ELi2EEvPKjPfPmi REG= 22 STACK= 0 static= 64
+FUNC _Z10mma_dist_kILi2ELi3EEvPKjPfPmi REG= 22 STACK= 0 static= 64
+FUNC _Z10mma_dist_kILi4ELi0EEvPKjPfPmi REG= 28 STACK= 0 static= 72
+FUNC _Z10mma_dist_kILi4ELi1EEvPKjPfPmi REG= 28 STACK= 0 static= 72
+FUNC _Z10mma_dist_kILi4ELi2EEvPKjPfPmi REG= 30 STACK= 0 static= 80
+FUNC _Z10mma_dist_kILi4ELi3EEvPKjPfPmi REG= 30 STACK= 0 static= 80
+FUNC _Z17fp8_tile_verify_kPKhS0_PKfPfjji REG= 22 STACK= 0 static= 56
+FUNC _Z19nvfp4_tile_verify_kPKhS0_PKfPfjj REG= 24 STACK= 0 static= 48
+FUNC _Z19tma_gather4_sw128_k14CUtensorMap_stPKiPtPmi REG= 24 STACK= 0 static= 464
+FUNC _Z23ws_mbarrier_bulk_ring_kILb0EEvPKfPfi REG= 25 STACK= 8 static= 536
+FUNC _Z23ws_mbarrier_bulk_ring_kILb1EEvPKfPfi REG= 168 STACK= 8 static= 448

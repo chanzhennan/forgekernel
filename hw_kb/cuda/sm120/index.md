@@ -40,12 +40,17 @@ This tree contains target-GPU-certified CUDA mechanisms and explicitly labeled a
 | Ring modulo/slot bookkeeping costs or nondivisible K | [Rolled ring](mbarrier_ring_rolled_loop.md): S3/S4 modulo versus counter, K23 checks |
 | Ring unrolling expected to make barrier addresses immediate | [Unrolled ring](mbarrier_ring_unrolled_const_addr.md): round versus fixed K24, code-size tradeoff |
 | Persistent queue needs dynamic work claiming | [CLC queue](cluster_launch_control_work_queue.md):2048 exactly-once items, observed188 launched CTAs |
+| FP8 (`m16n8k32`), MXFP8 (`m16n8k32`), or NVFP4 (`m16n8k64`) block-scaled `mma.sync` fails to compile under `-arch=sm_120a` | [FP8/FP4 block-scaled mma.sync](mma_sync_fp8_fp4_blockscaled.md): must use `-gencode=arch=compute_120a,code=sm_120a`, NVFP4 uses `.scale_vec::4X`, `QMMA`/`OMMA` distance `D` timings |
+| Producer/consumer warps need split register quotas (`setmaxnreg.dec`/`inc`) | [Warp specialization](warp_specialization.md): requires `-gencode=arch=compute_120a,code=sm_120a` (`USETMAXREG`), 2-slot `mbarrier` + `cp.async.bulk.shared::cta` ring |
+| Gathering 4 indexed rows into SW128 shared memory with hardware OOB zero-fill | [TMA gather4](tma_gather4_indexed_rows.md): box `{64, 1}`, `.shared::cta` (`UTMALDG.2D.GATHER4`, `CALL=0`), OOB zero-fill verified |
 
 ## Sanitizer coverage
 
 Probe 007 supplemented the same existing binaries/fixed cases: 002 memcheck; 003/005 memcheck+racecheck+synccheck; 004/006 memcheck+synccheck. All 11 tool runs exited 0 with zero errors (racecheck also zero warnings), and numerical probes passed. See each recipe for logs. This is not arbitrary-input safety, initcheck coverage or performance certification.
 
 ## Certified entries
+
+Probe 021 adds [FP8/MXFP8/NVFP4 block-scaled mma.sync](mma_sync_fp8_fp4_blockscaled.md), [warp_specialization](warp_specialization.md), and [tma_gather4_indexed_rows](tma_gather4_indexed_rows.md): 27 fixed cases `max_diff=0.0`, 3-target compile matrix (`-gencode=arch=compute_120a,code=sm_120a` required for `setmaxnreg`/MXFP8/NVFP4; `tcgen05` rejected on all three), no sanitizer or end-to-end throughput claim.
 
 Probe019 adds [TMA descriptors](tma_param_desc_inline_ptx.md), [box rank](tma_flat_restage_box_rank.md), [rolled](mbarrier_ring_rolled_loop.md)/[unrolled](mbarrier_ring_unrolled_const_addr.md) rings and [CLC queue](cluster_launch_control_work_queue.md). Fixed outputs pass; cluster-scope call/frame and running-counter negative timing retained. No sanitizer or universal occupancy/performance claim.
 

@@ -1,0 +1,34 @@
+[[BEGIN]]run
+[[N]]tile_verify mode=fp8_e4m3_e4m3 cases=4 max_diff=0.0
+[[N]]tile_verify mode=fp8_e5m2_e4m3 cases=4 max_diff=0.0
+[[N]]tile_verify mode=mxfp8_bs_e4m3 cases=4 max_diff=0.0
+[[N]]tile_verify mode=nvfp4_bs_e2m1 cases=4 max_diff=0.0
+[[N]]mma_dist {"kind": "fp8_e4m3_e4m3", "threads": 128, "dist": 1, "nrep": 512, "launches": 7, "median_cycles_per_mma": 30.1552734375, "min_cycles_per_mma": 30.1533203125, "max_cycles_per_mma": 30.1572265625}
+[[N]]mma_dist {"kind": "fp8_e4m3_e4m3", "threads": 128, "dist": 2, "nrep": 512, "launches": 7, "median_cycles_per_mma": 23.07861328125, "min_cycles_per_mma": 23.07666015625, "max_cycles_per_mma": 23.08056640625}
+[[N]]mma_dist {"kind": "fp8_e4m3_e4m3", "threads": 128, "dist": 4, "nrep": 512, "launches": 7, "median_cycles_per_mma": 20.038818359375, "min_cycles_per_mma": 20.036865234375, "max_cycles_per_mma": 20.039306640625}
+[[N]]mma_dist {"kind": "fp8_e4m3_e4m3", "threads": 256, "dist": 1, "nrep": 512, "launches": 7, "median_cycles_per_mma": 33.205078125, "min_cycles_per_mma": 33.201171875, "max_cycles_per_mma": 33.2099609375}
+[[N]]mma_dist {"kind": "fp8_e4m3_e4m3", "threads": 256, "dist": 2, "nrep": 512, "launches": 7, "median_cycles_per_mma": 31.81005859375, "min_cycles_per_mma": 31.8076171875, "max_cycles_per_mma": 31.8115234375}
+[[N]]mma_dist {"kind": "fp8_e4m3_e4m3", "threads": 256, "dist": 4, "nrep": 512, "launches": 7, "median_cycles_per_mma": 32.29833984375, "min_cycles_per_mma": 32.29638671875, "max_cycles_per_mma": 32.30029296875}
+[[N]]mma_dist {"kind": "fp8_e5m2_e4m3", "threads": 128, "dist": 1, "nrep": 512, "launches": 7, "median_cycles_per_mma": 30.1552734375, "min_cycles_per_mma": 30.1533203125, "max_cycles_per_mma": 30.1591796875}
+[[N]]mma_dist {"kind": "fp8_e5m2_e4m3", "threads": 128, "dist": 2, "nrep": 512, "launches": 7, "median_cycles_per_mma": 23.07763671875, "min_cycles_per_mma": 23.07373046875, "max_cycles_per_mma": 23.07958984375}
+[[N]]mma_dist {"kind": "fp8_e5m2_e4m3", "threads": 128, "dist": 4, "nrep": 512, "launches": 7, "median_cycles_per_mma": 20.039306640625, "min_cycles_per_mma": 20.038330078125, "max_cycles_per_mma": 20.039794921875}
+[[N]]mma_dist {"kind": "fp8_e5m2_e4m3", "threads": 256, "dist": 1, "nrep": 512, "launches": 7, "median_cycles_per_mma": 33.2060546875, "min_cycles_per_mma": 33.197265625, "max_cycles_per_mma": 33.208984375}
+[[N]]mma_dist {"kind": "fp8_e5m2_e4m3", "threads": 256, "dist": 2, "nrep": 512, "launches": 7, "median_cycles_per_mma": 31.81005859375, "min_cycles_per_mma": 31.80908203125, "max_cycles_per_mma": 31.8115234375}
+[[N]]mma_dist {"kind": "fp8_e5m2_e4m3", "threads": 256, "dist": 4, "nrep": 512, "launches": 7, "median_cycles_per_mma": 32.298583984375, "min_cycles_per_mma": 32.296875, "max_cycles_per_mma": 32.300048828125}
+[[N]]mma_dist {"kind": "mxfp8_bs_e4m3", "threads": 128, "dist": 1, "nrep": 512, "launches": 7, "median_cycles_per_mma": 30.1748046875, "min_cycles_per_mma": 30.1708984375, "max_cycles_per_mma": 30.1767578125}
+[[N]]mma_dist {"kind": "mxfp8_bs_e4m3", "threads": 128, "dist": 2, "nrep": 512, "launches": 7, "median_cycles_per_mma": 23.08447265625, "min_cycles_per_mma": 23.0830078125, "max_cycles_per_mma": 23.08837890625}
+[[N]]mma_dist {"kind": "mxfp8_bs_e4m3", "threads": 128, "dist": 4, "nrep": 512, "launches": 7, "median_cycles_per_mma": 20.04345703125, "min_cycles_per_mma": 20.043212890625, "max_cycles_per_mma": 20.04443359375}
+[[N]]mma_dist {"kind": "mxfp8_bs_e4m3", "threads": 256, "dist": 1, "nrep": 512, "launches": 7, "median_cycles_per_mma": 33.224609375, "min_cycles_per_mma": 33.2216796875, "max_cycles_per_mma": 33.2275390625}
+[[N]]mma_dist {"kind": "mxfp8_bs_e4m3", "threads": 256, "dist": 2, "nrep": 512, "launches": 7, "median_cycles_per_mma": 31.83154296875, "min_cycles_per_mma": 31.81884765625, "max_cycles_per_mma": 31.83349609375}
+[[N]]mma_dist {"kind": "mxfp8_bs_e4m3", "threads": 256, "dist": 4, "nrep": 512, "launches": 7, "median_cycles_per_mma": 32.306884765625, "min_cycles_per_mma": 32.305908203125, "max_cycles_per_mma": 32.30908203125}
+[[N]]mma_dist {"kind": "nvfp4_bs_e2m1", "threads": 128, "dist": 1, "nrep": 512, "launches": 7, "median_cycles_per_mma": 30.1962890625, "min_cycles_per_mma": 30.1943359375, "max_cycles_per_mma": 30.1962890625}
+[[N]]mma_dist {"kind": "nvfp4_bs_e2m1", "threads": 128, "dist": 2, "nrep": 512, "launches": 7, "median_cycles_per_mma": 23.095703125, "min_cycles_per_mma": 23.09326171875, "max_cycles_per_mma": 23.09765625}
+[[N]]mma_dist {"kind": "nvfp4_bs_e2m1", "threads": 128, "dist": 4, "nrep": 512, "launches": 7, "median_cycles_per_mma": 20.048828125, "min_cycles_per_mma": 20.048583984375, "max_cycles_per_mma": 20.049072265625}
+[[N]]mma_dist {"kind": "nvfp4_bs_e2m1", "threads": 256, "dist": 1, "nrep": 512, "launches": 7, "median_cycles_per_mma": 33.2470703125, "min_cycles_per_mma": 33.244140625, "max_cycles_per_mma": 33.251953125}
+[[N]]mma_dist {"kind": "nvfp4_bs_e2m1", "threads": 256, "dist": 2, "nrep": 512, "launches": 7, "median_cycles_per_mma": 31.84228515625, "min_cycles_per_mma": 31.8408203125, "max_cycles_per_mma": 31.84326171875}
+[[N]]mma_dist {"kind": "nvfp4_bs_e2m1", "threads": 256, "dist": 4, "nrep": 512, "launches": 7, "median_cycles_per_mma": 32.31298828125, "min_cycles_per_mma": 32.311279296875, "max_cycles_per_mma": 32.313720703125}
+[[N]]ws_ring cases=8 max_diff=0.0
+[[N]]tma_gather4 {"case": "in_range_4rows", "rows": 4, "mismatches": 0, "cycles": 1454}
+[[N]]tma_gather4 {"case": "in_range_16rows_dup", "rows": 16, "mismatches": 0, "cycles": 1833}
+[[N]]tma_gather4 {"case": "oob_mix_8rows", "rows": 8, "mismatches": 0, "cycles": 1309}
+PROBE PASS max_diff=0.0 # fp8-fp4-ws-gather4 cases=27
