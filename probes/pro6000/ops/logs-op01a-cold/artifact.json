@@ -1,0 +1,12 @@
+{
+  "module": "fk_kernel_93e79b8a3aba",
+  "binary": "/ssd1/zhennanc/pro6000-op01a-cold-dram-20261125/build/fk_kernel_93e79b8a3aba/fk_kernel_93e79b8a3aba.so",
+  "binary_sha256": "b73f51de90aaf67fe7c1ed71204837c3273508da3a93297edd8dc90de2f81e0d",
+  "source_sha256": "cc5e5c908ea98136857b2e53c03e49cedbe37f8ac45adcbe5149be0a0896b2e0",
+  "flags": [
+    "-O3",
+    "--use_fast_math",
+    "-arch=sm_120",
+    "-lineinfo"
+  ]
+}

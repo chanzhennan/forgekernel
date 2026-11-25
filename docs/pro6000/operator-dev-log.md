@@ -9,23 +9,55 @@
 1. **Op-01A：FP8 `gather_index_k_scale_prefix_into`（SM120 256-bit CUDA JIT 替代原 Triton kernel）**
    - 框架入口：`python/sglang/srt/layers/attention/dsa/kpool_fp8_index.py:31`
    - 接口：`gather_index_k_scale_prefix_into(buf[num_pages, page_size*(128+4)] u8, page_indices[num_pages_req] i32/i64, seq_len: int, k_out[>=seq_len, 128] u8, scale_out[>=seq_len] f32)`
-   - 源码与证据：[`fp8_gather_index_k.cu`](../../probes/pro6000/ops/fp8_gather_index_k.cu)、[`run_fp8_gather_index_k.py`](../../probes/pro6000/ops/run_fp8_gather_index_k.py)、[`audit_fp8_gather_index_k.py`](../../probes/pro6000/ops/audit_fp8_gather_index_k.py)、[`logs-op01a/`](../../probes/pro6000/ops/logs-op01a/audit.log)。
+   - 源码与证据：[`fp8_gather_index_k.cu`](../../probes/pro6000/ops/fp8_gather_index_k.cu)、[`run_fp8_gather_cold_dram.py`](../../probes/pro6000/ops/run_fp8_gather_cold_dram.py)（冷 DRAM 轮换基准）、[`run_fp8_gather_index_k.py`](../../probes/pro6000/ops/run_fp8_gather_index_k.py)（L2 热缓存对照）、[`audit_fp8_gather_index_k.py`](../../probes/pro6000/ops/audit_fp8_gather_index_k.py)、[`logs-op01a-cold/`](../../probes/pro6000/ops/logs-op01a-cold/execution.log)、[`logs-op01a/`](../../probes/pro6000/ops/logs-op01a/audit.log)。
    - 架构设计（应用 `gmem_256bit_ldg_stg.md`）：1 CTA (256 threads) 负责 1 个 page（64 tokens）；每 token 128B FP8 K 由 4 个连续线程各发 1 条 256-bit 访存（`LDG.E.NA.ENL2.256.CONSTANT` + `STG.E.EF.ENL2.256`，或对照普通 `.nc` 版 `LDG.E.ENL2.256.CONSTANT` + `STG.E.ENL2.256`）；满页 64 个 FP32 scale（256B）由 threads `0..7` 发 8 条 256-bit 向量一次搬完，非 64 整除尾页标量安全搬运。全 4 个实例化 kernel 均 `REG=26, STACK=0, SHARED=0, LOCAL=0, 0 LDL/STL`，静态仅 72 条指令。
-   - 正确性（Pod `yanghanshuo-dev` / `dev`，GPU0 `GPU-2c5d213e-219e-a207-4cba-39179b84b601`）：36 组测试（`seq_len ∈ {0, 1, 63, 64, 65, 255, 2048, 8192, 65536}` × `int32`/`int64` 乱序 `page_indices` × NA/EF 与 NC 两变体，累计 304,896 tokens，含 `k_out`/`scale_out` 尾保护区检查）与原 Triton kernel **位级 100% 一致（`max_diff=0.0`）**，原 `parse_probe_verdict(audit=True)` PASS。
-   - 原 `timing.py`（`measure_paired`, `burn_in_s=1.0`, 各 3 次独立配对）性能实测（vs 原框架 Triton `_gather_index_k_scale_prefix_into_kernel`）：
+   - 正确性（Pod `yanghanshuo-dev` / `dev`，GPU0 `GPU-2c5d213e-219e-a207-4cba-39179b84b601`）：36 组固定测试（`seq_len ∈ {0, 1, 63, 64, 65, 255, 2048, 8192, 65536}` × `int32`/`int64` 乱序 `page_indices` × NA/EF 与 NC 两变体，累计 304,896 tokens，含尾保护区检查）及 1.031 GiB 轮换池下各尺寸抽检，与原 Triton kernel **位级 100% 一致（`max_diff=0.0`）**，原 `parse_probe_verdict(audit=True)` PASS。
+   - **(1) 真实冷 GDDR7 DRAM 性能实测（1.0312 GiB KV Pool `num_pages=131,072` + 不重叠乱序 `page_indices` 切片轮换 + >=512 MiB 输出 ring buffer，彻底击穿 128 MB L2；镜像 ABBA 各 3 次独立配对，峰值参考 `1792 GB/s ≈ 1.79 TB/s`）**：
 
-| `seq_len` | 有效搬运字节 | 变体 | 原 Triton e2e / device (μs) | SM120 CUDA e2e / device (μs) | `vs_ref_device` 中位数 [min, max] | 有效带宽 (GB/s) | `host_bound_ratio` (ref / cand) | 窗口判定 |
+| `seq_len` | 有效搬运字节 | 对比组合 | 基线 e2e / device (μs) | 候选 e2e / device (μs) | `vs_base_device` 中位数 [min, max] | 有效冷 DRAM 带宽 (GB/s) | 占 `1.79 TB/s` 峰值比例 | `host_bound_ratio` (base / cand) | 窗口判定 |
+|---|---|---|---|---|---|---|---|---|---|
+| 2,048 | 0.54 MB | `cuda_256_na_ef` vs Triton | 24.03 / 15.563 | 13.19 / 5.863 | 2.655x [2.568, 2.705] | 34.7 → 92.2 | 5.2% | 1.00 / 0.98 | 两侧 host-bound |
+| 8,192 | 2.16 MB | `cuda_256_na_ef` vs Triton | 24.54 / 15.652 | 13.44 / 5.683 | 2.758x [2.702, 2.767] | 138.2 → 380.5 | 21.2% | 1.00 / 0.99 | 两侧 host-bound |
+| 32,768 | 8.65 MB | `cuda_256_na_ef` vs Triton | 38.10 / 23.156 | 15.45 / 10.184 | 2.274x [2.255, 2.279] | 373.6 → 849.5 | 47.4% | 0.67 / 0.56 | 接近阈值 |
+| **65,536** | **17.30 MB** | **`cuda_256_na_ef` vs Triton** | **58.29 / 43.508** | **21.60 / 15.584** | **2.791x** [2.771, 2.794] | **397.7 → 1110.2** | **62.0%** | **0.36 / 0.37 (<0.5)** | **有效** |
+| **65,536** | **17.30 MB** | **`cuda_256_nc` vs Triton** | **58.23 / 43.461** | **21.56 / 15.526** | **2.799x** [2.778, 2.804] | **398.1 → 1114.4** | **62.2%** | **0.36 / 0.37 (<0.5)** | **有效** |
+| **65,536** | **17.30 MB** | **`cuda_256_na_ef` vs `nc`** | **21.58 / 15.622** | **21.64 / 15.600** | **1.000x** [0.999, 1.007] | **1107.5 → 1109.1** | **61.9%** | **0.36 / 0.37 (<0.5)** | **有效 (持平)** |
+| **131,072** | **34.60 MB** | **`cuda_256_na_ef` vs Triton** | **97.92 / 83.362** | **30.82 / 25.203** | **3.308x** [3.306, 3.309] | **415.1 → 1372.9** | **76.6%** | **0.19 / 0.23 (<0.5)** | **有效** |
+| **131,072** | **34.60 MB** | **`cuda_256_nc` vs Triton** | **98.18 / 83.309** | **30.74 / 25.138** | **3.314x** [3.307, 3.324] | **415.4 → 1376.5** | **76.8%** | **0.19 / 0.23 (<0.5)** | **有效** |
+| **131,072** | **34.60 MB** | **`cuda_256_na_ef` vs `nc`** | **31.39 / 25.197** | **31.33 / 25.199** | **1.000x** [1.000, 1.000] | **1373.3 → 1373.2** | **76.6%** | **0.24 / 0.24 (<0.5)** | **有效 (持平)** |
+
+   - **(2) L2 热缓存重复调用对照（56 MB 总工作集 < 128 MB L2，原 `timing.py` `measure_paired` 固定缓冲背靠背调用，仅作 L2 命中对照，不可当作 DRAM 带宽）**：
+
+| `seq_len` | 有效搬运字节 | 变体 | 原 Triton e2e / device (μs) | SM120 CUDA e2e / device (μs) | `vs_ref_device` 中位数 [min, max] | 热 L2 表观带宽 (GB/s) | `host_bound_ratio` (ref / cand) | 窗口判定 |
 |---|---|---|---|---|---|---|---|---|
 | 2,048 | 0.54 MB | `cuda_256_na_ef` | 25.26 / 17.266 | 9.06 / 2.672 | 6.454x [6.452, 6.464] | 31.3 → 202.4 | 0.99 / 0.97 | 两侧 host-bound |
 | 8,192 | 2.16 MB | `cuda_256_na_ef` | 25.30 / 17.273 | 9.15 / 3.090 | 5.568x [5.553, 5.590] | 125.2 → 699.9 | 0.99 / 0.83 | 两侧 host-bound |
 | 32,768 | 8.65 MB | `cuda_256_na_ef` | 36.94 / 20.776 | 9.12 / 4.123 | 5.039x [5.038, 5.046] | 416.4 → 2098.2 | 0.83 / 0.63 | 两侧 host-bound |
-| **65,536** | **17.30 MB** | **`cuda_256_na_ef`** | **54.05 / 37.238** | **9.41 / 6.186** | **6.020x** [6.019, 6.024] | **464.6 → 2797.1** | **0.46 / 0.41 (<0.5)** | **有效** |
-| **65,536** | **17.30 MB** | **`cuda_256_nc`** | **54.06 / 37.246** | **9.52 / 6.190** | **6.017x** [6.015, 6.019] | **464.5 → 2795.2** | **0.46 / 0.41 (<0.5)** | **有效** |
-| **131,072** | **34.60 MB** | **`cuda_256_na_ef`** | **88.83 / 72.050** | **10.64 / 8.253** | **8.731x** [8.718, 8.731] | **480.3 → 4192.7** | **0.24 / 0.31 (<0.5)** | **有效** |
-| **131,072** | **34.60 MB** | **`cuda_256_nc`** | **88.82 / 72.061** | **10.66 / 8.254** | **8.730x** [8.718, 8.732] | **480.2 → 4192.2** | **0.24 / 0.31 (<0.5)** | **有效** |
+| 65,536 | 17.30 MB | `cuda_256_na_ef` | 54.05 / 37.238 | 9.41 / 6.186 | 6.020x [6.019, 6.024] | 464.6 → 2797.1 | 0.46 / 0.41 (<0.5) | 热 L2 |
+| 65,536 | 17.30 MB | `cuda_256_nc` | 54.06 / 37.246 | 9.52 / 6.190 | 6.017x [6.015, 6.019] | 464.5 → 2795.2 | 0.46 / 0.41 (<0.5) | 热 L2 |
+| 131,072 | 34.60 MB | `cuda_256_na_ef` | 88.83 / 72.050 | 10.64 / 8.253 | 8.731x [8.718, 8.731] | 480.3 → 4192.7 | 0.24 / 0.31 (<0.5) | 热 L2 |
+| 131,072 | 34.60 MB | `cuda_256_nc` | 88.82 / 72.061 | 10.66 / 8.254 | 8.730x [8.718, 8.732] | 480.2 → 4192.2 | 0.24 / 0.31 (<0.5) | 热 L2 |
 
-   - 观察结论：在有效窗口下（`seq_len = 65536 / 131072`，总分配 ~56 MB < 128 MB L2 属热缓存工作集），SM120 256-bit CUDA 算子比原 Triton（每 token 1 CTA、大量启动与非合并 1-token 访问）快 **`6.02x / 8.73x`**（e2e 亦从 `54.1 / 88.8 μs` 降至 `9.4 / 10.6 μs`）；在 L2 热缓存工作集内 `NA/EF` cache hint 与普通 `.nc` 持平（差值 < 0.01 μs）。
-   - 状态：**已完成并通过验收**（远端独立目录 `/ssd1/zhennanc/pro6000-op01a-fp8-gather-20261125`，compile 41.9s / run 34.7s，exit 0）。
+   - 观察结论：
+     - **冷 GDDR7 DRAM 真实收益**：在 1.03 GiB 池随机乱序页收集下，原框架 Triton kernel（1 token/CTA，每页 64 次分散页表加载与细粒度访存）带宽卡在 **`398–415 GB/s`（仅占峰值 22%–23%）**；SM120 256-bit CUDA 算子（1 CTA/page 合并 256-bit 读写）在 `seq_len = 65536 / 131072` 下达到 **`1110–1114 GB/s`（占 `1.79 TB/s` 峰值的 `62.0%–62.2%`）** 与 **`1373–1377 GB/s`（占峰值的 `76.6%–76.8%`）**，真实冷 DRAM 加速比为 **`2.79x / 3.31x`**（单次 e2e 延迟亦从 `58.3 / 97.9 μs` 降至 `21.6 / 30.8 μs`）。
+     - **Cache Hint 对比（`NA/EF` vs `plain NC`）**：直接头对头 ABBA 配对证实，在纯流式无重用 gather 中，`.nc.L1::no_allocate` + `.L1::evict_first` 与普通 `.nc` 在 `seq_len=32768/65536/131072` 下完全持平（`1.000x`，仅在 `seq_len=8192` 快约 `1.020x`），说明瓶颈已纯由 GDDR7 DRAM 控制器吞吐决定，而保留 `NA/EF` 可在不损失任何吞吐的前提下避免污染同流相邻算子的 L1/L2 数据。
+   - 状态：**已完成并通过冷 DRAM + 热 L2 双重验收**（冷 DRAM 远端目录 `/ssd1/zhennanc/pro6000-op01a-cold-dram-20261125`，compile 41.7s / run 52.6s，exit 0）。
+   - **CR 提交（`aiak_sglang` `ds-dev-community-v41-pro6000`，commit `eb31f69e97`，基于 `3c3192b0e3`）**：
+     - 新增 `python/sglang/kernels/jit/csrc/dsa/gather_index_k_cache.cuh`：TVM-FFI JIT kernel，与 `fused_store_index_cache.cuh` 同一 132×64 字节页布局；1 CTA/page，K 区按连续字节以 `kMaxVecBytes`（SM120 为 32 B）向量拷贝，满页 scale 用向量拷贝、尾页逐个 float；`int32`/`int64` 页表、PDL、`seq_len=0`；主机侧校验 shape/stride/对齐。
+     - 新增 `python/sglang/kernels/ops/attention/gather_index_k_cache.py`：`load_jit` 封装与仅读元数据的可用性检查（HIP、非 132×64 页、指针未 32 B 对齐时返回 False）。
+     - 修改 `srt/layers/attention/dsa/kpool_fp8_index.py`：`gather_index_k_scale_prefix_into` 签名不变，满足条件时调用 JIT，否则沿用原 Triton kernel；`srt/environ.py` 新增 `SGLANG_DSA_JIT_GATHER_INDEX_K`（默认 True）。
+     - 新增 `test/registered/kernels/ops/attention/test_gather_index_k_cache.py`：`seq_len ∈ {1,63,64,65,255,2048,8191,65536}` × `int32/int64`，与 Triton 逐字节比对（scale 按位比较）、尾部行不被改写、`seq_len=0`、未对齐回退。
+     - 镜像内验证（`yanghanshuo-dev` `/sgl-workspace/sglang` 同为 `3c3192b0e3`，独立副本 `/ssd1/zhennanc/aiak_sglang_cr1_gather` + `PYTHONPATH`）：单测 **18 passed**；经框架入口函数、1.03 GiB 冷池 8 组轮换、开关 env 对比：
+
+| `seq_len` | Triton (μs) | JIT (μs) | 加速 | JIT 有效带宽 |
+|---|---|---|---|---|
+| 2,048 | 16.50 | 8.02 | 2.06x | 67 GB/s（launch 主导） |
+| 8,192 | 16.39 | 7.99 | 2.05x | 271 GB/s（launch 主导） |
+| 32,768 | 20.56 | 7.93 | 2.59x | 1090 GB/s |
+| 65,536 | 39.24 | 9.88 | 3.97x | 1751 GB/s |
+| 131,072 | 81.95 | 23.39 | 3.50x | 1479 GB/s |
+
+     - 注：该表为单流 200 次背靠背的平均值，小尺寸被 launch 开销主导；`65536` 档 1751 GB/s 接近 1.79 TB/s 峰值，可能受轮换页部分落入 L2 影响，以上一节 ABBA 配对表为准。
 
 2. **Op-01B：SM120 `topk_ragged_kernel` + 升序/槽位映射后处理融合**
    - 框架入口：`python/sglang/kernels/ops/attention/dsv4/topk.py:238` (`topk_transform_ragged_v2`) + `srt/layers/attention/deepseek_v4_backend.py:3327–3336`

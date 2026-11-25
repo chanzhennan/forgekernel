@@ -1,0 +1,12 @@
+index, name, uuid, utilization.gpu [%], memory.used [MiB], memory.total [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz]
+0, CF-NG-RPBZZZ6-P, GPU-2c5d213e-219e-a207-4cba-39179b84b601, 0 %, 0 MiB, 97887 MiB, 2370 MHz, 12481 MHz
+1, CF-NG-RPBZZZ6-P, GPU-31bd7029-9fa7-f02f-e9b0-25119c764105, 0 %, 0 MiB, 97887 MiB, 180 MHz, 405 MHz
+2, CF-NG-RPBZZZ6-P, GPU-752fce9b-5e94-8641-b7e9-5eda37ae8370, 0 %, 0 MiB, 97887 MiB, 180 MHz, 405 MHz
+3, CF-NG-RPBZZZ6-P, GPU-d3ae853c-410a-f94f-44f8-e5a856ed88ee, 0 %, 0 MiB, 97887 MiB, 180 MHz, 405 MHz
+4, CF-NG-RPBZZZ6-P, GPU-cd4026e9-0e75-cdac-e1c2-1177e3c65f7c, 0 %, 0 MiB, 97887 MiB, 180 MHz, 405 MHz
+5, CF-NG-RPBZZZ6-P, GPU-519a7590-2af8-2016-91dd-788a84dcd0a2, 0 %, 0 MiB, 97887 MiB, 180 MHz, 405 MHz
+6, CF-NG-RPBZZZ6-P, GPU-cfe0249d-f223-ef72-b800-c7a2f92f40c2, 0 %, 0 MiB, 97887 MiB, 180 MHz, 405 MHz
+7, CF-NG-RPBZZZ6-P, GPU-f25ab8f9-9148-54df-82a9-a13dda9c1deb, 0 %, 0 MiB, 97887 MiB, 180 MHz, 405 MHz
+cc5e5c908ea98136857b2e53c03e49cedbe37f8ac45adcbe5149be0a0896b2e0  /ssd1/zhennanc/pro6000-op01a-cold-dram-20261125/fp8_gather_index_k.cu
+73a6e9bc30ae8575355a64c723d3594d65c5ba44fea93f5104250aa646bcf439  /ssd1/zhennanc/pro6000-op01a-cold-dram-20261125/run_fp8_gather_cold_dram.py
+f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228  /ssd1/zhennanc/pro6000-op01a-cold-dram-20261125/builder/leaderboard.py

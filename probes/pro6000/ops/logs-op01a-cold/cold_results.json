@@ -1,0 +1,2618 @@
+{
+  "kv_pool_pages": 131072,
+  "kv_pool_bytes": 1107296256,
+  "kv_pool_gib": 1.0312,
+  "peak_dram_gbps_ref": 1792.0,
+  "results": [
+    {
+      "seq_len": 2048,
+      "n_pages": 32,
+      "num_in_slots": 4096,
+      "num_out_slots": 1986,
+      "out_ring_mib": 512.02,
+      "batch_steps": 256,
+      "payload_bytes": 540672,
+      "total_dram_bytes": 540800,
+      "pair": "cuda_256_na_ef_vs_triton",
+      "rep": 0,
+      "base_device_us": 15.5632,
+      "cand_device_us": 5.8627,
+      "vs_base_device": 2.6546,
+      "base_e2e_us": 23.816,
+      "cand_e2e_us": 13.192,
+      "vs_base_e2e": 1.8053,
+      "base_payload_gbps": 34.74,
+      "cand_payload_gbps": 92.22,
+      "cand_total_gbps": 92.24,
+      "cand_pct_of_1792gbps": 5.15,
+      "base_host_bound_ratio": 1.0003,
+      "cand_host_bound_ratio": 0.9718,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 15.483999624848366,
+          "device_min_us": 15.400250442326069,
+          "device_max_us": 15.512749552726746,
+          "e2e_median_us": 23.519999347627163,
+          "host_enqueue_us": 15.393627109006047,
+          "host_bound_ratio": 0.9941634901813553
+        },
+        "c1": {
+          "device_median_us": 5.839624907821417,
+          "device_min_us": 5.791999865323305,
+          "device_max_us": 5.885375197976828,
+          "e2e_median_us": 13.104000128805637,
+          "host_enqueue_us": 5.671870894730091,
+          "host_bound_ratio": 0.9712731526871459
+        },
+        "c2": {
+          "device_median_us": 5.88575005531311,
+          "device_min_us": 5.853999871760607,
+          "device_max_us": 5.967000033706427,
+          "e2e_median_us": 13.280000071972609,
+          "host_enqueue_us": 5.722773494198918,
+          "host_bound_ratio": 0.9723099758599039
+        },
+        "r2": {
+          "device_median_us": 15.642499551177025,
+          "device_min_us": 15.618374571204185,
+          "device_max_us": 15.76950028538704,
+          "e2e_median_us": 24.111999198794365,
+          "host_enqueue_us": 15.744459233246744,
+          "host_bound_ratio": 1.0065181195458015
+        }
+      }
+    },
+    {
+      "seq_len": 2048,
+      "n_pages": 32,
+      "num_in_slots": 4096,
+      "num_out_slots": 1986,
+      "out_ring_mib": 512.02,
+      "batch_steps": 256,
+      "payload_bytes": 540672,
+      "total_dram_bytes": 540800,
+      "pair": "cuda_256_na_ef_vs_triton",
+      "rep": 1,
+      "base_device_us": 15.8354,
+      "cand_device_us": 6.1674,
+      "vs_base_device": 2.5676,
+      "base_e2e_us": 24.648,
+      "cand_e2e_us": 13.752,
+      "vs_base_e2e": 1.7923,
+      "base_payload_gbps": 34.14,
+      "cand_payload_gbps": 87.67,
+      "cand_total_gbps": 87.69,
+      "cand_pct_of_1792gbps": 4.89,
+      "base_host_bound_ratio": 0.9978,
+      "cand_host_bound_ratio": 0.9818,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 15.813499689102173,
+          "device_min_us": 15.781374648213387,
+          "device_max_us": 15.844499692320824,
+          "e2e_median_us": 24.879999458789825,
+          "host_enqueue_us": 15.785379218868911,
+          "host_bound_ratio": 0.9982217427649719
+        },
+        "c1": {
+          "device_median_us": 6.209999788552523,
+          "device_min_us": 6.155124865472317,
+          "device_max_us": 6.238624919205904,
+          "e2e_median_us": 13.791999779641628,
+          "host_enqueue_us": 6.12862640991807,
+          "host_bound_ratio": 0.9868963959089893
+        },
+        "c2": {
+          "device_median_us": 6.124749779701233,
+          "device_min_us": 6.047999951988459,
+          "device_max_us": 6.182750221341848,
+          "e2e_median_us": 13.712000101804733,
+          "host_enqueue_us": 5.9824378695338964,
+          "host_bound_ratio": 0.9767644531962776
+        },
+        "r2": {
+          "device_median_us": 15.85724949836731,
+          "device_min_us": 15.766499564051628,
+          "device_max_us": 15.957625582814217,
+          "e2e_median_us": 24.4159996509552,
+          "host_enqueue_us": 15.814832295291126,
+          "host_bound_ratio": 0.9973250592367515
+        }
+      }
+    },
+    {
+      "seq_len": 2048,
+      "n_pages": 32,
+      "num_in_slots": 4096,
+      "num_out_slots": 1986,
+      "out_ring_mib": 512.02,
+      "batch_steps": 256,
+      "payload_bytes": 540672,
+      "total_dram_bytes": 540800,
+      "pair": "cuda_256_na_ef_vs_triton",
+      "rep": 2,
+      "base_device_us": 15.4858,
+      "cand_device_us": 5.7251,
+      "vs_base_device": 2.7049,
+      "base_e2e_us": 24.032,
+      "cand_e2e_us": 12.848,
+      "vs_base_e2e": 1.8705,
+      "base_payload_gbps": 34.91,
+      "cand_payload_gbps": 94.44,
+      "cand_total_gbps": 94.46,
+      "cand_pct_of_1792gbps": 5.27,
+      "base_host_bound_ratio": 0.989,
+      "cand_host_bound_ratio": 0.9758,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 15.502874739468098,
+          "device_min_us": 15.428375452756882,
+          "device_max_us": 15.52437525242567,
+          "e2e_median_us": 24.03199952095747,
+          "host_enqueue_us": 15.336496289819479,
+          "host_bound_ratio": 0.9892678969259138
+        },
+        "c1": {
+          "device_median_us": 5.735875107347965,
+          "device_min_us": 5.718499887734652,
+          "device_max_us": 5.768499802798033,
+          "e2e_median_us": 12.83199992030859,
+          "host_enqueue_us": 5.5967975640669465,
+          "host_bound_ratio": 0.9757530384329929
+        },
+        "c2": {
+          "device_median_us": 5.71437506005168,
+          "device_min_us": 5.616500042378902,
+          "device_max_us": 5.762374959886074,
+          "e2e_median_us": 12.864000163972378,
+          "host_enqueue_us": 5.575959221459925,
+          "host_bound_ratio": 0.9757776069758882
+        },
+        "r2": {
+          "device_median_us": 15.468750149011612,
+          "device_min_us": 15.408124774694443,
+          "device_max_us": 15.485124662518501,
+          "e2e_median_us": 24.032000452280045,
+          "host_enqueue_us": 15.2943393914029,
+          "host_bound_ratio": 0.9887249612328985
+        }
+      }
+    },
+    {
+      "seq_len": 2048,
+      "n_pages": 32,
+      "num_in_slots": 4096,
+      "num_out_slots": 1986,
+      "out_ring_mib": 512.02,
+      "batch_steps": 256,
+      "payload_bytes": 540672,
+      "total_dram_bytes": 540800,
+      "pair": "cuda_256_nc_vs_triton",
+      "rep": 0,
+      "base_device_us": 15.4128,
+      "cand_device_us": 5.7349,
+      "vs_base_device": 2.6875,
+      "base_e2e_us": 23.68,
+      "cand_e2e_us": 12.952,
+      "vs_base_e2e": 1.8283,
+      "base_payload_gbps": 35.08,
+      "cand_payload_gbps": 94.28,
+      "cand_total_gbps": 94.3,
+      "cand_pct_of_1792gbps": 5.26,
+      "base_host_bound_ratio": 0.9942,
+      "cand_host_bound_ratio": 0.9926,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 15.359249897301197,
+          "device_min_us": 15.303375199437141,
+          "device_max_us": 15.432249754667282,
+          "e2e_median_us": 23.744000121951103,
+          "host_enqueue_us": 15.298835933208466,
+          "host_bound_ratio": 0.9960666071262148
+        },
+        "c1": {
+          "device_median_us": 5.693749990314245,
+          "device_min_us": 5.668375175446272,
+          "device_max_us": 5.704499781131744,
+          "e2e_median_us": 12.896000407636166,
+          "host_enqueue_us": 5.689886165782809,
+          "host_bound_ratio": 0.9993213919581982
+        },
+        "c2": {
+          "device_median_us": 5.776125006377697,
+          "device_min_us": 5.725749768316746,
+          "device_max_us": 5.796500016003847,
+          "e2e_median_us": 13.008000329136848,
+          "host_enqueue_us": 5.694659193977714,
+          "host_bound_ratio": 0.9858961133441481
+        },
+        "r2": {
+          "device_median_us": 15.466375276446342,
+          "device_min_us": 15.432625077664852,
+          "device_max_us": 15.51899965852499,
+          "e2e_median_us": 23.616000078618526,
+          "host_enqueue_us": 15.349243767559528,
+          "host_bound_ratio": 0.9924266994177238
+        }
+      }
+    },
+    {
+      "seq_len": 2048,
+      "n_pages": 32,
+      "num_in_slots": 4096,
+      "num_out_slots": 1986,
+      "out_ring_mib": 512.02,
+      "batch_steps": 256,
+      "payload_bytes": 540672,
+      "total_dram_bytes": 540800,
+      "pair": "cuda_256_nc_vs_triton",
+      "rep": 1,
+      "base_device_us": 15.5007,
+      "cand_device_us": 5.7385,
+      "vs_base_device": 2.7012,
+      "base_e2e_us": 23.544,
+      "cand_e2e_us": 12.808,
+      "vs_base_e2e": 1.8382,
+      "base_payload_gbps": 34.88,
+      "cand_payload_gbps": 94.22,
+      "cand_total_gbps": 94.24,
+      "cand_pct_of_1792gbps": 5.26,
+      "base_host_bound_ratio": 0.9968,
+      "cand_host_bound_ratio": 0.9992,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 15.619874931871891,
+          "device_min_us": 15.46700019389391,
+          "device_max_us": 15.65062440931797,
+          "e2e_median_us": 23.792000487446785,
+          "host_enqueue_us": 15.531419194303453,
+          "host_bound_ratio": 0.994336975298826
+        },
+        "c1": {
+          "device_median_us": 5.750124808400869,
+          "device_min_us": 5.6898752227425575,
+          "device_max_us": 5.919749848544598,
+          "e2e_median_us": 12.83199992030859,
+          "host_enqueue_us": 5.829599103890359,
+          "host_bound_ratio": 1.0138213166040115
+        },
+        "c2": {
+          "device_median_us": 5.726874805986881,
+          "device_min_us": 5.657750181853771,
+          "device_max_us": 5.754500161856413,
+          "e2e_median_us": 12.784000020474195,
+          "host_enqueue_us": 5.6381686590611935,
+          "host_bound_ratio": 0.9845105489589271
+        },
+        "r2": {
+          "device_median_us": 15.381624922156334,
+          "device_min_us": 15.355500392615795,
+          "device_max_us": 15.445875003933907,
+          "e2e_median_us": 23.296000435948372,
+          "host_enqueue_us": 15.371479094028473,
+          "host_bound_ratio": 0.9993403929572325
+        }
+      }
+    },
+    {
+      "seq_len": 2048,
+      "n_pages": 32,
+      "num_in_slots": 4096,
+      "num_out_slots": 1986,
+      "out_ring_mib": 512.02,
+      "batch_steps": 256,
+      "payload_bytes": 540672,
+      "total_dram_bytes": 540800,
+      "pair": "cuda_256_nc_vs_triton",
+      "rep": 2,
+      "base_device_us": 15.4108,
+      "cand_device_us": 5.8084,
+      "vs_base_device": 2.6532,
+      "base_e2e_us": 23.544,
+      "cand_e2e_us": 12.888,
+      "vs_base_e2e": 1.8268,
+      "base_payload_gbps": 35.08,
+      "cand_payload_gbps": 93.08,
+      "cand_total_gbps": 93.11,
+      "cand_pct_of_1792gbps": 5.19,
+      "base_host_bound_ratio": 0.9962,
+      "cand_host_bound_ratio": 0.9776,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 15.405625104904175,
+          "device_min_us": 15.34199994057417,
+          "device_max_us": 15.506374649703503,
+          "e2e_median_us": 23.72800000011921,
+          "host_enqueue_us": 15.328798326663673,
+          "host_bound_ratio": 0.9950130697250289
+        },
+        "c1": {
+          "device_median_us": 5.786249879747629,
+          "device_min_us": 5.722249858081341,
+          "device_max_us": 8.96925013512373,
+          "e2e_median_us": 12.880000285804272,
+          "host_enqueue_us": 5.60629996471107,
+          "host_bound_ratio": 0.9689004244931766
+        },
+        "c2": {
+          "device_median_us": 5.83062507212162,
+          "device_min_us": 5.807000212371349,
+          "device_max_us": 5.8668749406933784,
+          "e2e_median_us": 12.896000407636166,
+          "host_enqueue_us": 5.750480340793729,
+          "host_bound_ratio": 0.9862545215415938
+        },
+        "r2": {
+          "device_median_us": 15.416000038385391,
+          "device_min_us": 15.375250019133091,
+          "device_max_us": 15.450749546289444,
+          "e2e_median_us": 23.360000923275948,
+          "host_enqueue_us": 15.374680515378714,
+          "host_bound_ratio": 0.9973196988256491
+        }
+      }
+    },
+    {
+      "seq_len": 2048,
+      "n_pages": 32,
+      "num_in_slots": 4096,
+      "num_out_slots": 1986,
+      "out_ring_mib": 512.02,
+      "batch_steps": 256,
+      "payload_bytes": 540672,
+      "total_dram_bytes": 540800,
+      "pair": "cuda_256_na_ef_vs_nc",
+      "rep": 0,
+      "base_device_us": 5.803,
+      "cand_device_us": 5.7846,
+      "vs_base_device": 1.0032,
+      "base_e2e_us": 12.936,
+      "cand_e2e_us": 12.944,
+      "vs_base_e2e": 0.9994,
+      "base_payload_gbps": 93.17,
+      "cand_payload_gbps": 93.47,
+      "cand_total_gbps": 93.49,
+      "cand_pct_of_1792gbps": 5.22,
+      "base_host_bound_ratio": 0.9744,
+      "cand_host_bound_ratio": 0.9835,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 5.824875086545944,
+          "device_min_us": 5.771374795585871,
+          "device_max_us": 5.896249786019325,
+          "e2e_median_us": 12.97600008547306,
+          "host_enqueue_us": 5.704438081011176,
+          "host_bound_ratio": 0.9793236758307575
+        },
+        "c1": {
+          "device_median_us": 5.768749862909317,
+          "device_min_us": 5.669000092893839,
+          "device_max_us": 5.816875025629997,
+          "e2e_median_us": 13.088000006973743,
+          "host_enqueue_us": 5.6443968787789345,
+          "host_bound_ratio": 0.9784436858789942
+        },
+        "c2": {
+          "device_median_us": 5.800374783575535,
+          "device_min_us": 5.698999855667353,
+          "device_max_us": 5.830999929457903,
+          "e2e_median_us": 12.799999676644802,
+          "host_enqueue_us": 5.733469151891768,
+          "host_bound_ratio": 0.9884652916095666
+        },
+        "r2": {
+          "device_median_us": 5.78112481161952,
+          "device_min_us": 5.718125030398369,
+          "device_max_us": 5.864874925464392,
+          "e2e_median_us": 12.895999941974878,
+          "host_enqueue_us": 5.6052085710689425,
+          "host_bound_ratio": 0.9695705859529269
+        }
+      }
+    },
+    {
+      "seq_len": 2048,
+      "n_pages": 32,
+      "num_in_slots": 4096,
+      "num_out_slots": 1986,
+      "out_ring_mib": 512.02,
+      "batch_steps": 256,
+      "payload_bytes": 540672,
+      "total_dram_bytes": 540800,
+      "pair": "cuda_256_na_ef_vs_nc",
+      "rep": 1,
+      "base_device_us": 5.7767,
+      "cand_device_us": 5.7208,
+      "vs_base_device": 1.0098,
+      "base_e2e_us": 12.92,
+      "cand_e2e_us": 12.936,
+      "vs_base_e2e": 0.9988,
+      "base_payload_gbps": 93.6,
+      "cand_payload_gbps": 94.51,
+      "cand_total_gbps": 94.53,
+      "cand_pct_of_1792gbps": 5.27,
+      "base_host_bound_ratio": 0.9773,
+      "cand_host_bound_ratio": 0.9829,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 5.788375157862902,
+          "device_min_us": 5.717124789953232,
+          "device_max_us": 5.797999911010265,
+          "e2e_median_us": 12.943999841809273,
+          "host_enqueue_us": 5.585592589341104,
+          "host_bound_ratio": 0.964967272681637
+        },
+        "c1": {
+          "device_median_us": 5.69862499833107,
+          "device_min_us": 5.685000214725733,
+          "device_max_us": 5.735875107347965,
+          "e2e_median_us": 12.927999719977379,
+          "host_enqueue_us": 5.582682206295431,
+          "host_bound_ratio": 0.9796542513203457
+        },
+        "c2": {
+          "device_median_us": 5.743000190705061,
+          "device_min_us": 5.706749856472015,
+          "device_max_us": 5.8200000785291195,
+          "e2e_median_us": 12.943999841809273,
+          "host_enqueue_us": 5.663008778356016,
+          "host_bound_ratio": 0.9860714940461764
+        },
+        "r2": {
+          "device_median_us": 5.764999892562628,
+          "device_min_us": 5.744624882936478,
+          "device_max_us": 5.820124875754118,
+          "e2e_median_us": 12.896000407636166,
+          "host_enqueue_us": 5.705223884433508,
+          "host_bound_ratio": 0.9896312212934755
+        }
+      }
+    },
+    {
+      "seq_len": 2048,
+      "n_pages": 32,
+      "num_in_slots": 4096,
+      "num_out_slots": 1986,
+      "out_ring_mib": 512.02,
+      "batch_steps": 256,
+      "payload_bytes": 540672,
+      "total_dram_bytes": 540800,
+      "pair": "cuda_256_na_ef_vs_nc",
+      "rep": 2,
+      "base_device_us": 5.7532,
+      "cand_device_us": 5.7281,
+      "vs_base_device": 1.0044,
+      "base_e2e_us": 12.792,
+      "cand_e2e_us": 12.832,
+      "vs_base_e2e": 0.9969,
+      "base_payload_gbps": 93.98,
+      "cand_payload_gbps": 94.39,
+      "cand_total_gbps": 94.41,
+      "cand_pct_of_1792gbps": 5.27,
+      "base_host_bound_ratio": 0.9833,
+      "cand_host_bound_ratio": 0.9933,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 5.719624925404787,
+          "device_min_us": 5.693499930202961,
+          "device_max_us": 5.762250162661076,
+          "e2e_median_us": 12.815999798476696,
+          "host_enqueue_us": 5.657420842908323,
+          "host_bound_ratio": 0.9891244472657336
+        },
+        "c1": {
+          "device_median_us": 5.722874775528908,
+          "device_min_us": 5.720749963074923,
+          "device_max_us": 5.748750176280737,
+          "e2e_median_us": 12.83199992030859,
+          "host_enqueue_us": 5.67705137655139,
+          "host_bound_ratio": 0.9919929404757449
+        },
+        "c2": {
+          "device_median_us": 5.73337497189641,
+          "device_min_us": 5.660125054419041,
+          "device_max_us": 5.7733748108148575,
+          "e2e_median_us": 12.83199992030859,
+          "host_enqueue_us": 5.701949703507125,
+          "host_bound_ratio": 0.9945188883435457
+        },
+        "r2": {
+          "device_median_us": 5.786874797195196,
+          "device_min_us": 5.742250010371208,
+          "device_max_us": 5.803000181913376,
+          "e2e_median_us": 12.767999898642302,
+          "host_enqueue_us": 5.656344001181424,
+          "host_bound_ratio": 0.9774436460804304
+        }
+      }
+    },
+    {
+      "seq_len": 8192,
+      "n_pages": 128,
+      "num_in_slots": 1024,
+      "num_out_slots": 497,
+      "out_ring_mib": 512.53,
+      "batch_steps": 248,
+      "payload_bytes": 2162688,
+      "total_dram_bytes": 2163200,
+      "pair": "cuda_256_na_ef_vs_triton",
+      "rep": 0,
+      "base_device_us": 15.6727,
+      "cand_device_us": 5.6834,
+      "vs_base_device": 2.7577,
+      "base_e2e_us": 24.536,
+      "cand_e2e_us": 13.352,
+      "vs_base_e2e": 1.8376,
+      "base_payload_gbps": 137.99,
+      "cand_payload_gbps": 380.53,
+      "cand_total_gbps": 380.62,
+      "cand_pct_of_1792gbps": 21.23,
+      "base_host_bound_ratio": 0.9898,
+      "cand_host_bound_ratio": 0.9845,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 15.679354629208964,
+          "device_min_us": 15.58812875901499,
+          "device_max_us": 15.731742305140342,
+          "e2e_median_us": 24.59200005978346,
+          "host_enqueue_us": 15.526424132047161,
+          "host_bound_ratio": 0.9902463780698658
+        },
+        "c1": {
+          "device_median_us": 5.656645182640322,
+          "device_min_us": 5.6160001024123165,
+          "device_max_us": 5.692387300152933,
+          "e2e_median_us": 13.344000093638897,
+          "host_enqueue_us": 5.5714720679867655,
+          "host_bound_ratio": 0.9849428217780136
+        },
+        "c2": {
+          "device_median_us": 5.710064403472408,
+          "device_min_us": 5.662322525055178,
+          "device_max_us": 5.745548394418532,
+          "e2e_median_us": 13.359999749809504,
+          "host_enqueue_us": 5.619269945929127,
+          "host_bound_ratio": 0.9840992235590079
+        },
+        "r2": {
+          "device_median_us": 15.66606471615453,
+          "device_min_us": 15.530839081733458,
+          "device_max_us": 20.63767756185224,
+          "e2e_median_us": 24.480000138282776,
+          "host_enqueue_us": 15.498048836185086,
+          "host_bound_ratio": 0.9892751700561923
+        }
+      }
+    },
+    {
+      "seq_len": 8192,
+      "n_pages": 128,
+      "num_in_slots": 1024,
+      "num_out_slots": 497,
+      "out_ring_mib": 512.53,
+      "batch_steps": 248,
+      "payload_bytes": 2162688,
+      "total_dram_bytes": 2163200,
+      "pair": "cuda_256_na_ef_vs_triton",
+      "rep": 1,
+      "base_device_us": 15.6518,
+      "cand_device_us": 5.6559,
+      "vs_base_device": 2.7673,
+      "base_e2e_us": 24.552,
+      "cand_e2e_us": 13.48,
+      "vs_base_e2e": 1.8214,
+      "base_payload_gbps": 138.17,
+      "cand_payload_gbps": 382.37,
+      "cand_total_gbps": 382.47,
+      "cand_pct_of_1792gbps": 21.34,
+      "base_host_bound_ratio": 1.0013,
+      "cand_host_bound_ratio": 1.0114,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 15.65406495524991,
+          "device_min_us": 15.57135485833691,
+          "device_max_us": 15.75754823223237,
+          "e2e_median_us": 24.623999372124672,
+          "host_enqueue_us": 15.74923554735799,
+          "host_bound_ratio": 1.006079608867099
+        },
+        "c1": {
+          "device_median_us": 5.661935575546757,
+          "device_min_us": 5.63070947124112,
+          "device_max_us": 5.803096678949172,
+          "e2e_median_us": 13.408000115305185,
+          "host_enqueue_us": 5.668945490352569,
+          "host_bound_ratio": 1.0012380774581906
+        },
+        "c2": {
+          "device_median_us": 5.649935333959518,
+          "device_min_us": 5.62412892618487,
+          "device_max_us": 5.673161437434535,
+          "e2e_median_us": 13.551999814808369,
+          "host_enqueue_us": 5.771751485524639,
+          "host_bound_ratio": 1.0215606275762013
+        },
+        "r2": {
+          "device_median_us": 15.649548461360316,
+          "device_min_us": 15.606967672224968,
+          "device_max_us": 15.738709319022394,
+          "e2e_median_us": 24.480000138282776,
+          "host_enqueue_us": 15.593854890715692,
+          "host_bound_ratio": 0.9964412027105999
+        }
+      }
+    },
+    {
+      "seq_len": 8192,
+      "n_pages": 128,
+      "num_in_slots": 1024,
+      "num_out_slots": 497,
+      "out_ring_mib": 512.53,
+      "batch_steps": 248,
+      "payload_bytes": 2162688,
+      "total_dram_bytes": 2163200,
+      "pair": "cuda_256_na_ef_vs_triton",
+      "rep": 2,
+      "base_device_us": 15.6272,
+      "cand_device_us": 5.7827,
+      "vs_base_device": 2.7024,
+      "base_e2e_us": 24.296,
+      "cand_e2e_us": 13.44,
+      "vs_base_e2e": 1.8077,
+      "base_payload_gbps": 138.39,
+      "cand_payload_gbps": 373.99,
+      "cand_total_gbps": 374.08,
+      "cand_pct_of_1792gbps": 20.87,
+      "base_host_bound_ratio": 1.0044,
+      "cand_host_bound_ratio": 0.9869,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 15.566709541505382,
+          "device_min_us": 15.488387115540043,
+          "device_max_us": 15.741806837820238,
+          "e2e_median_us": 24.49600026011467,
+          "host_enqueue_us": 15.559741446087438,
+          "host_bound_ratio": 0.9995523719769187
+        },
+        "c1": {
+          "device_median_us": 5.7882580064958145,
+          "device_min_us": 5.730709721965175,
+          "device_max_us": 5.976258266356684,
+          "e2e_median_us": 13.504000380635262,
+          "host_enqueue_us": 5.732711044050032,
+          "host_bound_ratio": 0.9904035095907188
+        },
+        "c2": {
+          "device_median_us": 5.777161448232589,
+          "device_min_us": 5.7378065201543995,
+          "device_max_us": 5.864387077669943,
+          "e2e_median_us": 13.376000337302685,
+          "host_enqueue_us": 5.681142811813662,
+          "host_bound_ratio": 0.9833796169140638
+        },
+        "r2": {
+          "device_median_us": 15.687612756606072,
+          "device_min_us": 15.629806826191563,
+          "device_max_us": 15.876645042050269,
+          "e2e_median_us": 24.09599907696247,
+          "host_enqueue_us": 15.831131848596758,
+          "host_bound_ratio": 1.0091485616210312
+        }
+      }
+    },
+    {
+      "seq_len": 8192,
+      "n_pages": 128,
+      "num_in_slots": 1024,
+      "num_out_slots": 497,
+      "out_ring_mib": 512.53,
+      "batch_steps": 248,
+      "payload_bytes": 2162688,
+      "total_dram_bytes": 2163200,
+      "pair": "cuda_256_nc_vs_triton",
+      "rep": 0,
+      "base_device_us": 15.6006,
+      "cand_device_us": 5.8003,
+      "vs_base_device": 2.6896,
+      "base_e2e_us": 24.16,
+      "cand_e2e_us": 13.48,
+      "vs_base_e2e": 1.7923,
+      "base_payload_gbps": 138.63,
+      "cand_payload_gbps": 372.86,
+      "cand_total_gbps": 372.95,
+      "cand_pct_of_1792gbps": 20.81,
+      "base_host_bound_ratio": 1.0007,
+      "cand_host_bound_ratio": 0.9952,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 15.621032445661482,
+          "device_min_us": 15.557161261958461,
+          "device_max_us": 15.723484177743234,
+          "e2e_median_us": 24.480000138282776,
+          "host_enqueue_us": 15.646144146880795,
+          "host_bound_ratio": 1.0016075570745189
+        },
+        "c1": {
+          "device_median_us": 5.861935596312246,
+          "device_min_us": 5.815870819553252,
+          "device_max_us": 5.898967865974672,
+          "e2e_median_us": 13.520000036805868,
+          "host_enqueue_us": 5.806540890086081,
+          "host_bound_ratio": 0.9905500998235099
+        },
+        "c2": {
+          "device_median_us": 5.738580419171241,
+          "device_min_us": 5.674580412526285,
+          "device_max_us": 5.767225738494627,
+          "e2e_median_us": 13.439999893307686,
+          "host_enqueue_us": 5.7377131475556284,
+          "host_bound_ratio": 0.9998488700075171
+        },
+        "r2": {
+          "device_median_us": 15.580129238866991,
+          "device_min_us": 15.526580233727731,
+          "device_max_us": 15.697548466344033,
+          "e2e_median_us": 23.839999921619892,
+          "host_enqueue_us": 15.575498823196657,
+          "host_bound_ratio": 0.9997027999190929
+        }
+      }
+    },
+    {
+      "seq_len": 8192,
+      "n_pages": 128,
+      "num_in_slots": 1024,
+      "num_out_slots": 497,
+      "out_ring_mib": 512.53,
+      "batch_steps": 248,
+      "payload_bytes": 2162688,
+      "total_dram_bytes": 2163200,
+      "pair": "cuda_256_nc_vs_triton",
+      "rep": 1,
+      "base_device_us": 15.6091,
+      "cand_device_us": 5.8029,
+      "vs_base_device": 2.6899,
+      "base_e2e_us": 24.16,
+      "cand_e2e_us": 13.392,
+      "vs_base_e2e": 1.8041,
+      "base_payload_gbps": 138.55,
+      "cand_payload_gbps": 372.69,
+      "cand_total_gbps": 372.78,
+      "cand_pct_of_1792gbps": 20.8,
+      "base_host_bound_ratio": 0.9937,
+      "cand_host_bound_ratio": 0.9929,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 15.557290084900394,
+          "device_min_us": 15.486322103008147,
+          "device_max_us": 15.630451902266472,
+          "e2e_median_us": 23.96799996495247,
+          "host_enqueue_us": 15.491739876808658,
+          "host_bound_ratio": 0.995786527876384
+        },
+        "c1": {
+          "device_median_us": 5.834709732763229,
+          "device_min_us": 5.796387310950987,
+          "device_max_us": 5.861032393670851,
+          "e2e_median_us": 13.344000093638897,
+          "host_enqueue_us": 5.783798593667246,
+          "host_bound_ratio": 0.9912744349885814
+        },
+        "c2": {
+          "device_median_us": 5.771096675626693,
+          "device_min_us": 5.73380627939778,
+          "device_max_us": 5.871096926350748,
+          "e2e_median_us": 13.439999893307686,
+          "host_enqueue_us": 5.739846176678134,
+          "host_bound_ratio": 0.9945849981892453
+        },
+        "r2": {
+          "device_median_us": 15.660903146190028,
+          "device_min_us": 15.527871347242787,
+          "device_max_us": 15.736257837664697,
+          "e2e_median_us": 24.3520000949502,
+          "host_enqueue_us": 15.529263163766553,
+          "host_bound_ratio": 0.9915943556259397
+        }
+      }
+    },
+    {
+      "seq_len": 8192,
+      "n_pages": 128,
+      "num_in_slots": 1024,
+      "num_out_slots": 497,
+      "out_ring_mib": 512.53,
+      "batch_steps": 248,
+      "payload_bytes": 2162688,
+      "total_dram_bytes": 2163200,
+      "pair": "cuda_256_nc_vs_triton",
+      "rep": 2,
+      "base_device_us": 15.5586,
+      "cand_device_us": 5.7799,
+      "vs_base_device": 2.6918,
+      "base_e2e_us": 24.352,
+      "cand_e2e_us": 13.44,
+      "vs_base_e2e": 1.8119,
+      "base_payload_gbps": 139.0,
+      "cand_payload_gbps": 374.17,
+      "cand_total_gbps": 374.26,
+      "cand_pct_of_1792gbps": 20.88,
+      "base_host_bound_ratio": 1.0008,
+      "cand_host_bound_ratio": 0.9954,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 15.602967431468349,
+          "device_min_us": 15.451741795386038,
+          "device_max_us": 15.677806831175282,
+          "e2e_median_us": 24.464000016450882,
+          "host_enqueue_us": 15.564863720247823,
+          "host_bound_ratio": 0.9975579189415164
+        },
+        "c1": {
+          "device_median_us": 5.743612685511189,
+          "device_min_us": 5.669935576377377,
+          "device_max_us": 5.879612699631722,
+          "e2e_median_us": 13.407999649643898,
+          "host_enqueue_us": 5.78231148181423,
+          "host_bound_ratio": 1.0067377099435453
+        },
+        "c2": {
+          "device_median_us": 5.816258249744292,
+          "device_min_us": 5.75935504128856,
+          "device_max_us": 5.852129190198837,
+          "e2e_median_us": 13.472000136971474,
+          "host_enqueue_us": 5.723713266272699,
+          "host_bound_ratio": 0.9840885704351828
+        },
+        "r2": {
+          "device_median_us": 15.51419400399731,
+          "device_min_us": 15.48025781108487,
+          "device_max_us": 15.64967728430225,
+          "e2e_median_us": 24.240000173449516,
+          "host_enqueue_us": 15.577631852319163,
+          "host_bound_ratio": 1.0040890199197914
+        }
+      }
+    },
+    {
+      "seq_len": 8192,
+      "n_pages": 128,
+      "num_in_slots": 1024,
+      "num_out_slots": 497,
+      "out_ring_mib": 512.53,
+      "batch_steps": 248,
+      "payload_bytes": 2162688,
+      "total_dram_bytes": 2163200,
+      "pair": "cuda_256_na_ef_vs_nc",
+      "rep": 0,
+      "base_device_us": 5.7621,
+      "cand_device_us": 5.6674,
+      "vs_base_device": 1.0167,
+      "base_e2e_us": 13.424,
+      "cand_e2e_us": 13.4,
+      "vs_base_e2e": 1.0018,
+      "base_payload_gbps": 375.33,
+      "cand_payload_gbps": 381.6,
+      "cand_total_gbps": 381.69,
+      "cand_pct_of_1792gbps": 21.29,
+      "base_host_bound_ratio": 0.9862,
+      "cand_host_bound_ratio": 0.9837,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 5.763354801362561,
+          "device_min_us": 5.689806515170682,
+          "device_max_us": 5.7874841074789725,
+          "e2e_median_us": 13.407999649643898,
+          "host_enqueue_us": 5.694992479778105,
+          "host_bound_ratio": 0.9881384499235942
+        },
+        "c1": {
+          "device_median_us": 5.648903308376189,
+          "device_min_us": 5.638064395996832,
+          "device_max_us": 5.71922573351091,
+          "e2e_median_us": 13.295999728143215,
+          "host_enqueue_us": 5.606321557875602,
+          "host_bound_ratio": 0.992461943818821
+        },
+        "c2": {
+          "device_median_us": 5.6858062744140625,
+          "device_min_us": 5.56735502135369,
+          "device_max_us": 5.733161203322872,
+          "e2e_median_us": 13.504000380635262,
+          "host_enqueue_us": 5.54276630282402,
+          "host_bound_ratio": 0.974842623071117
+        },
+        "r2": {
+          "device_median_us": 5.76077401638031,
+          "device_min_us": 5.734451836155307,
+          "device_max_us": 5.789161209137209,
+          "e2e_median_us": 13.439999893307686,
+          "host_enqueue_us": 5.670042047577519,
+          "host_bound_ratio": 0.9842500385287113
+        }
+      }
+    },
+    {
+      "seq_len": 8192,
+      "n_pages": 128,
+      "num_in_slots": 1024,
+      "num_out_slots": 497,
+      "out_ring_mib": 512.53,
+      "batch_steps": 248,
+      "payload_bytes": 2162688,
+      "total_dram_bytes": 2163200,
+      "pair": "cuda_256_na_ef_vs_nc",
+      "rep": 1,
+      "base_device_us": 5.7786,
+      "cand_device_us": 5.6408,
+      "vs_base_device": 1.0244,
+      "base_e2e_us": 13.36,
+      "cand_e2e_us": 13.344,
+      "vs_base_e2e": 1.0012,
+      "base_payload_gbps": 374.26,
+      "cand_payload_gbps": 383.4,
+      "cand_total_gbps": 383.49,
+      "cand_pct_of_1792gbps": 21.4,
+      "base_host_bound_ratio": 0.9829,
+      "cand_host_bound_ratio": 0.9922,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 5.7696772198523245,
+          "device_min_us": 5.750709483700414,
+          "device_max_us": 5.872903331633537,
+          "e2e_median_us": 13.45600001513958,
+          "host_enqueue_us": 5.699979561951853,
+          "host_bound_ratio": 0.9879200074380842
+        },
+        "c1": {
+          "device_median_us": 5.6607742463388755,
+          "device_min_us": 5.648516358867768,
+          "device_max_us": 5.665548386112336,
+          "e2e_median_us": 13.311999849975109,
+          "host_enqueue_us": 5.621928721666336,
+          "host_bound_ratio": 0.9931377717990321
+        },
+        "c2": {
+          "device_median_us": 5.620774242185777,
+          "device_min_us": 5.583483845956864,
+          "device_max_us": 5.628387293507976,
+          "e2e_median_us": 13.376000337302685,
+          "host_enqueue_us": 5.57142700399122,
+          "host_bound_ratio": 0.9912205621381855
+        },
+        "r2": {
+          "device_median_us": 5.7874841074789725,
+          "device_min_us": 5.735741988305123,
+          "device_max_us": 5.833161454046926,
+          "e2e_median_us": 13.263999950140715,
+          "host_enqueue_us": 5.659827541920446,
+          "host_bound_ratio": 0.9779426494850224
+        }
+      }
+    },
+    {
+      "seq_len": 8192,
+      "n_pages": 128,
+      "num_in_slots": 1024,
+      "num_out_slots": 497,
+      "out_ring_mib": 512.53,
+      "batch_steps": 248,
+      "payload_bytes": 2162688,
+      "total_dram_bytes": 2163200,
+      "pair": "cuda_256_na_ef_vs_nc",
+      "rep": 2,
+      "base_device_us": 5.7553,
+      "cand_device_us": 5.6443,
+      "vs_base_device": 1.0197,
+      "base_e2e_us": 13.424,
+      "cand_e2e_us": 13.248,
+      "vs_base_e2e": 1.0133,
+      "base_payload_gbps": 375.77,
+      "cand_payload_gbps": 383.16,
+      "cand_total_gbps": 383.25,
+      "cand_pct_of_1792gbps": 21.38,
+      "base_host_bound_ratio": 0.9871,
+      "cand_host_bound_ratio": 0.9887,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 5.762709725287653,
+          "device_min_us": 5.718838784002489,
+          "device_max_us": 5.815741996611318,
+          "e2e_median_us": 13.488000258803368,
+          "host_enqueue_us": 5.650769678815719,
+          "host_bound_ratio": 0.9805751023722877
+        },
+        "c1": {
+          "device_median_us": 5.640387054412596,
+          "device_min_us": 5.62670971116712,
+          "device_max_us": 5.673548386942956,
+          "e2e_median_us": 13.344000093638897,
+          "host_enqueue_us": 5.622274212298855,
+          "host_bound_ratio": 0.9967887235505282
+        },
+        "c2": {
+          "device_median_us": 5.6482582323012815,
+          "device_min_us": 5.597032366260406,
+          "device_max_us": 5.72180651849316,
+          "e2e_median_us": 13.151999562978745,
+          "host_enqueue_us": 5.5391912258440446,
+          "host_bound_ratio": 0.9806901522608326
+        },
+        "r2": {
+          "device_median_us": 5.747871052834295,
+          "device_min_us": 5.727355037966082,
+          "device_max_us": 5.773806283550877,
+          "e2e_median_us": 13.36000021547079,
+          "host_enqueue_us": 5.711110368851693,
+          "host_bound_ratio": 0.9936044696123663
+        }
+      }
+    },
+    {
+      "seq_len": 32768,
+      "n_pages": 512,
+      "num_in_slots": 256,
+      "num_out_slots": 125,
+      "out_ring_mib": 515.62,
+      "batch_steps": 64,
+      "payload_bytes": 8650752,
+      "total_dram_bytes": 8652800,
+      "pair": "cuda_256_na_ef_vs_triton",
+      "rep": 0,
+      "base_device_us": 23.1003,
+      "cand_device_us": 10.2447,
+      "vs_base_device": 2.2548,
+      "base_e2e_us": 38.176,
+      "cand_e2e_us": 15.448,
+      "vs_base_e2e": 2.4713,
+      "base_payload_gbps": 374.49,
+      "cand_payload_gbps": 844.41,
+      "cand_total_gbps": 844.61,
+      "cand_pct_of_1792gbps": 47.12,
+      "base_host_bound_ratio": 0.6749,
+      "cand_host_bound_ratio": 0.5698,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 23.104000836610794,
+          "device_min_us": 23.06249924004078,
+          "device_max_us": 23.267000913619995,
+          "e2e_median_us": 38.27200084924698,
+          "host_enqueue_us": 15.652738511562347,
+          "host_bound_ratio": 0.6774903888835948
+        },
+        "c1": {
+          "device_median_us": 10.219999589025974,
+          "device_min_us": 10.111499577760696,
+          "device_max_us": 10.231499560177326,
+          "e2e_median_us": 15.312000177800655,
+          "host_enqueue_us": 5.811743903905153,
+          "host_bound_ratio": 0.5686638099423883
+        },
+        "c2": {
+          "device_median_us": 10.269500315189362,
+          "device_min_us": 10.072999633848667,
+          "device_max_us": 10.313999839127064,
+          "e2e_median_us": 15.583999920636415,
+          "host_enqueue_us": 5.8630830608308315,
+          "host_bound_ratio": 0.5709219417578567
+        },
+        "r2": {
+          "device_median_us": 23.09649996459484,
+          "device_min_us": 23.032499477267265,
+          "device_max_us": 23.164499551057816,
+          "e2e_median_us": 38.07999938726425,
+          "host_enqueue_us": 15.528697986155748,
+          "host_bound_ratio": 0.6723398787677808
+        }
+      }
+    },
+    {
+      "seq_len": 32768,
+      "n_pages": 512,
+      "num_in_slots": 256,
+      "num_out_slots": 125,
+      "out_ring_mib": 515.62,
+      "batch_steps": 64,
+      "payload_bytes": 8650752,
+      "total_dram_bytes": 8652800,
+      "pair": "cuda_256_na_ef_vs_triton",
+      "rep": 1,
+      "base_device_us": 23.188,
+      "cand_device_us": 10.1738,
+      "vs_base_device": 2.2792,
+      "base_e2e_us": 37.896,
+      "cand_e2e_us": 15.416,
+      "vs_base_e2e": 2.4582,
+      "base_payload_gbps": 373.07,
+      "cand_payload_gbps": 850.3,
+      "cand_total_gbps": 850.5,
+      "cand_pct_of_1792gbps": 47.45,
+      "base_host_bound_ratio": 0.6722,
+      "cand_host_bound_ratio": 0.5634,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 23.14949966967106,
+          "device_min_us": 23.07949960231781,
+          "device_max_us": 23.303499445319176,
+          "e2e_median_us": 38.03199902176857,
+          "host_enqueue_us": 15.55576454848051,
+          "host_bound_ratio": 0.6719697950474776
+        },
+        "c1": {
+          "device_median_us": 10.16900036484003,
+          "device_min_us": 10.157500393688679,
+          "device_max_us": 10.205499827861786,
+          "e2e_median_us": 15.519999898970127,
+          "host_enqueue_us": 5.686597432941198,
+          "host_bound_ratio": 0.5592090892830501
+        },
+        "c2": {
+          "device_median_us": 10.178499855101109,
+          "device_min_us": 10.123499669134617,
+          "device_max_us": 10.21649967879057,
+          "e2e_median_us": 15.312000177800655,
+          "host_enqueue_us": 5.776353646069765,
+          "host_bound_ratio": 0.5675054014148124
+        },
+        "r2": {
+          "device_median_us": 23.226499557495117,
+          "device_min_us": 23.09649996459484,
+          "device_max_us": 23.33500050008297,
+          "e2e_median_us": 37.76000067591667,
+          "host_enqueue_us": 15.620025806128979,
+          "host_bound_ratio": 0.6725088198272411
+        }
+      }
+    },
+    {
+      "seq_len": 32768,
+      "n_pages": 512,
+      "num_in_slots": 256,
+      "num_out_slots": 125,
+      "out_ring_mib": 515.62,
+      "batch_steps": 64,
+      "payload_bytes": 8650752,
+      "total_dram_bytes": 8652800,
+      "pair": "cuda_256_na_ef_vs_triton",
+      "rep": 2,
+      "base_device_us": 23.156,
+      "cand_device_us": 10.184,
+      "vs_base_device": 2.2738,
+      "base_e2e_us": 38.096,
+      "cand_e2e_us": 15.52,
+      "vs_base_e2e": 2.4546,
+      "base_payload_gbps": 373.59,
+      "cand_payload_gbps": 849.45,
+      "cand_total_gbps": 849.65,
+      "cand_pct_of_1792gbps": 47.4,
+      "base_host_bound_ratio": 0.6811,
+      "cand_host_bound_ratio": 0.5646,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 23.154500871896744,
+          "device_min_us": 23.057499900460243,
+          "device_max_us": 23.299500346183777,
+          "e2e_median_us": 38.19200024008751,
+          "host_enqueue_us": 15.936908312141895,
+          "host_bound_ratio": 0.6882855476053453
+        },
+        "c1": {
+          "device_median_us": 10.204999707639217,
+          "device_min_us": 10.184500366449356,
+          "device_max_us": 10.288500227034092,
+          "e2e_median_us": 15.359999611973763,
+          "host_enqueue_us": 5.7846191339194775,
+          "host_bound_ratio": 0.5668416756140866
+        },
+        "c2": {
+          "device_median_us": 10.162999853491783,
+          "device_min_us": 10.123499669134617,
+          "device_max_us": 10.266999714076519,
+          "e2e_median_us": 15.680000185966492,
+          "host_enqueue_us": 5.715934094041586,
+          "host_bound_ratio": 0.5624258758675192
+        },
+        "r2": {
+          "device_median_us": 23.157499730587006,
+          "device_min_us": 23.1075007468462,
+          "device_max_us": 23.372499272227287,
+          "e2e_median_us": 37.99999877810478,
+          "host_enqueue_us": 15.607336536049843,
+          "host_bound_ratio": 0.6739646644769376
+        }
+      }
+    },
+    {
+      "seq_len": 32768,
+      "n_pages": 512,
+      "num_in_slots": 256,
+      "num_out_slots": 125,
+      "out_ring_mib": 515.62,
+      "batch_steps": 64,
+      "payload_bytes": 8650752,
+      "total_dram_bytes": 8652800,
+      "pair": "cuda_256_nc_vs_triton",
+      "rep": 0,
+      "base_device_us": 23.1742,
+      "cand_device_us": 10.2345,
+      "vs_base_device": 2.2643,
+      "base_e2e_us": 38.032,
+      "cand_e2e_us": 15.368,
+      "vs_base_e2e": 2.4748,
+      "base_payload_gbps": 373.29,
+      "cand_payload_gbps": 845.25,
+      "cand_total_gbps": 845.45,
+      "cand_pct_of_1792gbps": 47.17,
+      "base_host_bound_ratio": 0.68,
+      "cand_host_bound_ratio": 0.555,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 23.197999224066734,
+          "device_min_us": 23.122500628232956,
+          "device_max_us": 23.305999115109444,
+          "e2e_median_us": 37.90399990975857,
+          "host_enqueue_us": 15.667639672756195,
+          "host_bound_ratio": 0.6753875418920534
+        },
+        "c1": {
+          "device_median_us": 10.20899973809719,
+          "device_min_us": 10.179500095546246,
+          "device_max_us": 10.227500461041927,
+          "e2e_median_us": 15.375999733805656,
+          "host_enqueue_us": 5.708367098122835,
+          "host_bound_ratio": 0.5591504794363715
+        },
+        "c2": {
+          "device_median_us": 10.259999893605709,
+          "device_min_us": 10.224499739706516,
+          "device_max_us": 10.279499925673008,
+          "e2e_median_us": 15.36000007763505,
+          "host_enqueue_us": 5.650857929140329,
+          "host_bound_ratio": 0.5507658857445102
+        },
+        "r2": {
+          "device_median_us": 23.150499910116196,
+          "device_min_us": 23.0260007083416,
+          "device_max_us": 23.181499913334846,
+          "e2e_median_us": 38.15999999642372,
+          "host_enqueue_us": 15.850062482059002,
+          "host_bound_ratio": 0.6846531411243053
+        }
+      }
+    },
+    {
+      "seq_len": 32768,
+      "n_pages": 512,
+      "num_in_slots": 256,
+      "num_out_slots": 125,
+      "out_ring_mib": 515.62,
+      "batch_steps": 64,
+      "payload_bytes": 8650752,
+      "total_dram_bytes": 8652800,
+      "pair": "cuda_256_nc_vs_triton",
+      "rep": 1,
+      "base_device_us": 23.2047,
+      "cand_device_us": 10.2155,
+      "vs_base_device": 2.2715,
+      "base_e2e_us": 38.224,
+      "cand_e2e_us": 15.512,
+      "vs_base_e2e": 2.4642,
+      "base_payload_gbps": 372.8,
+      "cand_payload_gbps": 846.83,
+      "cand_total_gbps": 847.03,
+      "cand_pct_of_1792gbps": 47.26,
+      "base_host_bound_ratio": 0.6681,
+      "cand_host_bound_ratio": 0.5532,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 23.18499982357025,
+          "device_min_us": 23.121999576687813,
+          "device_max_us": 23.26750010251999,
+          "e2e_median_us": 38.32000121474266,
+          "host_enqueue_us": 15.553436242043972,
+          "host_bound_ratio": 0.6708404727366913
+        },
+        "c1": {
+          "device_median_us": 10.234000161290169,
+          "device_min_us": 10.161999613046646,
+          "device_max_us": 10.278499685227871,
+          "e2e_median_us": 15.39199985563755,
+          "host_enqueue_us": 5.640729796141386,
+          "host_bound_ratio": 0.551175464846805
+        },
+        "c2": {
+          "device_median_us": 10.19699964672327,
+          "device_min_us": 10.174499824643135,
+          "device_max_us": 10.243000462651253,
+          "e2e_median_us": 15.63199982047081,
+          "host_enqueue_us": 5.66261587664485,
+          "host_bound_ratio": 0.555321768444357
+        },
+        "r2": {
+          "device_median_us": 23.224499076604843,
+          "device_min_us": 23.149000480771065,
+          "device_max_us": 23.255499079823494,
+          "e2e_median_us": 38.12799975275993,
+          "host_enqueue_us": 15.452387742698193,
+          "host_bound_ratio": 0.6653485912324424
+        }
+      }
+    },
+    {
+      "seq_len": 32768,
+      "n_pages": 512,
+      "num_in_slots": 256,
+      "num_out_slots": 125,
+      "out_ring_mib": 515.62,
+      "batch_steps": 64,
+      "payload_bytes": 8650752,
+      "total_dram_bytes": 8652800,
+      "pair": "cuda_256_nc_vs_triton",
+      "rep": 2,
+      "base_device_us": 23.1883,
+      "cand_device_us": 10.1928,
+      "vs_base_device": 2.275,
+      "base_e2e_us": 38.352,
+      "cand_e2e_us": 15.48,
+      "vs_base_e2e": 2.4775,
+      "base_payload_gbps": 373.07,
+      "cand_payload_gbps": 848.72,
+      "cand_total_gbps": 848.92,
+      "cand_pct_of_1792gbps": 47.36,
+      "base_host_bound_ratio": 0.6758,
+      "cand_host_bound_ratio": 0.5657,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 23.214999586343765,
+          "device_min_us": 23.1075007468462,
+          "device_max_us": 23.337500169873238,
+          "e2e_median_us": 38.63999992609024,
+          "host_enqueue_us": 15.603553038090467,
+          "host_bound_ratio": 0.6721323849288054
+        },
+        "c1": {
+          "device_median_us": 10.192000307142735,
+          "device_min_us": 10.080999694764614,
+          "device_max_us": 10.263999924063683,
+          "e2e_median_us": 15.519999898970127,
+          "host_enqueue_us": 5.717913154512644,
+          "host_bound_ratio": 0.5610197196035629
+        },
+        "c2": {
+          "device_median_us": 10.193499736487865,
+          "device_min_us": 10.095500387251377,
+          "device_max_us": 10.287499986588955,
+          "e2e_median_us": 15.439999755471945,
+          "host_enqueue_us": 5.815061740577221,
+          "host_bound_ratio": 0.5704676402513726
+        },
+        "r2": {
+          "device_median_us": 23.161500692367554,
+          "device_min_us": 23.098500445485115,
+          "device_max_us": 23.249000310897827,
+          "e2e_median_us": 38.06399926543236,
+          "host_enqueue_us": 15.735451597720385,
+          "host_bound_ratio": 0.679379622534809
+        }
+      }
+    },
+    {
+      "seq_len": 32768,
+      "n_pages": 512,
+      "num_in_slots": 256,
+      "num_out_slots": 125,
+      "out_ring_mib": 515.62,
+      "batch_steps": 64,
+      "payload_bytes": 8650752,
+      "total_dram_bytes": 8652800,
+      "pair": "cuda_256_na_ef_vs_nc",
+      "rep": 0,
+      "base_device_us": 10.2192,
+      "cand_device_us": 10.1965,
+      "vs_base_device": 1.0022,
+      "base_e2e_us": 15.512,
+      "cand_e2e_us": 15.536,
+      "vs_base_e2e": 0.9985,
+      "base_payload_gbps": 846.52,
+      "cand_payload_gbps": 848.4,
+      "cand_total_gbps": 848.6,
+      "cand_pct_of_1792gbps": 47.34,
+      "base_host_bound_ratio": 0.552,
+      "cand_host_bound_ratio": 0.5526,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 10.239999741315842,
+          "device_min_us": 10.170499794185162,
+          "device_max_us": 10.265500284731388,
+          "e2e_median_us": 15.424000099301338,
+          "host_enqueue_us": 5.7131401263177395,
+          "host_bound_ratio": 0.5579238545550588
+        },
+        "c1": {
+          "device_median_us": 10.218500159680843,
+          "device_min_us": 10.117500089108944,
+          "device_max_us": 10.28400007635355,
+          "e2e_median_us": 15.552000142633915,
+          "host_enqueue_us": 5.556386895477772,
+          "host_bound_ratio": 0.5437575777902924
+        },
+        "c2": {
+          "device_median_us": 10.174499824643135,
+          "device_min_us": 10.129500180482864,
+          "device_max_us": 10.232999920845032,
+          "e2e_median_us": 15.519999898970127,
+          "host_enqueue_us": 5.712732672691345,
+          "host_bound_ratio": 0.5614755291316461
+        },
+        "r2": {
+          "device_median_us": 10.198500007390976,
+          "device_min_us": 10.086500085890293,
+          "device_max_us": 10.234500281512737,
+          "e2e_median_us": 15.60000004246831,
+          "host_enqueue_us": 5.5685522966086864,
+          "host_bound_ratio": 0.5460167958594979
+        }
+      }
+    },
+    {
+      "seq_len": 32768,
+      "n_pages": 512,
+      "num_in_slots": 256,
+      "num_out_slots": 125,
+      "out_ring_mib": 515.62,
+      "batch_steps": 64,
+      "payload_bytes": 8650752,
+      "total_dram_bytes": 8652800,
+      "pair": "cuda_256_na_ef_vs_nc",
+      "rep": 1,
+      "base_device_us": 10.2015,
+      "cand_device_us": 10.2008,
+      "vs_base_device": 1.0001,
+      "base_e2e_us": 15.664,
+      "cand_e2e_us": 15.632,
+      "vs_base_e2e": 1.002,
+      "base_payload_gbps": 847.99,
+      "cand_payload_gbps": 848.05,
+      "cand_total_gbps": 848.25,
+      "cand_pct_of_1792gbps": 47.32,
+      "base_host_bound_ratio": 0.5792,
+      "cand_host_bound_ratio": 0.5794,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 10.173499584197998,
+          "device_min_us": 10.162999853491783,
+          "device_max_us": 10.196000337600708,
+          "e2e_median_us": 15.647999942302704,
+          "host_enqueue_us": 5.820475053042173,
+          "host_bound_ratio": 0.5721212258250675
+        },
+        "c1": {
+          "device_median_us": 10.193999856710434,
+          "device_min_us": 10.166499763727188,
+          "device_max_us": 10.323500260710716,
+          "e2e_median_us": 15.647999942302704,
+          "host_enqueue_us": 5.9371814131736755,
+          "host_bound_ratio": 0.5824192168558242
+        },
+        "c2": {
+          "device_median_us": 10.20750030875206,
+          "device_min_us": 10.148500092327595,
+          "device_max_us": 10.259999893605709,
+          "e2e_median_us": 15.615999698638916,
+          "host_enqueue_us": 5.88421244174242,
+          "host_bound_ratio": 0.5764596878529811
+        },
+        "r2": {
+          "device_median_us": 10.229500010609627,
+          "device_min_us": 10.072000324726105,
+          "device_max_us": 10.234000161290169,
+          "e2e_median_us": 15.680000185966492,
+          "host_enqueue_us": 5.99701888859272,
+          "host_bound_ratio": 0.5862475079302852
+        }
+      }
+    },
+    {
+      "seq_len": 32768,
+      "n_pages": 512,
+      "num_in_slots": 256,
+      "num_out_slots": 125,
+      "out_ring_mib": 515.62,
+      "batch_steps": 64,
+      "payload_bytes": 8650752,
+      "total_dram_bytes": 8652800,
+      "pair": "cuda_256_na_ef_vs_nc",
+      "rep": 2,
+      "base_device_us": 10.2137,
+      "cand_device_us": 10.211,
+      "vs_base_device": 1.0003,
+      "base_e2e_us": 15.592,
+      "cand_e2e_us": 15.632,
+      "vs_base_e2e": 0.9974,
+      "base_payload_gbps": 846.97,
+      "cand_payload_gbps": 847.2,
+      "cand_total_gbps": 847.4,
+      "cand_pct_of_1792gbps": 47.28,
+      "base_host_bound_ratio": 0.573,
+      "cand_host_bound_ratio": 0.5657,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 10.230500251054764,
+          "device_min_us": 10.131999850273132,
+          "device_max_us": 10.321499779820442,
+          "e2e_median_us": 15.615999698638916,
+          "host_enqueue_us": 5.931418854743242,
+          "host_bound_ratio": 0.5797779882886679
+        },
+        "c1": {
+          "device_median_us": 10.209999978542328,
+          "device_min_us": 10.11549960821867,
+          "device_max_us": 10.277500376105309,
+          "e2e_median_us": 15.647999942302704,
+          "host_enqueue_us": 5.786074325442314,
+          "host_bound_ratio": 0.5667065952597962
+        },
+        "c2": {
+          "device_median_us": 10.212000459432602,
+          "device_min_us": 10.128499940037727,
+          "device_max_us": 10.272500105202198,
+          "e2e_median_us": 15.615999698638916,
+          "host_enqueue_us": 5.766632966697216,
+          "host_bound_ratio": 0.5646918044711507
+        },
+        "r2": {
+          "device_median_us": 10.19699964672327,
+          "device_min_us": 10.151499882340431,
+          "device_max_us": 10.23900043219328,
+          "e2e_median_us": 15.568000264465809,
+          "host_enqueue_us": 5.7729193940758705,
+          "host_bound_ratio": 0.5661390207001679
+        }
+      }
+    },
+    {
+      "seq_len": 65536,
+      "n_pages": 1024,
+      "num_in_slots": 128,
+      "num_out_slots": 63,
+      "out_ring_mib": 519.75,
+      "batch_steps": 64,
+      "payload_bytes": 17301504,
+      "total_dram_bytes": 17305600,
+      "pair": "cuda_256_na_ef_vs_triton",
+      "rep": 0,
+      "base_device_us": 43.5372,
+      "cand_device_us": 15.5842,
+      "vs_base_device": 2.7937,
+      "base_e2e_us": 58.272,
+      "cand_e2e_us": 21.6,
+      "vs_base_e2e": 2.6978,
+      "base_payload_gbps": 397.4,
+      "cand_payload_gbps": 1110.19,
+      "cand_total_gbps": 1110.45,
+      "cand_pct_of_1792gbps": 61.95,
+      "base_host_bound_ratio": 0.3657,
+      "cand_host_bound_ratio": 0.3684,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 43.56199875473976,
+          "device_min_us": 43.12950000166893,
+          "device_max_us": 43.69699954986572,
+          "e2e_median_us": 58.43199975788593,
+          "host_enqueue_us": 16.046338714659214,
+          "host_bound_ratio": 0.36835634666357664
+        },
+        "c1": {
+          "device_median_us": 15.56249987334013,
+          "device_min_us": 15.456500463187695,
+          "device_max_us": 15.695499256253242,
+          "e2e_median_us": 21.55200019478798,
+          "host_enqueue_us": 5.726295057684183,
+          "host_bound_ratio": 0.36795470549649983
+        },
+        "c2": {
+          "device_median_us": 15.60600008815527,
+          "device_min_us": 15.425000339746475,
+          "device_max_us": 15.834499150514603,
+          "e2e_median_us": 21.647999994456768,
+          "host_enqueue_us": 5.757377948611975,
+          "host_bound_ratio": 0.3689207943156262
+        },
+        "r2": {
+          "device_median_us": 43.5125008225441,
+          "device_min_us": 43.43400150537491,
+          "device_max_us": 43.5975007712841,
+          "e2e_median_us": 58.111999183893204,
+          "host_enqueue_us": 15.797617379575968,
+          "host_bound_ratio": 0.3630592836758103
+        }
+      }
+    },
+    {
+      "seq_len": 65536,
+      "n_pages": 1024,
+      "num_in_slots": 128,
+      "num_out_slots": 63,
+      "out_ring_mib": 519.75,
+      "batch_steps": 64,
+      "payload_bytes": 17301504,
+      "total_dram_bytes": 17305600,
+      "pair": "cuda_256_na_ef_vs_triton",
+      "rep": 1,
+      "base_device_us": 43.508,
+      "cand_device_us": 15.702,
+      "vs_base_device": 2.7709,
+      "base_e2e_us": 58.424,
+      "cand_e2e_us": 21.656,
+      "vs_base_e2e": 2.6978,
+      "base_payload_gbps": 397.66,
+      "cand_payload_gbps": 1101.87,
+      "cand_total_gbps": 1102.13,
+      "cand_pct_of_1792gbps": 61.49,
+      "base_host_bound_ratio": 0.3626,
+      "cand_host_bound_ratio": 0.3654,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 43.443500995635986,
+          "device_min_us": 43.26900094747543,
+          "device_max_us": 43.645501136779785,
+          "e2e_median_us": 58.78400057554245,
+          "host_enqueue_us": 15.795289073139429,
+          "host_bound_ratio": 0.3635823244246845
+        },
+        "c1": {
+          "device_median_us": 15.719499439001083,
+          "device_min_us": 15.46849962323904,
+          "device_max_us": 15.819499269127846,
+          "e2e_median_us": 21.60000056028366,
+          "host_enqueue_us": 5.807436536997557,
+          "host_bound_ratio": 0.36944156902279823
+        },
+        "c2": {
+          "device_median_us": 15.684500336647034,
+          "device_min_us": 15.529000200331211,
+          "device_max_us": 15.853999182581902,
+          "e2e_median_us": 21.71199955046177,
+          "host_enqueue_us": 5.669076927006245,
+          "host_bound_ratio": 0.36144453475259103
+        },
+        "r2": {
+          "device_median_us": 43.572500348091125,
+          "device_min_us": 43.42250153422356,
+          "device_max_us": 43.65849867463112,
+          "e2e_median_us": 58.06399881839752,
+          "host_enqueue_us": 15.75553324073553,
+          "host_bound_ratio": 0.36159350771399484
+        }
+      }
+    },
+    {
+      "seq_len": 65536,
+      "n_pages": 1024,
+      "num_in_slots": 128,
+      "num_out_slots": 63,
+      "out_ring_mib": 519.75,
+      "batch_steps": 64,
+      "payload_bytes": 17301504,
+      "total_dram_bytes": 17305600,
+      "pair": "cuda_256_na_ef_vs_triton",
+      "rep": 2,
+      "base_device_us": 43.4988,
+      "cand_device_us": 15.584,
+      "vs_base_device": 2.7912,
+      "base_e2e_us": 58.288,
+      "cand_e2e_us": 21.56,
+      "vs_base_e2e": 2.7035,
+      "base_payload_gbps": 397.75,
+      "cand_payload_gbps": 1110.21,
+      "cand_total_gbps": 1110.47,
+      "cand_pct_of_1792gbps": 61.95,
+      "base_host_bound_ratio": 0.3617,
+      "cand_host_bound_ratio": 0.3644,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 43.48500072956085,
+          "device_min_us": 43.419498950242996,
+          "device_max_us": 43.64100098609924,
+          "e2e_median_us": 58.22400003671646,
+          "host_enqueue_us": 15.751400496810675,
+          "host_bound_ratio": 0.3622260603091807
+        },
+        "c1": {
+          "device_median_us": 15.530000440776348,
+          "device_min_us": 15.462500043213367,
+          "device_max_us": 15.621500089764595,
+          "e2e_median_us": 21.584000438451767,
+          "host_enqueue_us": 5.739741027355194,
+          "host_bound_ratio": 0.3695905257210838
+        },
+        "c2": {
+          "device_median_us": 15.637999400496483,
+          "device_min_us": 15.358500182628632,
+          "device_max_us": 16.001999378204346,
+          "e2e_median_us": 21.536000072956085,
+          "host_enqueue_us": 5.618145223706961,
+          "host_bound_ratio": 0.35926240178322255
+        },
+        "r2": {
+          "device_median_us": 43.5125008225441,
+          "device_min_us": 43.439000844955444,
+          "device_max_us": 43.535999953746796,
+          "e2e_median_us": 58.35199914872646,
+          "host_enqueue_us": 15.717814676463604,
+          "host_bound_ratio": 0.36122526582797804
+        }
+      }
+    },
+    {
+      "seq_len": 65536,
+      "n_pages": 1024,
+      "num_in_slots": 128,
+      "num_out_slots": 63,
+      "out_ring_mib": 519.75,
+      "batch_steps": 64,
+      "payload_bytes": 17301504,
+      "total_dram_bytes": 17305600,
+      "pair": "cuda_256_nc_vs_triton",
+      "rep": 0,
+      "base_device_us": 43.461,
+      "cand_device_us": 15.5257,
+      "vs_base_device": 2.7993,
+      "base_e2e_us": 58.344,
+      "cand_e2e_us": 21.368,
+      "vs_base_e2e": 2.7304,
+      "base_payload_gbps": 398.09,
+      "cand_payload_gbps": 1114.37,
+      "cand_total_gbps": 1114.64,
+      "cand_pct_of_1792gbps": 62.19,
+      "base_host_bound_ratio": 0.3622,
+      "cand_host_bound_ratio": 0.3697,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 43.48199814558029,
+          "device_min_us": 43.433498591184616,
+          "device_max_us": 43.59149932861328,
+          "e2e_median_us": 58.5120003670454,
+          "host_enqueue_us": 15.602330677211285,
+          "host_bound_ratio": 0.35882276212270103
+        },
+        "c1": {
+          "device_median_us": 15.542999841272831,
+          "device_min_us": 15.499000437557697,
+          "device_max_us": 15.672000125050545,
+          "e2e_median_us": 21.27999998629093,
+          "host_enqueue_us": 5.758774932473898,
+          "host_bound_ratio": 0.3705060150088959
+        },
+        "c2": {
+          "device_median_us": 15.508499927818775,
+          "device_min_us": 15.400500036776066,
+          "device_max_us": 15.696000307798386,
+          "e2e_median_us": 21.455999463796616,
+          "host_enqueue_us": 5.719717592000961,
+          "host_bound_ratio": 0.3688117882852789
+        },
+        "r2": {
+          "device_median_us": 43.43999922275543,
+          "device_min_us": 43.3490015566349,
+          "device_max_us": 43.519001454114914,
+          "e2e_median_us": 58.17599967122078,
+          "host_enqueue_us": 15.881319995969534,
+          "host_bound_ratio": 0.3655920874798342
+        }
+      }
+    },
+    {
+      "seq_len": 65536,
+      "n_pages": 1024,
+      "num_in_slots": 128,
+      "num_out_slots": 63,
+      "out_ring_mib": 519.75,
+      "batch_steps": 64,
+      "payload_bytes": 17301504,
+      "total_dram_bytes": 17305600,
+      "pair": "cuda_256_nc_vs_triton",
+      "rep": 1,
+      "base_device_us": 43.4892,
+      "cand_device_us": 15.5105,
+      "vs_base_device": 2.8039,
+      "base_e2e_us": 57.928,
+      "cand_e2e_us": 21.584,
+      "vs_base_e2e": 2.6838,
+      "base_payload_gbps": 397.83,
+      "cand_payload_gbps": 1115.47,
+      "cand_total_gbps": 1115.73,
+      "cand_pct_of_1792gbps": 62.25,
+      "base_host_bound_ratio": 0.3611,
+      "cand_host_bound_ratio": 0.3709,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 43.529000133275986,
+          "device_min_us": 43.37549954652786,
+          "device_max_us": 43.538499623537064,
+          "e2e_median_us": 57.792000472545624,
+          "host_enqueue_us": 15.935860574245453,
+          "host_bound_ratio": 0.36609755623730017
+        },
+        "c1": {
+          "device_median_us": 15.512499958276749,
+          "device_min_us": 15.451500192284584,
+          "device_max_us": 15.634000301361084,
+          "e2e_median_us": 21.568000316619873,
+          "host_enqueue_us": 5.832465831190348,
+          "host_bound_ratio": 0.37598490551991365
+        },
+        "c2": {
+          "device_median_us": 15.508499927818775,
+          "device_min_us": 15.422999858856201,
+          "device_max_us": 15.541999600827694,
+          "e2e_median_us": 21.60000056028366,
+          "host_enqueue_us": 5.673326086252928,
+          "host_bound_ratio": 0.3658204283237124
+        },
+        "r2": {
+          "device_median_us": 43.44949871301651,
+          "device_min_us": 43.412499129772186,
+          "device_max_us": 43.59550029039383,
+          "e2e_median_us": 58.06399881839752,
+          "host_enqueue_us": 15.470548532903194,
+          "host_bound_ratio": 0.35605815926867207
+        }
+      }
+    },
+    {
+      "seq_len": 65536,
+      "n_pages": 1024,
+      "num_in_slots": 128,
+      "num_out_slots": 63,
+      "out_ring_mib": 519.75,
+      "batch_steps": 64,
+      "payload_bytes": 17301504,
+      "total_dram_bytes": 17305600,
+      "pair": "cuda_256_nc_vs_triton",
+      "rep": 2,
+      "base_device_us": 43.441,
+      "cand_device_us": 15.64,
+      "vs_base_device": 2.7776,
+      "base_e2e_us": 58.232,
+      "cand_e2e_us": 21.56,
+      "vs_base_e2e": 2.7009,
+      "base_payload_gbps": 398.28,
+      "cand_payload_gbps": 1106.23,
+      "cand_total_gbps": 1106.5,
+      "cand_pct_of_1792gbps": 61.73,
+      "base_host_bound_ratio": 0.3598,
+      "cand_host_bound_ratio": 0.3674,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 43.47800090909004,
+          "device_min_us": 43.22449862957001,
+          "device_max_us": 43.65149885416031,
+          "e2e_median_us": 58.240000158548355,
+          "host_enqueue_us": 15.57252835482359,
+          "host_bound_ratio": 0.35817029369369663
+        },
+        "c1": {
+          "device_median_us": 15.746500343084335,
+          "device_min_us": 15.554999932646751,
+          "device_max_us": 15.846999362111092,
+          "e2e_median_us": 21.503999829292297,
+          "host_enqueue_us": 5.7639554142951965,
+          "host_bound_ratio": 0.3660467588804044
+        },
+        "c2": {
+          "device_median_us": 15.533500351011753,
+          "device_min_us": 15.51199983805418,
+          "device_max_us": 15.689000487327576,
+          "e2e_median_us": 21.616000682115555,
+          "host_enqueue_us": 5.728274118155241,
+          "host_bound_ratio": 0.3687690468157834
+        },
+        "r2": {
+          "device_median_us": 43.404001742601395,
+          "device_min_us": 43.28000172972679,
+          "device_max_us": 43.52249950170517,
+          "e2e_median_us": 58.22400003671646,
+          "host_enqueue_us": 15.690457075834274,
+          "host_bound_ratio": 0.36149793673134883
+        }
+      }
+    },
+    {
+      "seq_len": 65536,
+      "n_pages": 1024,
+      "num_in_slots": 128,
+      "num_out_slots": 63,
+      "out_ring_mib": 519.75,
+      "batch_steps": 64,
+      "payload_bytes": 17301504,
+      "total_dram_bytes": 17305600,
+      "pair": "cuda_256_na_ef_vs_nc",
+      "rep": 0,
+      "base_device_us": 15.6395,
+      "cand_device_us": 15.5342,
+      "vs_base_device": 1.0068,
+      "base_e2e_us": 21.512,
+      "cand_e2e_us": 21.704,
+      "vs_base_e2e": 0.9912,
+      "base_payload_gbps": 1106.27,
+      "cand_payload_gbps": 1113.77,
+      "cand_total_gbps": 1114.03,
+      "cand_pct_of_1792gbps": 62.15,
+      "base_host_bound_ratio": 0.3643,
+      "cand_host_bound_ratio": 0.3696,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 15.60600008815527,
+          "device_min_us": 15.463000163435936,
+          "device_max_us": 15.610000118613243,
+          "e2e_median_us": 21.455999463796616,
+          "host_enqueue_us": 5.675014108419418,
+          "host_bound_ratio": 0.3636430908857083
+        },
+        "c1": {
+          "device_median_us": 15.46849962323904,
+          "device_min_us": 15.426499769091606,
+          "device_max_us": 15.792500227689743,
+          "e2e_median_us": 21.631999872624874,
+          "host_enqueue_us": 5.7193683460354805,
+          "host_bound_ratio": 0.3697429282309326
+        },
+        "c2": {
+          "device_median_us": 15.599999576807022,
+          "device_min_us": 15.524500049650669,
+          "device_max_us": 15.718499198555946,
+          "e2e_median_us": 21.776000037789345,
+          "host_enqueue_us": 5.7640718296170235,
+          "host_bound_ratio": 0.36949179397329207
+        },
+        "r2": {
+          "device_median_us": 15.673000365495682,
+          "device_min_us": 15.495499595999718,
+          "device_max_us": 15.89599996805191,
+          "e2e_median_us": 21.5679993852973,
+          "host_enqueue_us": 5.719659384340048,
+          "host_bound_ratio": 0.36493710527385387
+        }
+      }
+    },
+    {
+      "seq_len": 65536,
+      "n_pages": 1024,
+      "num_in_slots": 128,
+      "num_out_slots": 63,
+      "out_ring_mib": 519.75,
+      "batch_steps": 64,
+      "payload_bytes": 17301504,
+      "total_dram_bytes": 17305600,
+      "pair": "cuda_256_na_ef_vs_nc",
+      "rep": 1,
+      "base_device_us": 15.5987,
+      "cand_device_us": 15.5995,
+      "vs_base_device": 1.0,
+      "base_e2e_us": 21.576,
+      "cand_e2e_us": 21.456,
+      "vs_base_e2e": 1.0056,
+      "base_payload_gbps": 1109.16,
+      "cand_payload_gbps": 1109.11,
+      "cand_total_gbps": 1109.37,
+      "cand_pct_of_1792gbps": 61.89,
+      "base_host_bound_ratio": 0.3623,
+      "cand_host_bound_ratio": 0.3633,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 15.572999604046345,
+          "device_min_us": 15.429999679327011,
+          "device_max_us": 15.711000189185143,
+          "e2e_median_us": 21.584000438451767,
+          "host_enqueue_us": 5.65272057428956,
+          "host_bound_ratio": 0.36298213048312217
+        },
+        "c1": {
+          "device_median_us": 15.660500153899193,
+          "device_min_us": 15.394999645650387,
+          "device_max_us": 15.878500416874886,
+          "e2e_median_us": 21.51999995112419,
+          "host_enqueue_us": 5.6729186326265335,
+          "host_bound_ratio": 0.3622437710722844
+        },
+        "c2": {
+          "device_median_us": 15.538499690592289,
+          "device_min_us": 15.347500331699848,
+          "device_max_us": 15.839500352740288,
+          "e2e_median_us": 21.391999907791615,
+          "host_enqueue_us": 5.662150215357542,
+          "host_bound_ratio": 0.3643949112272187
+        },
+        "r2": {
+          "device_median_us": 15.624499879777431,
+          "device_min_us": 15.328999608755112,
+          "device_max_us": 15.805000439286232,
+          "e2e_median_us": 21.568000316619873,
+          "host_enqueue_us": 5.649460945278406,
+          "host_bound_ratio": 0.36157707374624026
+        }
+      }
+    },
+    {
+      "seq_len": 65536,
+      "n_pages": 1024,
+      "num_in_slots": 128,
+      "num_out_slots": 63,
+      "out_ring_mib": 519.75,
+      "batch_steps": 64,
+      "payload_bytes": 17301504,
+      "total_dram_bytes": 17305600,
+      "pair": "cuda_256_na_ef_vs_nc",
+      "rep": 2,
+      "base_device_us": 15.622,
+      "cand_device_us": 15.6365,
+      "vs_base_device": 0.9991,
+      "base_e2e_us": 21.696,
+      "cand_e2e_us": 21.64,
+      "vs_base_e2e": 1.0026,
+      "base_payload_gbps": 1107.51,
+      "cand_payload_gbps": 1106.48,
+      "cand_total_gbps": 1106.74,
+      "cand_pct_of_1792gbps": 61.75,
+      "base_host_bound_ratio": 0.3637,
+      "cand_host_bound_ratio": 0.3664,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 15.592999756336212,
+          "device_min_us": 15.5239999294281,
+          "device_max_us": 15.71900025010109,
+          "e2e_median_us": 21.680000238120556,
+          "host_enqueue_us": 5.626992788165808,
+          "host_bound_ratio": 0.36086659886461425
+        },
+        "c1": {
+          "device_median_us": 15.57250041514635,
+          "device_min_us": 15.482500195503235,
+          "device_max_us": 15.752499923110008,
+          "e2e_median_us": 21.663999184966087,
+          "host_enqueue_us": 5.717214662581682,
+          "host_bound_ratio": 0.3671353032696613
+        },
+        "c2": {
+          "device_median_us": 15.700500458478928,
+          "device_min_us": 15.648499131202698,
+          "device_max_us": 15.825500711798668,
+          "e2e_median_us": 21.616000682115555,
+          "host_enqueue_us": 5.742418579757214,
+          "host_bound_ratio": 0.3657474865176076
+        },
+        "r2": {
+          "device_median_us": 15.651000663638115,
+          "device_min_us": 15.553000383079052,
+          "device_max_us": 15.698999166488647,
+          "e2e_median_us": 21.71199955046177,
+          "host_enqueue_us": 5.73648139834404,
+          "host_bound_ratio": 0.36652489649889136
+        }
+      }
+    },
+    {
+      "seq_len": 131072,
+      "n_pages": 2048,
+      "num_in_slots": 64,
+      "num_out_slots": 32,
+      "out_ring_mib": 528.0,
+      "batch_steps": 64,
+      "payload_bytes": 34603008,
+      "total_dram_bytes": 34611200,
+      "pair": "cuda_256_na_ef_vs_triton",
+      "rep": 0,
+      "base_device_us": 83.3615,
+      "cand_device_us": 25.2035,
+      "vs_base_device": 3.3075,
+      "base_e2e_us": 98.048,
+      "cand_e2e_us": 30.816,
+      "vs_base_e2e": 3.1817,
+      "base_payload_gbps": 415.1,
+      "cand_payload_gbps": 1372.94,
+      "cand_total_gbps": 1373.27,
+      "cand_pct_of_1792gbps": 76.62,
+      "base_host_bound_ratio": 0.1865,
+      "cand_host_bound_ratio": 0.2278,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 83.38650315999985,
+          "device_min_us": 83.16949754953384,
+          "device_max_us": 83.45600217580795,
+          "e2e_median_us": 98.16000238060951,
+          "host_enqueue_us": 15.468045603483915,
+          "host_bound_ratio": 0.18549819236098955
+        },
+        "c1": {
+          "device_median_us": 25.217000395059586,
+          "device_min_us": 25.035500526428223,
+          "device_max_us": 25.35800077021122,
+          "e2e_median_us": 30.832000076770782,
+          "host_enqueue_us": 5.780719220638275,
+          "host_bound_ratio": 0.22923897093529058
+        },
+        "c2": {
+          "device_median_us": 25.189999490976334,
+          "device_min_us": 25.098999962210655,
+          "device_max_us": 25.306500494480133,
+          "e2e_median_us": 30.799999833106995,
+          "host_enqueue_us": 5.70190604776144,
+          "host_bound_ratio": 0.22635594136490558
+        },
+        "r2": {
+          "device_median_us": 83.33650231361389,
+          "device_min_us": 83.15099775791168,
+          "device_max_us": 83.42249691486359,
+          "e2e_median_us": 97.936000674963,
+          "host_enqueue_us": 15.621189959347248,
+          "host_bound_ratio": 0.18744715131625295
+        }
+      }
+    },
+    {
+      "seq_len": 131072,
+      "n_pages": 2048,
+      "num_in_slots": 64,
+      "num_out_slots": 32,
+      "out_ring_mib": 528.0,
+      "batch_steps": 64,
+      "payload_bytes": 34603008,
+      "total_dram_bytes": 34611200,
+      "pair": "cuda_256_na_ef_vs_triton",
+      "rep": 1,
+      "base_device_us": 83.3632,
+      "cand_device_us": 25.2172,
+      "vs_base_device": 3.3058,
+      "base_e2e_us": 97.84,
+      "cand_e2e_us": 30.936,
+      "vs_base_e2e": 3.1627,
+      "base_payload_gbps": 415.09,
+      "cand_payload_gbps": 1372.2,
+      "cand_total_gbps": 1372.52,
+      "cand_pct_of_1792gbps": 76.57,
+      "base_host_bound_ratio": 0.1882,
+      "cand_host_bound_ratio": 0.2253,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 83.43599736690521,
+          "device_min_us": 83.21850001811981,
+          "device_max_us": 83.4835022687912,
+          "e2e_median_us": 97.90400043129921,
+          "host_enqueue_us": 15.5310845002532,
+          "host_bound_ratio": 0.18614369085750973
+        },
+        "c1": {
+          "device_median_us": 25.284500792622566,
+          "device_min_us": 25.12899972498417,
+          "device_max_us": 25.3749992698431,
+          "e2e_median_us": 30.76800052076578,
+          "host_enqueue_us": 5.708367098122835,
+          "host_bound_ratio": 0.22576546576661718
+        },
+        "c2": {
+          "device_median_us": 25.1499991863966,
+          "device_min_us": 25.066999718546867,
+          "device_max_us": 25.264499709010124,
+          "e2e_median_us": 31.10400028526783,
+          "host_enqueue_us": 5.656969733536243,
+          "host_bound_ratio": 0.22492922133357546
+        },
+        "r2": {
+          "device_median_us": 83.29050242900848,
+          "device_min_us": 83.235003054142,
+          "device_max_us": 83.37700366973877,
+          "e2e_median_us": 97.77599945664406,
+          "host_enqueue_us": 15.841273125261068,
+          "host_bound_ratio": 0.19019303117739217
+        }
+      }
+    },
+    {
+      "seq_len": 131072,
+      "n_pages": 2048,
+      "num_in_slots": 64,
+      "num_out_slots": 32,
+      "out_ring_mib": 528.0,
+      "batch_steps": 64,
+      "payload_bytes": 34603008,
+      "total_dram_bytes": 34611200,
+      "pair": "cuda_256_na_ef_vs_triton",
+      "rep": 2,
+      "base_device_us": 83.3022,
+      "cand_device_us": 25.1765,
+      "vs_base_device": 3.3087,
+      "base_e2e_us": 97.92,
+      "cand_e2e_us": 30.824,
+      "vs_base_e2e": 3.1767,
+      "base_payload_gbps": 415.39,
+      "cand_payload_gbps": 1374.42,
+      "cand_total_gbps": 1374.74,
+      "cand_pct_of_1792gbps": 76.7,
+      "base_host_bound_ratio": 0.1882,
+      "cand_host_bound_ratio": 0.2234,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 83.31099897623062,
+          "device_min_us": 83.19550007581711,
+          "device_max_us": 83.43449980020523,
+          "e2e_median_us": 98.22399914264679,
+          "host_enqueue_us": 15.867059119045734,
+          "host_bound_ratio": 0.19045575391039002
+        },
+        "c1": {
+          "device_median_us": 25.16699954867363,
+          "device_min_us": 25.014499202370644,
+          "device_max_us": 25.19650012254715,
+          "e2e_median_us": 30.6560005992651,
+          "host_enqueue_us": 5.685025826096535,
+          "host_bound_ratio": 0.2258920780405923
+        },
+        "c2": {
+          "device_median_us": 25.186000391840935,
+          "device_min_us": 25.096500292420387,
+          "device_max_us": 25.26950091123581,
+          "e2e_median_us": 30.991999432444572,
+          "host_enqueue_us": 5.5631971918046474,
+          "host_bound_ratio": 0.22088450350405214
+        },
+        "r2": {
+          "device_median_us": 83.29349756240845,
+          "device_min_us": 83.27049762010574,
+          "device_max_us": 83.36450159549713,
+          "e2e_median_us": 97.61599823832512,
+          "host_enqueue_us": 15.491736121475697,
+          "host_bound_ratio": 0.18598974199478616
+        }
+      }
+    },
+    {
+      "seq_len": 131072,
+      "n_pages": 2048,
+      "num_in_slots": 64,
+      "num_out_slots": 32,
+      "out_ring_mib": 528.0,
+      "batch_steps": 64,
+      "payload_bytes": 34603008,
+      "total_dram_bytes": 34611200,
+      "pair": "cuda_256_nc_vs_triton",
+      "rep": 0,
+      "base_device_us": 83.309,
+      "cand_device_us": 25.1917,
+      "vs_base_device": 3.307,
+      "base_e2e_us": 98.176,
+      "cand_e2e_us": 30.632,
+      "vs_base_e2e": 3.205,
+      "base_payload_gbps": 415.36,
+      "cand_payload_gbps": 1373.58,
+      "cand_total_gbps": 1373.91,
+      "cand_pct_of_1792gbps": 76.65,
+      "base_host_bound_ratio": 0.1872,
+      "cand_host_bound_ratio": 0.2267,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 83.32400023937225,
+          "device_min_us": 83.14500004053116,
+          "device_max_us": 83.39349925518036,
+          "e2e_median_us": 98.49599748849869,
+          "host_enqueue_us": 15.721831005066633,
+          "host_bound_ratio": 0.18868310402646457
+        },
+        "c1": {
+          "device_median_us": 25.21049976348877,
+          "device_min_us": 24.983000010252,
+          "device_max_us": 25.378499180078506,
+          "e2e_median_us": 30.464000068604946,
+          "host_enqueue_us": 5.7310680858790874,
+          "host_bound_ratio": 0.22732861861703887
+        },
+        "c2": {
+          "device_median_us": 25.172999128699303,
+          "device_min_us": 25.043999776244164,
+          "device_max_us": 25.280499830842018,
+          "e2e_median_us": 30.799999833106995,
+          "host_enqueue_us": 5.692010745406151,
+          "host_bound_ratio": 0.22611571693564267
+        },
+        "r2": {
+          "device_median_us": 83.29399675130844,
+          "device_min_us": 83.25300365686417,
+          "device_max_us": 83.39399844408035,
+          "e2e_median_us": 97.85600006580353,
+          "host_enqueue_us": 15.47130523249507,
+          "host_bound_ratio": 0.1857433408879138
+        }
+      }
+    },
+    {
+      "seq_len": 131072,
+      "n_pages": 2048,
+      "num_in_slots": 64,
+      "num_out_slots": 32,
+      "out_ring_mib": 528.0,
+      "batch_steps": 64,
+      "payload_bytes": 34603008,
+      "total_dram_bytes": 34611200,
+      "pair": "cuda_256_nc_vs_triton",
+      "rep": 1,
+      "base_device_us": 83.3753,
+      "cand_device_us": 25.0865,
+      "vs_base_device": 3.3235,
+      "base_e2e_us": 98.176,
+      "cand_e2e_us": 30.744,
+      "vs_base_e2e": 3.1933,
+      "base_payload_gbps": 415.03,
+      "cand_payload_gbps": 1379.35,
+      "cand_total_gbps": 1379.67,
+      "cand_pct_of_1792gbps": 76.97,
+      "base_host_bound_ratio": 0.1882,
+      "cand_host_bound_ratio": 0.2309,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 83.3825021982193,
+          "device_min_us": 83.2664966583252,
+          "device_max_us": 83.52100104093552,
+          "e2e_median_us": 98.14400225877762,
+          "host_enqueue_us": 15.634344890713692,
+          "host_bound_ratio": 0.1875015078528979
+        },
+        "c1": {
+          "device_median_us": 25.107000023126602,
+          "device_min_us": 25.05899965763092,
+          "device_max_us": 25.384999811649323,
+          "e2e_median_us": 30.751999467611313,
+          "host_enqueue_us": 5.867739673703909,
+          "host_bound_ratio": 0.23370931088138794
+        },
+        "c2": {
+          "device_median_us": 25.06599947810173,
+          "device_min_us": 24.979999288916588,
+          "device_max_us": 25.19400045275688,
+          "e2e_median_us": 30.73599934577942,
+          "host_enqueue_us": 5.716981831938028,
+          "host_bound_ratio": 0.22807715435135645
+        },
+        "r2": {
+          "device_median_us": 83.36800336837769,
+          "device_min_us": 83.29050242900848,
+          "device_max_us": 83.467498421669,
+          "e2e_median_us": 98.2080027461052,
+          "host_enqueue_us": 15.745579730719328,
+          "host_bound_ratio": 0.1888683798884379
+        }
+      }
+    },
+    {
+      "seq_len": 131072,
+      "n_pages": 2048,
+      "num_in_slots": 64,
+      "num_out_slots": 32,
+      "out_ring_mib": 528.0,
+      "batch_steps": 64,
+      "payload_bytes": 34603008,
+      "total_dram_bytes": 34611200,
+      "pair": "cuda_256_nc_vs_triton",
+      "rep": 2,
+      "base_device_us": 83.3055,
+      "cand_device_us": 25.1377,
+      "vs_base_device": 3.314,
+      "base_e2e_us": 98.064,
+      "cand_e2e_us": 30.832,
+      "vs_base_e2e": 3.1806,
+      "base_payload_gbps": 415.37,
+      "cand_payload_gbps": 1376.54,
+      "cand_total_gbps": 1376.86,
+      "cand_pct_of_1792gbps": 76.82,
+      "base_host_bound_ratio": 0.1879,
+      "cand_host_bound_ratio": 0.2301,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 83.29199999570847,
+          "device_min_us": 83.22600275278091,
+          "device_max_us": 83.33700150251389,
+          "e2e_median_us": 98.15999865531921,
+          "host_enqueue_us": 15.712401363998652,
+          "host_bound_ratio": 0.18864238299966643
+        },
+        "c1": {
+          "device_median_us": 25.138499215245247,
+          "device_min_us": 25.095000863075256,
+          "device_max_us": 25.296000763773918,
+          "e2e_median_us": 30.607999302446842,
+          "host_enqueue_us": 5.861977115273476,
+          "host_bound_ratio": 0.2331872346507654
+        },
+        "c2": {
+          "device_median_us": 25.136999785900116,
+          "device_min_us": 24.963000789284706,
+          "device_max_us": 25.27100034058094,
+          "e2e_median_us": 31.055999919772148,
+          "host_enqueue_us": 5.707901436835527,
+          "host_bound_ratio": 0.22707170646662503
+        },
+        "r2": {
+          "device_median_us": 83.31900089979172,
+          "device_min_us": 83.23150128126144,
+          "device_max_us": 83.40849727392197,
+          "e2e_median_us": 97.96800091862679,
+          "host_enqueue_us": 15.601981431245804,
+          "host_bound_ratio": 0.18725598318216038
+        }
+      }
+    },
+    {
+      "seq_len": 131072,
+      "n_pages": 2048,
+      "num_in_slots": 64,
+      "num_out_slots": 32,
+      "out_ring_mib": 528.0,
+      "batch_steps": 64,
+      "payload_bytes": 34603008,
+      "total_dram_bytes": 34611200,
+      "pair": "cuda_256_na_ef_vs_nc",
+      "rep": 0,
+      "base_device_us": 25.1892,
+      "cand_device_us": 25.1845,
+      "vs_base_device": 1.0002,
+      "base_e2e_us": 31.392,
+      "cand_e2e_us": 31.416,
+      "vs_base_e2e": 0.9992,
+      "base_payload_gbps": 1373.72,
+      "cand_payload_gbps": 1373.98,
+      "cand_total_gbps": 1374.31,
+      "cand_pct_of_1792gbps": 76.67,
+      "base_host_bound_ratio": 0.2397,
+      "cand_host_bound_ratio": 0.2464,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 25.218499824404716,
+          "device_min_us": 25.116000324487686,
+          "device_max_us": 25.25700069963932,
+          "e2e_median_us": 31.456001102924347,
+          "host_enqueue_us": 5.970767233520746,
+          "host_bound_ratio": 0.23676139639926763
+        },
+        "c1": {
+          "device_median_us": 25.14450065791607,
+          "device_min_us": 25.119999423623085,
+          "device_max_us": 25.250500068068504,
+          "e2e_median_us": 31.535999849438667,
+          "host_enqueue_us": 6.214191671460867,
+          "host_bound_ratio": 0.24713919580282045
+        },
+        "c2": {
+          "device_median_us": 25.22449940443039,
+          "device_min_us": 25.17000027000904,
+          "device_max_us": 25.330500677227974,
+          "e2e_median_us": 31.295999884605408,
+          "host_enqueue_us": 6.198650225996971,
+          "host_bound_ratio": 0.24573927619385186
+        },
+        "r2": {
+          "device_median_us": 25.15999972820282,
+          "device_min_us": 25.087999179959297,
+          "device_max_us": 25.414500385522842,
+          "e2e_median_us": 31.328000128269196,
+          "host_enqueue_us": 6.104470230638981,
+          "host_bound_ratio": 0.24262600542861865
+        }
+      }
+    },
+    {
+      "seq_len": 131072,
+      "n_pages": 2048,
+      "num_in_slots": 64,
+      "num_out_slots": 32,
+      "out_ring_mib": 528.0,
+      "batch_steps": 64,
+      "payload_bytes": 34603008,
+      "total_dram_bytes": 34611200,
+      "pair": "cuda_256_na_ef_vs_nc",
+      "rep": 1,
+      "base_device_us": 25.1968,
+      "cand_device_us": 25.1988,
+      "vs_base_device": 0.9999,
+      "base_e2e_us": 30.904,
+      "cand_e2e_us": 30.88,
+      "vs_base_e2e": 1.0008,
+      "base_payload_gbps": 1373.31,
+      "cand_payload_gbps": 1373.2,
+      "cand_total_gbps": 1373.53,
+      "cand_pct_of_1792gbps": 76.63,
+      "base_host_bound_ratio": 0.2294,
+      "cand_host_bound_ratio": 0.2257,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 25.16850084066391,
+          "device_min_us": 25.104500353336334,
+          "device_max_us": 25.25549940764904,
+          "e2e_median_us": 30.880000442266464,
+          "host_enqueue_us": 5.745969247072935,
+          "host_bound_ratio": 0.2283000200706974
+        },
+        "c1": {
+          "device_median_us": 25.174999609589577,
+          "device_min_us": 25.08549951016903,
+          "device_max_us": 25.20349994301796,
+          "e2e_median_us": 30.928000807762146,
+          "host_enqueue_us": 5.653128027915955,
+          "host_bound_ratio": 0.22455325186033306
+        },
+        "c2": {
+          "device_median_us": 25.222500786185265,
+          "device_min_us": 25.016499683260918,
+          "device_max_us": 25.306500494480133,
+          "e2e_median_us": 30.832000076770782,
+          "host_enqueue_us": 5.7219876907765865,
+          "host_bound_ratio": 0.22686044255812268
+        },
+        "r2": {
+          "device_median_us": 25.225000455975533,
+          "device_min_us": 25.004999712109566,
+          "device_max_us": 25.268999859690666,
+          "e2e_median_us": 30.92799987643957,
+          "host_enqueue_us": 5.813897587358952,
+          "host_bound_ratio": 0.230481565203766
+        }
+      }
+    },
+    {
+      "seq_len": 131072,
+      "n_pages": 2048,
+      "num_in_slots": 64,
+      "num_out_slots": 32,
+      "out_ring_mib": 528.0,
+      "batch_steps": 64,
+      "payload_bytes": 34603008,
+      "total_dram_bytes": 34611200,
+      "pair": "cuda_256_na_ef_vs_nc",
+      "rep": 2,
+      "base_device_us": 25.2278,
+      "cand_device_us": 25.2218,
+      "vs_base_device": 1.0002,
+      "base_e2e_us": 31.424,
+      "cand_e2e_us": 31.328,
+      "vs_base_e2e": 1.0031,
+      "base_payload_gbps": 1371.62,
+      "cand_payload_gbps": 1371.95,
+      "cand_total_gbps": 1372.28,
+      "cand_pct_of_1792gbps": 76.56,
+      "base_host_bound_ratio": 0.2398,
+      "cand_host_bound_ratio": 0.2369,
+      "abba_raw": {
+        "r1": {
+          "device_median_us": 25.229500606656075,
+          "device_min_us": 25.133000686764717,
+          "device_max_us": 25.351500138640404,
+          "e2e_median_us": 31.42400085926056,
+          "host_enqueue_us": 5.936017259955406,
+          "host_bound_ratio": 0.23528080688166136
+        },
+        "c1": {
+          "device_median_us": 25.166500359773636,
+          "device_min_us": 25.12199990451336,
+          "device_max_us": 25.303000584244728,
+          "e2e_median_us": 31.247999519109726,
+          "host_enqueue_us": 5.994050297886133,
+          "host_bound_ratio": 0.23817575793999066
+        },
+        "c2": {
+          "device_median_us": 25.276999920606613,
+          "device_min_us": 25.103000923991203,
+          "device_max_us": 25.369999930262566,
+          "e2e_median_us": 31.408000737428665,
+          "host_enqueue_us": 5.9551093727350235,
+          "host_bound_ratio": 0.2355939942018289
+        },
+        "r2": {
+          "device_median_us": 25.22600069642067,
+          "device_min_us": 25.003500282764435,
+          "device_max_us": 25.243500247597694,
+          "e2e_median_us": 31.42400085926056,
+          "host_enqueue_us": 6.1630853451788425,
+          "host_bound_ratio": 0.2443148011984843
+        }
+      }
+    }
+  ]
+}

@@ -15,3 +15,7 @@
 ### R003：`aiak_sglang` 中未搜到精确符号 `_gather_fp4_index_k_kernel`
 - **现象**：在宿主机 `/ssd3/zhennanc/baidu/hac-aiacc/aiak_sglang` 及 `yanghanshuo-dev` 容器内检索，未找到名为 `_gather_fp4_index_k_kernel` 的定义；实际框架中 FP4 prefill 使用 `pool.get_low_ratio_index_k_fp4`（`deepseek_v4_memory_pool.py:648`），FP8 使用 `gather_index_k_scale_prefix_into`（`kpool_fp8_index.py:31`）与 `_get_k_and_s_triton_kernel`（`index_buf_accessor.py:638`）。
 - **处理**：按用户要求先从 FP8 路径切入，严格保持 `gather_index_k_scale_prefix_into` 与 `topk_transform_ragged_v2` 的框架接口。
+
+### R004：小工作集复测命中 128MB L2 导致虚高带宽（>1.79 TB/s），补建 >1GiB 轮换冷 DRAM 基准口径
+- **现象**：PRO 6000 物理 GDDR7 峰值带宽约 `1.79 TB/s`（`1792 GB/s`）；Op-01A 首轮 `run_fp8_gather_index_k.py` 使用 `num_pool_pages=2560`（约 `21.6 MB`）与固定输出缓冲（总工作集约 `56 MB < 128 MB L2`）背靠背重复调用，导致 `seq_len=131072` 测得约 `4.19 TB/s` 的 L2 热缓存带宽，不能代表真实大模型数 GB KV Pool 下的冷 DRAM 性能。
+- **修复**：新增 [`run_fp8_gather_cold_dram.py`](probes/pro6000/ops/run_fp8_gather_cold_dram.py)（日志保存在 [`logs-op01a-cold/`](probes/pro6000/ops/logs-op01a-cold/execution.log)，保留原热缓存日志作对照），分配 `num_pages=131072`（`1.0312 GiB` KV Pool）+ 64–4096 组不重叠乱序 `page_indices` 切片 + `512 MiB` 输出 ring buffer，在相同轮换序列与镜像 ABBA 口径下重测：冷 DRAM 下有效带宽严格低于 `1792 GB/s`（`seq_len=65536 / 131072` 分别为 `1110–1114 GB/s` 占峰值 `62.0%–62.2%`、`1373–1377 GB/s` 占峰值 `76.6%–76.8%`，较原 Triton 的 `398 / 415 GB/s` 快 **`2.79x / 3.31x`**）。后续所有访存密集型算子统一要求建立 >128MB L2 轮换冷 DRAM 基准。

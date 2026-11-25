@@ -1,0 +1,49 @@
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]kv_pool pages=131072 bytes=1107296256 gib=1.0312
+[[N]]cold_dram seq_len=2048 pair=cuda_256_na_ef_vs_triton rep=0 base_us=15.563 cand_us=5.863 speedup=2.6546x base_gbps=34.7 cand_gbps=92.2 (5.1% of 1.79TB/s) hb_base=1.000 hb_cand=0.972
+[[N]]cold_dram seq_len=2048 pair=cuda_256_na_ef_vs_triton rep=1 base_us=15.835 cand_us=6.167 speedup=2.5676x base_gbps=34.1 cand_gbps=87.7 (4.9% of 1.79TB/s) hb_base=0.998 hb_cand=0.982
+[[N]]cold_dram seq_len=2048 pair=cuda_256_na_ef_vs_triton rep=2 base_us=15.486 cand_us=5.725 speedup=2.7049x base_gbps=34.9 cand_gbps=94.4 (5.3% of 1.79TB/s) hb_base=0.989 hb_cand=0.976
+[[N]]cold_dram seq_len=2048 pair=cuda_256_nc_vs_triton rep=0 base_us=15.413 cand_us=5.735 speedup=2.6875x base_gbps=35.1 cand_gbps=94.3 (5.3% of 1.79TB/s) hb_base=0.994 hb_cand=0.993
+[[N]]cold_dram seq_len=2048 pair=cuda_256_nc_vs_triton rep=1 base_us=15.501 cand_us=5.738 speedup=2.7012x base_gbps=34.9 cand_gbps=94.2 (5.3% of 1.79TB/s) hb_base=0.997 hb_cand=0.999
+[[N]]cold_dram seq_len=2048 pair=cuda_256_nc_vs_triton rep=2 base_us=15.411 cand_us=5.808 speedup=2.6532x base_gbps=35.1 cand_gbps=93.1 (5.2% of 1.79TB/s) hb_base=0.996 hb_cand=0.978
+[[N]]cold_dram seq_len=2048 pair=cuda_256_na_ef_vs_nc rep=0 base_us=5.803 cand_us=5.785 speedup=1.0032x base_gbps=93.2 cand_gbps=93.5 (5.2% of 1.79TB/s) hb_base=0.974 hb_cand=0.983
+[[N]]cold_dram seq_len=2048 pair=cuda_256_na_ef_vs_nc rep=1 base_us=5.777 cand_us=5.721 speedup=1.0098x base_gbps=93.6 cand_gbps=94.5 (5.3% of 1.79TB/s) hb_base=0.977 hb_cand=0.983
+[[N]]cold_dram seq_len=2048 pair=cuda_256_na_ef_vs_nc rep=2 base_us=5.753 cand_us=5.728 speedup=1.0044x base_gbps=94.0 cand_gbps=94.4 (5.3% of 1.79TB/s) hb_base=0.983 hb_cand=0.993
+[[N]]cold_dram seq_len=8192 pair=cuda_256_na_ef_vs_triton rep=0 base_us=15.673 cand_us=5.683 speedup=2.7577x base_gbps=138.0 cand_gbps=380.5 (21.2% of 1.79TB/s) hb_base=0.990 hb_cand=0.985
+[[N]]cold_dram seq_len=8192 pair=cuda_256_na_ef_vs_triton rep=1 base_us=15.652 cand_us=5.656 speedup=2.7673x base_gbps=138.2 cand_gbps=382.4 (21.3% of 1.79TB/s) hb_base=1.001 hb_cand=1.011
+[[N]]cold_dram seq_len=8192 pair=cuda_256_na_ef_vs_triton rep=2 base_us=15.627 cand_us=5.783 speedup=2.7024x base_gbps=138.4 cand_gbps=374.0 (20.9% of 1.79TB/s) hb_base=1.004 hb_cand=0.987
+[[N]]cold_dram seq_len=8192 pair=cuda_256_nc_vs_triton rep=0 base_us=15.601 cand_us=5.800 speedup=2.6896x base_gbps=138.6 cand_gbps=372.9 (20.8% of 1.79TB/s) hb_base=1.001 hb_cand=0.995
+[[N]]cold_dram seq_len=8192 pair=cuda_256_nc_vs_triton rep=1 base_us=15.609 cand_us=5.803 speedup=2.6899x base_gbps=138.6 cand_gbps=372.7 (20.8% of 1.79TB/s) hb_base=0.994 hb_cand=0.993
+[[N]]cold_dram seq_len=8192 pair=cuda_256_nc_vs_triton rep=2 base_us=15.559 cand_us=5.780 speedup=2.6918x base_gbps=139.0 cand_gbps=374.2 (20.9% of 1.79TB/s) hb_base=1.001 hb_cand=0.995
+[[N]]cold_dram seq_len=8192 pair=cuda_256_na_ef_vs_nc rep=0 base_us=5.762 cand_us=5.667 speedup=1.0167x base_gbps=375.3 cand_gbps=381.6 (21.3% of 1.79TB/s) hb_base=0.986 hb_cand=0.984
+[[N]]cold_dram seq_len=8192 pair=cuda_256_na_ef_vs_nc rep=1 base_us=5.779 cand_us=5.641 speedup=1.0244x base_gbps=374.3 cand_gbps=383.4 (21.4% of 1.79TB/s) hb_base=0.983 hb_cand=0.992
+[[N]]cold_dram seq_len=8192 pair=cuda_256_na_ef_vs_nc rep=2 base_us=5.755 cand_us=5.644 speedup=1.0197x base_gbps=375.8 cand_gbps=383.2 (21.4% of 1.79TB/s) hb_base=0.987 hb_cand=0.989
+[[N]]cold_dram seq_len=32768 pair=cuda_256_na_ef_vs_triton rep=0 base_us=23.100 cand_us=10.245 speedup=2.2548x base_gbps=374.5 cand_gbps=844.4 (47.1% of 1.79TB/s) hb_base=0.675 hb_cand=0.570
+[[N]]cold_dram seq_len=32768 pair=cuda_256_na_ef_vs_triton rep=1 base_us=23.188 cand_us=10.174 speedup=2.2792x base_gbps=373.1 cand_gbps=850.3 (47.4% of 1.79TB/s) hb_base=0.672 hb_cand=0.563
+[[N]]cold_dram seq_len=32768 pair=cuda_256_na_ef_vs_triton rep=2 base_us=23.156 cand_us=10.184 speedup=2.2738x base_gbps=373.6 cand_gbps=849.4 (47.4% of 1.79TB/s) hb_base=0.681 hb_cand=0.565
+[[N]]cold_dram seq_len=32768 pair=cuda_256_nc_vs_triton rep=0 base_us=23.174 cand_us=10.234 speedup=2.2643x base_gbps=373.3 cand_gbps=845.3 (47.2% of 1.79TB/s) hb_base=0.680 hb_cand=0.555
+[[N]]cold_dram seq_len=32768 pair=cuda_256_nc_vs_triton rep=1 base_us=23.205 cand_us=10.215 speedup=2.2715x base_gbps=372.8 cand_gbps=846.8 (47.3% of 1.79TB/s) hb_base=0.668 hb_cand=0.553
+[[N]]cold_dram seq_len=32768 pair=cuda_256_nc_vs_triton rep=2 base_us=23.188 cand_us=10.193 speedup=2.2750x base_gbps=373.1 cand_gbps=848.7 (47.4% of 1.79TB/s) hb_base=0.676 hb_cand=0.566
+[[N]]cold_dram seq_len=32768 pair=cuda_256_na_ef_vs_nc rep=0 base_us=10.219 cand_us=10.196 speedup=1.0022x base_gbps=846.5 cand_gbps=848.4 (47.3% of 1.79TB/s) hb_base=0.552 hb_cand=0.553
+[[N]]cold_dram seq_len=32768 pair=cuda_256_na_ef_vs_nc rep=1 base_us=10.201 cand_us=10.201 speedup=1.0001x base_gbps=848.0 cand_gbps=848.1 (47.3% of 1.79TB/s) hb_base=0.579 hb_cand=0.579
+[[N]]cold_dram seq_len=32768 pair=cuda_256_na_ef_vs_nc rep=2 base_us=10.214 cand_us=10.211 speedup=1.0003x base_gbps=847.0 cand_gbps=847.2 (47.3% of 1.79TB/s) hb_base=0.573 hb_cand=0.566
+[[N]]cold_dram seq_len=65536 pair=cuda_256_na_ef_vs_triton rep=0 base_us=43.537 cand_us=15.584 speedup=2.7937x base_gbps=397.4 cand_gbps=1110.2 (62.0% of 1.79TB/s) hb_base=0.366 hb_cand=0.368
+[[N]]cold_dram seq_len=65536 pair=cuda_256_na_ef_vs_triton rep=1 base_us=43.508 cand_us=15.702 speedup=2.7709x base_gbps=397.7 cand_gbps=1101.9 (61.5% of 1.79TB/s) hb_base=0.363 hb_cand=0.365
+[[N]]cold_dram seq_len=65536 pair=cuda_256_na_ef_vs_triton rep=2 base_us=43.499 cand_us=15.584 speedup=2.7912x base_gbps=397.7 cand_gbps=1110.2 (62.0% of 1.79TB/s) hb_base=0.362 hb_cand=0.364
+[[N]]cold_dram seq_len=65536 pair=cuda_256_nc_vs_triton rep=0 base_us=43.461 cand_us=15.526 speedup=2.7993x base_gbps=398.1 cand_gbps=1114.4 (62.2% of 1.79TB/s) hb_base=0.362 hb_cand=0.370
+[[N]]cold_dram seq_len=65536 pair=cuda_256_nc_vs_triton rep=1 base_us=43.489 cand_us=15.510 speedup=2.8039x base_gbps=397.8 cand_gbps=1115.5 (62.2% of 1.79TB/s) hb_base=0.361 hb_cand=0.371
+[[N]]cold_dram seq_len=65536 pair=cuda_256_nc_vs_triton rep=2 base_us=43.441 cand_us=15.640 speedup=2.7776x base_gbps=398.3 cand_gbps=1106.2 (61.7% of 1.79TB/s) hb_base=0.360 hb_cand=0.367
+[[N]]cold_dram seq_len=65536 pair=cuda_256_na_ef_vs_nc rep=0 base_us=15.640 cand_us=15.534 speedup=1.0068x base_gbps=1106.3 cand_gbps=1113.8 (62.2% of 1.79TB/s) hb_base=0.364 hb_cand=0.370
+[[N]]cold_dram seq_len=65536 pair=cuda_256_na_ef_vs_nc rep=1 base_us=15.599 cand_us=15.599 speedup=1.0000x base_gbps=1109.2 cand_gbps=1109.1 (61.9% of 1.79TB/s) hb_base=0.362 hb_cand=0.363
+[[N]]cold_dram seq_len=65536 pair=cuda_256_na_ef_vs_nc rep=2 base_us=15.622 cand_us=15.637 speedup=0.9991x base_gbps=1107.5 cand_gbps=1106.5 (61.7% of 1.79TB/s) hb_base=0.364 hb_cand=0.366
+[[N]]cold_dram seq_len=131072 pair=cuda_256_na_ef_vs_triton rep=0 base_us=83.362 cand_us=25.203 speedup=3.3075x base_gbps=415.1 cand_gbps=1372.9 (76.6% of 1.79TB/s) hb_base=0.186 hb_cand=0.228
+[[N]]cold_dram seq_len=131072 pair=cuda_256_na_ef_vs_triton rep=1 base_us=83.363 cand_us=25.217 speedup=3.3058x base_gbps=415.1 cand_gbps=1372.2 (76.6% of 1.79TB/s) hb_base=0.188 hb_cand=0.225
+[[N]]cold_dram seq_len=131072 pair=cuda_256_na_ef_vs_triton rep=2 base_us=83.302 cand_us=25.176 speedup=3.3087x base_gbps=415.4 cand_gbps=1374.4 (76.7% of 1.79TB/s) hb_base=0.188 hb_cand=0.223
+[[N]]cold_dram seq_len=131072 pair=cuda_256_nc_vs_triton rep=0 base_us=83.309 cand_us=25.192 speedup=3.3070x base_gbps=415.4 cand_gbps=1373.6 (76.7% of 1.79TB/s) hb_base=0.187 hb_cand=0.227
+[[N]]cold_dram seq_len=131072 pair=cuda_256_nc_vs_triton rep=1 base_us=83.375 cand_us=25.086 speedup=3.3235x base_gbps=415.0 cand_gbps=1379.3 (77.0% of 1.79TB/s) hb_base=0.188 hb_cand=0.231
+[[N]]cold_dram seq_len=131072 pair=cuda_256_nc_vs_triton rep=2 base_us=83.306 cand_us=25.138 speedup=3.3140x base_gbps=415.4 cand_gbps=1376.5 (76.8% of 1.79TB/s) hb_base=0.188 hb_cand=0.230
+[[N]]cold_dram seq_len=131072 pair=cuda_256_na_ef_vs_nc rep=0 base_us=25.189 cand_us=25.185 speedup=1.0002x base_gbps=1373.7 cand_gbps=1374.0 (76.7% of 1.79TB/s) hb_base=0.240 hb_cand=0.246
+[[N]]cold_dram seq_len=131072 pair=cuda_256_na_ef_vs_nc rep=1 base_us=25.197 cand_us=25.199 speedup=0.9999x base_gbps=1373.3 cand_gbps=1373.2 (76.6% of 1.79TB/s) hb_base=0.229 hb_cand=0.226
+[[N]]cold_dram seq_len=131072 pair=cuda_256_na_ef_vs_nc rep=2 base_us=25.228 cand_us=25.222 speedup=1.0002x base_gbps=1371.6 cand_gbps=1372.0 (76.6% of 1.79TB/s) hb_base=0.240 hb_cand=0.237
+PROBE PASS max_diff=0.0 # fp8-gather-cold-dram sizes=5 pool_gib=1.031
