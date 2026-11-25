@@ -1,0 +1,22 @@
+[[BEGIN]]compile
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]compile=PASS {"module": "fk_kernel_f34c72a53aba", "binary": "/ssd1/zhennanc/pro6000-validation-017-20261125T122500Z/build/fk_kernel_f34c72a53aba/fk_kernel_f34c72a53aba.so", "binary_sha256": "923e946e588f720bb97919ba32f45b2ba7b0589fe70270bd6bb2c427575d4ec9", "source_sha256": "2427d6504ef16c1475ec931b75ab3ed748ac5bc1a46ce06e87711807b28f03c5"}
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]smem_addr {"mode": 0, "name": "anti_uintptr_roundtrip", "rem1024": 160, "max_diff": 0.0}
+[[N]]smem_addr {"mode": 1, "name": "spelling_A_ptr_offset", "rem1024": 160, "max_diff": 0.0}
+[[N]]smem_addr {"mode": 2, "name": "spelling_B_align1024", "rem1024": 0, "max_diff": 0.0}
+[[N]]smem_addr {"mode": 3, "name": "spelling_C_inline_ptx", "rem1024": 160, "max_diff": 0.0}
+[[N]]ptr_chase {"mode": 0, "name": "anti_generic_LDE", "hops": 4096, "median_cycles_per_hop": 38.013671875, "min_cycles_per_hop": 38.013671875, "max_cycles_per_hop": 38.01708984375}
+[[N]]ptr_chase {"mode": 1, "name": "spelling_A_shared_LDS", "hops": 4096, "median_cycles_per_hop": 33.607421875, "min_cycles_per_hop": 33.607421875, "max_cycles_per_hop": 33.611083984375}
+Traceback (most recent call last):
+  File "/ssd1/zhennanc/pro6000-validation-017-20261125T122500Z/run_codegen_lowering_opts.py", line 214, in main
+    stage(args.stage)
+  File "/ssd1/zhennanc/pro6000-validation-017-20261125T122500Z/run_codegen_lowering_opts.py", line 134, in stage
+    assert diff == 0.0, f"ldg_prologue mismatch at M={M}: diff={diff}"
+           ^^^^^^^^^^^
+AssertionError: ldg_prologue mismatch at M=64: diff=160.0
+PROBE FAIL max_diff=nan # run
+PROBE FAIL max_diff=nan # run exit=1
+DIGEST [{"stage": "compile", "exit": 0, "wall_seconds": 11.727, "pass": true}, {"stage": "run", "exit": 1, "wall_seconds": 1.766, "pass": false}]
+REMOTE_EXIT=1

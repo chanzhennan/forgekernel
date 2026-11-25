@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/ssd1/zhennanc/pro6000-kb-integration-017-20261125/probes/pro6000/check_kb_integration.py", line 27, in <module>
+    assert issues == [], issues
+           ^^^^^^^^^^^^
+AssertionError: ['sm120/branch_free_select_mask.md:26: experiment narrative — iteration number of a past run']
+command terminated with exit code 1

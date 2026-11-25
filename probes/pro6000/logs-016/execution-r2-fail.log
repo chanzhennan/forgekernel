@@ -1,0 +1,32 @@
+[[BEGIN]]compile
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]ncu_probe exit=1 permission_granted=False
+[[N]]compile=PASS {"module": "fk_kernel_0c5975c5ee55", "binary": "/ssd1/zhennanc/pro6000-validation-016-20261125T121200Z-r2/build/fk_kernel_0c5975c5ee55/fk_kernel_0c5975c5ee55.so", "binary_sha256": "f29b0bdfdc2e44c23d48d7637ae92c9b9c71c2ddf56524b36e33cae4c9e684b3", "source_sha256": "c13d46231421e6b596012cf813eb79c556078ac604552efa8b05ba6265dbc646"}
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]stsm_ldsm_bijection cases=24 max_diff=0.0
+[[N]]cfrag_stsm_mma cases=4 elements=1024 max_diff=0.0
+[[N]]stsm_timing {"threads": 128, "mode": 0, "name": "unswizzled_128B", "iters": 512, "launches": 15, "median_cycles_per_iter": 1024.2685546875, "min_cycles_per_iter": 1024.263671875, "max_cycles_per_iter": 1024.2734375, "cycles_per_stsm_ldsm_pair": 256.067138671875}
+[[N]]stsm_timing {"threads": 128, "mode": 1, "name": "sw128_xor", "iters": 512, "launches": 15, "median_cycles_per_iter": 224.6904296875, "min_cycles_per_iter": 224.6826171875, "max_cycles_per_iter": 224.7197265625, "cycles_per_stsm_ldsm_pair": 56.172607421875}
+[[N]]stsm_timing {"threads": 256, "mode": 0, "name": "unswizzled_128B", "iters": 512, "launches": 15, "median_cycles_per_iter": 2048.0517578125, "min_cycles_per_iter": 2048.04296875, "max_cycles_per_iter": 2048.0654296875, "cycles_per_stsm_ldsm_pair": 512.012939453125}
+[[N]]stsm_timing {"threads": 256, "mode": 1, "name": "sw128_xor", "iters": 512, "launches": 15, "median_cycles_per_iter": 256.353515625, "min_cycles_per_iter": 256.3408203125, "max_cycles_per_iter": 256.361328125, "cycles_per_stsm_ldsm_pair": 64.08837890625}
+[[N]]merge_timing {"threads": 128, "mode": 0, "name": "V0_rowmap_P64_8way", "iters": 512, "launches": 15, "median_cycles_per_iter": 1024.2392578125, "min_cycles_per_iter": 1024.2392578125, "max_cycles_per_iter": 1024.240234375, "cycles_per_lds128": 128.0299072265625}
+[[N]]merge_timing {"threads": 128, "mode": 1, "name": "V1_rowmap_P68_pad16B", "iters": 512, "launches": 15, "median_cycles_per_iter": 202.037109375, "min_cycles_per_iter": 202.037109375, "max_cycles_per_iter": 202.037109375, "cycles_per_lds128": 25.254638671875}
+[[N]]merge_timing {"threads": 128, "mode": 2, "name": "V2_chunkmap_P64", "iters": 512, "launches": 15, "median_cycles_per_iter": 185.876953125, "min_cycles_per_iter": 185.876953125, "max_cycles_per_iter": 185.876953125, "cycles_per_lds128": 23.234619140625}
+[[N]]merge_timing {"threads": 256, "mode": 0, "name": "V0_rowmap_P64_8way", "iters": 512, "launches": 15, "median_cycles_per_iter": 2047.6474609375, "min_cycles_per_iter": 2047.6474609375, "max_cycles_per_iter": 2047.6474609375, "cycles_per_lds128": 255.9559326171875}
+[[N]]merge_timing {"threads": 256, "mode": 1, "name": "V1_rowmap_P68_pad16B", "iters": 512, "launches": 15, "median_cycles_per_iter": 290.6181640625, "min_cycles_per_iter": 290.6181640625, "max_cycles_per_iter": 290.6181640625, "cycles_per_lds128": 36.3272705078125}
+[[N]]merge_timing {"threads": 256, "mode": 2, "name": "V2_chunkmap_P64", "iters": 512, "launches": 15, "median_cycles_per_iter": 283.4541015625, "min_cycles_per_iter": 283.4541015625, "max_cycles_per_iter": 283.4541015625, "cycles_per_lds128": 35.4317626953125}
+[[N]]sw64_timing {"threads": 128, "mode": 0, "name": "sw64_u32_narrow_16x", "iters": 512, "launches": 15, "median_cycles_per_iter": 240.142578125, "min_cycles_per_iter": 240.142578125, "max_cycles_per_iter": 240.142578125, "bitwise_identical_to_u32": true}
+[[N]]sw64_timing {"threads": 128, "mode": 1, "name": "sw64_v4_wide_4x", "iters": 512, "launches": 15, "median_cycles_per_iter": 70.3447265625, "min_cycles_per_iter": 70.3447265625, "max_cycles_per_iter": 70.3447265625, "bitwise_identical_to_u32": true}
+[[N]]sw64_timing {"threads": 256, "mode": 0, "name": "sw64_u32_narrow_16x", "iters": 512, "launches": 15, "median_cycles_per_iter": 480.28515625, "min_cycles_per_iter": 480.28125, "max_cycles_per_iter": 480.2890625, "bitwise_identical_to_u32": true}
+Traceback (most recent call last):
+  File "/ssd1/zhennanc/pro6000-validation-016-20261125T121200Z-r2/run_smem_atoms_swizzle.py", line 314, in main
+    stage(args.stage)
+  File "/ssd1/zhennanc/pro6000-validation-016-20261125T121200Z-r2/run_smem_atoms_swizzle.py", line 272, in stage
+    assert face == ref_face, f"SW64 face bitwise mismatch between u32 and v4 at threads={threads}"
+           ^^^^^^^^^^^^^^^^
+AssertionError: SW64 face bitwise mismatch between u32 and v4 at threads=256
+PROBE FAIL max_diff=nan # run
+PROBE FAIL max_diff=nan # run exit=1
+DIGEST [{"stage": "compile", "exit": 0, "wall_seconds": 13.52, "pass": true}, {"stage": "run", "exit": 1, "wall_seconds": 1.916, "pass": false}]
+REMOTE_EXIT=1

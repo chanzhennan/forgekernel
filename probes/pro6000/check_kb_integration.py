@@ -19,7 +19,7 @@ ctx = SimpleNamespace(kb_dir=kb, kb_arch=arch)
 selected = kb_read_dir(ctx)
 assert selected == root / "hw_kb/cuda/sm120"
 files = sorted(p.name for p in selected.glob("*.md"))
-expected_files = ["cp_async_full_tile.md", "index.md", "mufu_f2fp_ffma2_issue_overlap.md", "reg_chain_latency_vs_issue.md", "shared_exchange_barrier.md", "vectorized_global_copy.md", "warp_shuffle_full_mask.md", "wmma_fp16_fp32.md"]
+expected_files = ["branch_free_select_mask.md", "cp_async_bulk_1d_mbarrier_gather.md", "cp_async_full_tile.md", "elect_one.md", "gmem_256bit_ldg_stg.md", "index.md", "ldg_prologue_mov_cctl.md", "mbarrier_wait_encoding.md", "merge_face_lds128_read_map.md", "mma_sync_hmma_run_register_feed.md", "mufu_f2fp_ffma2_issue_overlap.md", "reg_chain_latency_vs_issue.md", "shared_exchange_barrier.md", "smem_exchange_face_matrix_atoms_ldsm_mt_stsm_sw128.md", "smem_shared_window_lds_addressing.md", "smem_sw64_row_face_store_width.md", "vectorized_global_copy.md", "warp_shuffle_full_mask.md", "wmma_fp16_fp32.md"]
 assert files == expected_files, files
 assert not (selected / "umma_raw_desc_issue.md").exists()
 assert _kb_arch_problem(root / "hw_kb/cutedsl", "sm120") is not None

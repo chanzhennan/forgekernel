@@ -1,0 +1,4674 @@
+{
+  "tile_cases": 150,
+  "tile_elements": 19200,
+  "max_diff": 0.0,
+  "dist_summary": [
+    {
+      "dtype": "f16",
+      "D": 1,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 29.81689453125,
+      "cycles_per_hmma_per_smsp": 29.81689453125,
+      "min_per_warp": 29.80810546875,
+      "max_per_warp": 29.8388671875
+    },
+    {
+      "dtype": "f16",
+      "D": 2,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 23.0810546875,
+      "cycles_per_hmma_per_smsp": 23.0810546875,
+      "min_per_warp": 23.072265625,
+      "max_per_warp": 23.09228515625
+    },
+    {
+      "dtype": "f16",
+      "D": 3,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 21.114908854166664,
+      "cycles_per_hmma_per_smsp": 21.114908854166664,
+      "min_per_warp": 21.106119791666664,
+      "max_per_warp": 21.117513020833332
+    },
+    {
+      "dtype": "f16",
+      "D": 4,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 20.58837890625,
+      "cycles_per_hmma_per_smsp": 20.58837890625,
+      "min_per_warp": 20.583984375,
+      "max_per_warp": 20.59033203125
+    },
+    {
+      "dtype": "f16",
+      "D": 8,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 19.5413818359375,
+      "cycles_per_hmma_per_smsp": 19.5413818359375,
+      "min_per_warp": 19.5394287109375,
+      "max_per_warp": 19.544921875
+    },
+    {
+      "dtype": "f16",
+      "D": 1,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 33.033203125,
+      "cycles_per_hmma_per_smsp": 16.5166015625,
+      "min_per_warp": 32.9951171875,
+      "max_per_warp": 33.05712890625
+    },
+    {
+      "dtype": "f16",
+      "D": 2,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 31.7373046875,
+      "cycles_per_hmma_per_smsp": 15.86865234375,
+      "min_per_warp": 31.718017578125,
+      "max_per_warp": 31.850341796875
+    },
+    {
+      "dtype": "f16",
+      "D": 3,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 31.927408854166664,
+      "cycles_per_hmma_per_smsp": 15.963704427083332,
+      "min_per_warp": 31.884602864583332,
+      "max_per_warp": 31.9462890625
+    },
+    {
+      "dtype": "f16",
+      "D": 4,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 32.963623046875,
+      "cycles_per_hmma_per_smsp": 16.4818115234375,
+      "min_per_warp": 32.9501953125,
+      "max_per_warp": 32.9677734375
+    },
+    {
+      "dtype": "f16",
+      "D": 8,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 33.7291259765625,
+      "cycles_per_hmma_per_smsp": 16.86456298828125,
+      "min_per_warp": 33.72802734375,
+      "max_per_warp": 33.7310791015625
+    },
+    {
+      "dtype": "bf16",
+      "D": 1,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 29.8310546875,
+      "cycles_per_hmma_per_smsp": 29.8310546875,
+      "min_per_warp": 29.7958984375,
+      "max_per_warp": 29.845703125
+    },
+    {
+      "dtype": "bf16",
+      "D": 2,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 23.07666015625,
+      "cycles_per_hmma_per_smsp": 23.07666015625,
+      "min_per_warp": 23.0673828125,
+      "max_per_warp": 23.091796875
+    },
+    {
+      "dtype": "bf16",
+      "D": 4,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 20.587890625,
+      "cycles_per_hmma_per_smsp": 20.587890625,
+      "min_per_warp": 20.58447265625,
+      "max_per_warp": 20.590576171875
+    },
+    {
+      "dtype": "bf16",
+      "D": 8,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 19.542724609375,
+      "cycles_per_hmma_per_smsp": 19.542724609375,
+      "min_per_warp": 19.5384521484375,
+      "max_per_warp": 19.5445556640625
+    },
+    {
+      "dtype": "bf16",
+      "D": 1,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 33.03955078125,
+      "cycles_per_hmma_per_smsp": 16.519775390625,
+      "min_per_warp": 33.03125,
+      "max_per_warp": 33.06591796875
+    },
+    {
+      "dtype": "bf16",
+      "D": 2,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 31.776123046875,
+      "cycles_per_hmma_per_smsp": 15.8880615234375,
+      "min_per_warp": 31.726806640625,
+      "max_per_warp": 31.8349609375
+    },
+    {
+      "dtype": "bf16",
+      "D": 4,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 32.961181640625,
+      "cycles_per_hmma_per_smsp": 16.4805908203125,
+      "min_per_warp": 32.94873046875,
+      "max_per_warp": 32.9674072265625
+    },
+    {
+      "dtype": "bf16",
+      "D": 8,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 33.72857666015625,
+      "cycles_per_hmma_per_smsp": 16.864288330078125,
+      "min_per_warp": 33.7218017578125,
+      "max_per_warp": 33.73126220703125
+    }
+  ],
+  "feed_summary": [
+    {
+      "feed_mode": 0,
+      "feed_name": "row_lds128_80B",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 34.54412841796875,
+      "cycles_per_hmma_per_smsp": 34.54412841796875,
+      "min_per_warp": 34.5440673828125,
+      "max_per_warp": 34.54412841796875
+    },
+    {
+      "feed_mode": 1,
+      "feed_name": "quad_native_lds128",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 26.13568115234375,
+      "cycles_per_hmma_per_smsp": 26.13568115234375,
+      "min_per_warp": 26.13568115234375,
+      "max_per_warp": 26.13568115234375
+    },
+    {
+      "feed_mode": 2,
+      "feed_name": "ldmatrix_x4_80B",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 24.641357421875,
+      "cycles_per_hmma_per_smsp": 24.641357421875,
+      "min_per_warp": 24.641357421875,
+      "max_per_warp": 24.641357421875
+    },
+    {
+      "feed_mode": 3,
+      "feed_name": "ldmatrix_x4_64B_bankconf",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 64.01739501953125,
+      "cycles_per_hmma_per_smsp": 64.01739501953125,
+      "min_per_warp": 64.017333984375,
+      "max_per_warp": 64.01739501953125
+    },
+    {
+      "feed_mode": 0,
+      "feed_name": "row_lds128_80B",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 64.80389404296875,
+      "cycles_per_hmma_per_smsp": 32.401947021484375,
+      "min_per_warp": 64.748291015625,
+      "max_per_warp": 64.8988037109375
+    },
+    {
+      "feed_mode": 1,
+      "feed_name": "quad_native_lds128",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 36.8087158203125,
+      "cycles_per_hmma_per_smsp": 18.40435791015625,
+      "min_per_warp": 35.97540283203125,
+      "max_per_warp": 37.6334228515625
+    },
+    {
+      "feed_mode": 2,
+      "feed_name": "ldmatrix_x4_80B",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 37.53509521484375,
+      "cycles_per_hmma_per_smsp": 18.767547607421875,
+      "min_per_warp": 37.34979248046875,
+      "max_per_warp": 38.096923828125
+    },
+    {
+      "feed_mode": 3,
+      "feed_name": "ldmatrix_x4_64B_bankconf",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "launches": 7,
+      "cycles_per_hmma_per_warp": 126.20294189453125,
+      "cycles_per_hmma_per_smsp": 63.101470947265625,
+      "min_per_warp": 126.16943359375,
+      "max_per_warp": 128.00439453125
+    }
+  ],
+  "clocks_during_run": [
+    {
+      "monotonic": 3957987.628078719,
+      "exit": 0,
+      "reading": "GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 2295, 12481, 1"
+    }
+  ],
+  "dist_rows": [
+    {
+      "dtype": "f16",
+      "D": 8,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        160100,
+        160064,
+        160108,
+        160056
+      ],
+      "cycles_per_hmma_per_warp": [
+        19.54345703125,
+        19.5390625,
+        19.54443359375,
+        19.5380859375
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 4,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        84199,
+        84315,
+        84339,
+        84351
+      ],
+      "cycles_per_hmma_per_warp": [
+        20.556396484375,
+        20.584716796875,
+        20.590576171875,
+        20.593505859375
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 3,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        64853,
+        64873,
+        64881,
+        64749
+      ],
+      "cycles_per_hmma_per_warp": [
+        21.111002604166668,
+        21.117513020833332,
+        21.1201171875,
+        21.0771484375
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 2,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        47277,
+        47299,
+        47249,
+        47293
+      ],
+      "cycles_per_hmma_per_warp": [
+        23.08447265625,
+        23.09521484375,
+        23.07080078125,
+        23.09228515625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 1,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        30295,
+        30516,
+        30562,
+        30576
+      ],
+      "cycles_per_hmma_per_warp": [
+        29.5849609375,
+        29.80078125,
+        29.845703125,
+        29.859375
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 8,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        159970,
+        160086,
+        160110,
+        160122
+      ],
+      "cycles_per_hmma_per_warp": [
+        19.527587890625,
+        19.541748046875,
+        19.544677734375,
+        19.546142578125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 4,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        84326,
+        84346,
+        84354,
+        84270
+      ],
+      "cycles_per_hmma_per_warp": [
+        20.58740234375,
+        20.59228515625,
+        20.59423828125,
+        20.57373046875
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 2,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        47276,
+        47298,
+        47296,
+        47260
+      ],
+      "cycles_per_hmma_per_warp": [
+        23.083984375,
+        23.0947265625,
+        23.09375,
+        23.076171875
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 1,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        30296,
+        30517,
+        30563,
+        30577
+      ],
+      "cycles_per_hmma_per_warp": [
+        29.5859375,
+        29.8017578125,
+        29.8466796875,
+        29.8603515625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 1,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        30314,
+        30488,
+        30563,
+        30577
+      ],
+      "cycles_per_hmma_per_warp": [
+        29.603515625,
+        29.7734375,
+        29.8466796875,
+        29.8603515625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 2,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        47183,
+        47277,
+        47297,
+        47273
+      ],
+      "cycles_per_hmma_per_warp": [
+        23.03857421875,
+        23.08447265625,
+        23.09423828125,
+        23.08251953125
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 3,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        64860,
+        64884,
+        64832,
+        64888
+      ],
+      "cycles_per_hmma_per_warp": [
+        21.11328125,
+        21.12109375,
+        21.104166666666668,
+        21.122395833333332
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 4,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        84328,
+        84288,
+        84348,
+        84356
+      ],
+      "cycles_per_hmma_per_warp": [
+        20.587890625,
+        20.578125,
+        20.5927734375,
+        20.5947265625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 8,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        159845,
+        160045,
+        160121,
+        160129
+      ],
+      "cycles_per_hmma_per_warp": [
+        19.5123291015625,
+        19.5367431640625,
+        19.5460205078125,
+        19.5469970703125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 1,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        30291,
+        30561,
+        30575,
+        30541
+      ],
+      "cycles_per_hmma_per_warp": [
+        29.5810546875,
+        29.8447265625,
+        29.8583984375,
+        29.8251953125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 2,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        47215,
+        47277,
+        47249,
+        47273
+      ],
+      "cycles_per_hmma_per_warp": [
+        23.05419921875,
+        23.08447265625,
+        23.07080078125,
+        23.08251953125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 4,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        84328,
+        84176,
+        84300,
+        84341
+      ],
+      "cycles_per_hmma_per_warp": [
+        20.587890625,
+        20.55078125,
+        20.5810546875,
+        20.591064453125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 8,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        159932,
+        160068,
+        160112,
+        160120
+      ],
+      "cycles_per_hmma_per_warp": [
+        19.52294921875,
+        19.53955078125,
+        19.544921875,
+        19.5458984375
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 8,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        160014,
+        160074,
+        160118,
+        160098
+      ],
+      "cycles_per_hmma_per_warp": [
+        19.532958984375,
+        19.540283203125,
+        19.545654296875,
+        19.543212890625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 4,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        84325,
+        84349,
+        84297,
+        84353
+      ],
+      "cycles_per_hmma_per_warp": [
+        20.587158203125,
+        20.593017578125,
+        20.580322265625,
+        20.593994140625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 3,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        64846,
+        64806,
+        64866,
+        64874
+      ],
+      "cycles_per_hmma_per_warp": [
+        21.108723958333332,
+        21.095703125,
+        21.115234375,
+        21.117838541666668
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 2,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        47119,
+        47229,
+        47281,
+        47289
+      ],
+      "cycles_per_hmma_per_warp": [
+        23.00732421875,
+        23.06103515625,
+        23.08642578125,
+        23.09033203125
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 1,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        30295,
+        30565,
+        30579,
+        30545
+      ],
+      "cycles_per_hmma_per_warp": [
+        29.5849609375,
+        29.8486328125,
+        29.8623046875,
+        29.8291015625
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 8,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        160097,
+        160121,
+        160069,
+        160125
+      ],
+      "cycles_per_hmma_per_warp": [
+        19.5430908203125,
+        19.5460205078125,
+        19.5396728515625,
+        19.5465087890625
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 4,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        84318,
+        84278,
+        84338,
+        84346
+      ],
+      "cycles_per_hmma_per_warp": [
+        20.58544921875,
+        20.57568359375,
+        20.59033203125,
+        20.59228515625
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 2,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        47073,
+        47231,
+        47283,
+        47291
+      ],
+      "cycles_per_hmma_per_warp": [
+        22.98486328125,
+        23.06201171875,
+        23.08740234375,
+        23.09130859375
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 1,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        30334,
+        30572,
+        30586,
+        30552
+      ],
+      "cycles_per_hmma_per_warp": [
+        29.623046875,
+        29.85546875,
+        29.869140625,
+        29.8359375
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 1,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        30312,
+        30550,
+        30497,
+        30576
+      ],
+      "cycles_per_hmma_per_warp": [
+        29.6015625,
+        29.833984375,
+        29.7822265625,
+        29.859375
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 2,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        47266,
+        47200,
+        47252,
+        47277
+      ],
+      "cycles_per_hmma_per_warp": [
+        23.0791015625,
+        23.046875,
+        23.072265625,
+        23.08447265625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 3,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        64648,
+        64800,
+        64876,
+        64884
+      ],
+      "cycles_per_hmma_per_warp": [
+        21.044270833333332,
+        21.09375,
+        21.118489583333332,
+        21.12109375
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 4,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        84219,
+        84339,
+        84351,
+        84311
+      ],
+      "cycles_per_hmma_per_warp": [
+        20.561279296875,
+        20.590576171875,
+        20.593505859375,
+        20.583740234375
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 8,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        160100,
+        160124,
+        160072,
+        160128
+      ],
+      "cycles_per_hmma_per_warp": [
+        19.54345703125,
+        19.54638671875,
+        19.5400390625,
+        19.546875
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 1,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        30332,
+        30490,
+        30568,
+        30582
+      ],
+      "cycles_per_hmma_per_warp": [
+        29.62109375,
+        29.775390625,
+        29.8515625,
+        29.865234375
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 2,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        47058,
+        47216,
+        47268,
+        47276
+      ],
+      "cycles_per_hmma_per_warp": [
+        22.9775390625,
+        23.0546875,
+        23.080078125,
+        23.083984375
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 4,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        84162,
+        84330,
+        84342,
+        84302
+      ],
+      "cycles_per_hmma_per_warp": [
+        20.54736328125,
+        20.58837890625,
+        20.59130859375,
+        20.58154296875
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 8,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        160091,
+        160115,
+        160063,
+        160119
+      ],
+      "cycles_per_hmma_per_warp": [
+        19.5423583984375,
+        19.5452880859375,
+        19.5389404296875,
+        19.5457763671875
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 8,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        160085,
+        160049,
+        160093,
+        160041
+      ],
+      "cycles_per_hmma_per_warp": [
+        19.5416259765625,
+        19.5372314453125,
+        19.5426025390625,
+        19.5362548828125
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 4,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        84242,
+        84298,
+        84326,
+        84334
+      ],
+      "cycles_per_hmma_per_warp": [
+        20.56689453125,
+        20.58056640625,
+        20.58740234375,
+        20.58935546875
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 3,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        64763,
+        64883,
+        64895,
+        64855
+      ],
+      "cycles_per_hmma_per_warp": [
+        21.081705729166668,
+        21.120768229166668,
+        21.124674479166668,
+        21.111653645833332
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 2,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        47288,
+        47302,
+        47242,
+        47298
+      ],
+      "cycles_per_hmma_per_warp": [
+        23.08984375,
+        23.0966796875,
+        23.0673828125,
+        23.0947265625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 1,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        30331,
+        30489,
+        30567,
+        30581
+      ],
+      "cycles_per_hmma_per_warp": [
+        29.6201171875,
+        29.7744140625,
+        29.8505859375,
+        29.8642578125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 8,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        159869,
+        160021,
+        160097,
+        160105
+      ],
+      "cycles_per_hmma_per_warp": [
+        19.5152587890625,
+        19.5338134765625,
+        19.5430908203125,
+        19.5440673828125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 4,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        84168,
+        84336,
+        84348,
+        84308
+      ],
+      "cycles_per_hmma_per_warp": [
+        20.548828125,
+        20.58984375,
+        20.5927734375,
+        20.5830078125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 2,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        47279,
+        47293,
+        47233,
+        47289
+      ],
+      "cycles_per_hmma_per_warp": [
+        23.08544921875,
+        23.09228515625,
+        23.06298828125,
+        23.09033203125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 1,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        30290,
+        30464,
+        30558,
+        30572
+      ],
+      "cycles_per_hmma_per_warp": [
+        29.580078125,
+        29.75,
+        29.841796875,
+        29.85546875
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 1,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        30321,
+        30495,
+        30570,
+        30584
+      ],
+      "cycles_per_hmma_per_warp": [
+        29.6103515625,
+        29.7802734375,
+        29.853515625,
+        29.8671875
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 2,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        47130,
+        47288,
+        47292,
+        47252
+      ],
+      "cycles_per_hmma_per_warp": [
+        23.0126953125,
+        23.08984375,
+        23.091796875,
+        23.072265625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 3,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        64861,
+        64885,
+        64833,
+        64889
+      ],
+      "cycles_per_hmma_per_warp": [
+        21.113606770833332,
+        21.121419270833332,
+        21.1044921875,
+        21.122721354166668
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 4,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        84325,
+        84285,
+        84345,
+        84353
+      ],
+      "cycles_per_hmma_per_warp": [
+        20.587158203125,
+        20.577392578125,
+        20.592041015625,
+        20.593994140625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 8,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        159885,
+        160037,
+        160113,
+        160121
+      ],
+      "cycles_per_hmma_per_warp": [
+        19.5172119140625,
+        19.5357666015625,
+        19.5450439453125,
+        19.5460205078125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 1,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        30287,
+        30557,
+        30571,
+        30537
+      ],
+      "cycles_per_hmma_per_warp": [
+        29.5771484375,
+        29.8408203125,
+        29.8544921875,
+        29.8212890625
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 2,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        47287,
+        47301,
+        47241,
+        47297
+      ],
+      "cycles_per_hmma_per_warp": [
+        23.08935546875,
+        23.09619140625,
+        23.06689453125,
+        23.09423828125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 4,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        84348,
+        84180,
+        84320,
+        84361
+      ],
+      "cycles_per_hmma_per_warp": [
+        20.5927734375,
+        20.5517578125,
+        20.5859375,
+        20.595947265625
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 8,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        159898,
+        160050,
+        160126,
+        160134
+      ],
+      "cycles_per_hmma_per_warp": [
+        19.518798828125,
+        19.537353515625,
+        19.546630859375,
+        19.547607421875
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 8,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        160017,
+        160077,
+        160121,
+        160101
+      ],
+      "cycles_per_hmma_per_warp": [
+        19.5333251953125,
+        19.5406494140625,
+        19.5460205078125,
+        19.5435791015625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 4,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        84318,
+        84342,
+        84290,
+        84346
+      ],
+      "cycles_per_hmma_per_warp": [
+        20.58544921875,
+        20.59130859375,
+        20.57861328125,
+        20.59228515625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 3,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        64855,
+        64815,
+        64875,
+        64883
+      ],
+      "cycles_per_hmma_per_warp": [
+        21.111653645833332,
+        21.0986328125,
+        21.1181640625,
+        21.120768229166668
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 2,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        47116,
+        47226,
+        47278,
+        47286
+      ],
+      "cycles_per_hmma_per_warp": [
+        23.005859375,
+        23.0595703125,
+        23.0849609375,
+        23.0888671875
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 1,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        30290,
+        30560,
+        30574,
+        30540
+      ],
+      "cycles_per_hmma_per_warp": [
+        29.580078125,
+        29.84375,
+        29.857421875,
+        29.82421875
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 8,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        160082,
+        160106,
+        160054,
+        160110
+      ],
+      "cycles_per_hmma_per_warp": [
+        19.541259765625,
+        19.544189453125,
+        19.537841796875,
+        19.544677734375
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 4,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        84337,
+        84233,
+        84341,
+        84349
+      ],
+      "cycles_per_hmma_per_warp": [
+        20.590087890625,
+        20.564697265625,
+        20.591064453125,
+        20.593017578125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 2,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        47109,
+        47235,
+        47271,
+        47279
+      ],
+      "cycles_per_hmma_per_warp": [
+        23.00244140625,
+        23.06396484375,
+        23.08154296875,
+        23.08544921875
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 1,
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        30291,
+        30561,
+        30575,
+        30541
+      ],
+      "cycles_per_hmma_per_warp": [
+        29.5810546875,
+        29.8447265625,
+        29.8583984375,
+        29.8251953125
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 8,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        276006,
+        276335,
+        276372,
+        276410,
+        276167,
+        276253,
+        276290,
+        276329
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.692138671875,
+        33.7322998046875,
+        33.73681640625,
+        33.741455078125,
+        33.7117919921875,
+        33.7222900390625,
+        33.726806640625,
+        33.7315673828125
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 4,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        133802,
+        135018,
+        135060,
+        135066,
+        134557,
+        135012,
+        134969,
+        135042
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.66650390625,
+        32.96337890625,
+        32.9736328125,
+        32.97509765625,
+        32.850830078125,
+        32.9619140625,
+        32.951416015625,
+        32.96923828125
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 3,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        101404,
+        101774,
+        101817,
+        101792,
+        94672,
+        94773,
+        94816,
+        94874
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.009114583333336,
+        33.129557291666664,
+        33.1435546875,
+        33.135416666666664,
+        30.817708333333332,
+        30.8505859375,
+        30.864583333333332,
+        30.883463541666668
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 2,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        68576,
+        69277,
+        69201,
+        69321,
+        61516,
+        61617,
+        61601,
+        61661
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.484375,
+        33.82666015625,
+        33.78955078125,
+        33.84814453125,
+        30.037109375,
+        30.08642578125,
+        30.07861328125,
+        30.10791015625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 1,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        33304,
+        33631,
+        33783,
+        33791,
+        33523,
+        33904,
+        33913,
+        33921
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.5234375,
+        32.8427734375,
+        32.9912109375,
+        32.9990234375,
+        32.7373046875,
+        33.109375,
+        33.1181640625,
+        33.1259765625
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 8,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        275180,
+        276193,
+        276390,
+        276397,
+        275804,
+        276292,
+        276308,
+        276315
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.59130859375,
+        33.7149658203125,
+        33.739013671875,
+        33.7398681640625,
+        33.66748046875,
+        33.72705078125,
+        33.72900390625,
+        33.7298583984375
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 4,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        134528,
+        135055,
+        135088,
+        135045,
+        134818,
+        134964,
+        134997,
+        135021
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.84375,
+        32.972412109375,
+        32.98046875,
+        32.969970703125,
+        32.91455078125,
+        32.9501953125,
+        32.958251953125,
+        32.964111328125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 2,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        68478,
+        69298,
+        69263,
+        69287,
+        61508,
+        61608,
+        61663,
+        61687
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.4365234375,
+        33.8369140625,
+        33.81982421875,
+        33.83154296875,
+        30.033203125,
+        30.08203125,
+        30.10888671875,
+        30.12060546875
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 1,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        33293,
+        33725,
+        33827,
+        33835,
+        33599,
+        33882,
+        33928,
+        33936
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.5126953125,
+        32.9345703125,
+        33.0341796875,
+        33.0419921875,
+        32.8115234375,
+        33.087890625,
+        33.1328125,
+        33.140625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 1,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        33312,
+        33731,
+        33833,
+        33841,
+        33560,
+        33888,
+        33934,
+        33942
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.53125,
+        32.9404296875,
+        33.0400390625,
+        33.0478515625,
+        32.7734375,
+        33.09375,
+        33.138671875,
+        33.146484375
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 2,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        68294,
+        69234,
+        69304,
+        69312,
+        61489,
+        61574,
+        61644,
+        61652
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.3466796875,
+        33.8056640625,
+        33.83984375,
+        33.84375,
+        30.02392578125,
+        30.0654296875,
+        30.099609375,
+        30.103515625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 3,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        101343,
+        101853,
+        101727,
+        101816,
+        94714,
+        94830,
+        94850,
+        94917
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.9892578125,
+        33.1552734375,
+        33.1142578125,
+        33.143229166666664,
+        30.831380208333332,
+        30.869140625,
+        30.875651041666668,
+        30.8974609375
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 4,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        134652,
+        135032,
+        135046,
+        135074,
+        134858,
+        134941,
+        135040,
+        135068
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.8740234375,
+        32.966796875,
+        32.97021484375,
+        32.97705078125,
+        32.92431640625,
+        32.944580078125,
+        32.96875,
+        32.9755859375
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 8,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        274821,
+        276328,
+        276372,
+        276411,
+        275695,
+        276246,
+        276290,
+        276329
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.5474853515625,
+        33.7314453125,
+        33.73681640625,
+        33.7415771484375,
+        33.6541748046875,
+        33.721435546875,
+        33.726806640625,
+        33.7315673828125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 1,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        33304,
+        33774,
+        33860,
+        33833,
+        33552,
+        33902,
+        33932,
+        33934
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.5234375,
+        32.982421875,
+        33.06640625,
+        33.0400390625,
+        32.765625,
+        33.107421875,
+        33.13671875,
+        33.138671875
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 2,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        68462,
+        69291,
+        69199,
+        69288,
+        61522,
+        61631,
+        61629,
+        61688
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.4287109375,
+        33.83349609375,
+        33.78857421875,
+        33.83203125,
+        30.0400390625,
+        30.09326171875,
+        30.09228515625,
+        30.12109375
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 4,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        134306,
+        135009,
+        135051,
+        135057,
+        134755,
+        135003,
+        134960,
+        135033
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.78955078125,
+        32.961181640625,
+        32.971435546875,
+        32.972900390625,
+        32.899169921875,
+        32.959716796875,
+        32.94921875,
+        32.967041015625
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 8,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        274934,
+        275922,
+        276404,
+        276412,
+        275718,
+        276176,
+        276322,
+        276330
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.561279296875,
+        33.681884765625,
+        33.74072265625,
+        33.74169921875,
+        33.656982421875,
+        33.712890625,
+        33.730712890625,
+        33.731689453125
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 8,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        275086,
+        276389,
+        276431,
+        276244,
+        275805,
+        276307,
+        276350,
+        276343
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.579833984375,
+        33.7388916015625,
+        33.7440185546875,
+        33.72119140625,
+        33.6676025390625,
+        33.7288818359375,
+        33.734130859375,
+        33.7332763671875
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 4,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        134283,
+        135062,
+        134984,
+        135087,
+        134732,
+        134971,
+        135072,
+        135081
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.783935546875,
+        32.97412109375,
+        32.955078125,
+        32.980224609375,
+        32.8935546875,
+        32.951904296875,
+        32.9765625,
+        32.978759765625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 3,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        101327,
+        101578,
+        101823,
+        101803,
+        94681,
+        94741,
+        94781,
+        94885
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.984049479166664,
+        33.065755208333336,
+        33.1455078125,
+        33.138997395833336,
+        30.820638020833332,
+        30.840169270833332,
+        30.853190104166668,
+        30.887044270833332
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 2,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        68257,
+        69184,
+        69280,
+        69320,
+        61512,
+        61584,
+        61620,
+        61660
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.32861328125,
+        33.78125,
+        33.828125,
+        33.84765625,
+        30.03515625,
+        30.0703125,
+        30.087890625,
+        30.107421875
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 1,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        33308,
+        33778,
+        33864,
+        33837,
+        33556,
+        33906,
+        33936,
+        33938
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.52734375,
+        32.986328125,
+        33.0703125,
+        33.0439453125,
+        32.76953125,
+        33.111328125,
+        33.140625,
+        33.142578125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 8,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        275100,
+        276390,
+        276173,
+        276426,
+        275819,
+        276308,
+        276332,
+        276344
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.58154296875,
+        33.739013671875,
+        33.7125244140625,
+        33.743408203125,
+        33.6693115234375,
+        33.72900390625,
+        33.73193359375,
+        33.7333984375
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 4,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        134674,
+        134951,
+        135056,
+        135075,
+        134880,
+        134945,
+        134965,
+        135069
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.87939453125,
+        32.947021484375,
+        32.97265625,
+        32.977294921875,
+        32.9296875,
+        32.945556640625,
+        32.950439453125,
+        32.975830078125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 2,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        68298,
+        69179,
+        69291,
+        69300,
+        61508,
+        61579,
+        61631,
+        61655
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.3486328125,
+        33.77880859375,
+        33.83349609375,
+        33.837890625,
+        30.033203125,
+        30.06787109375,
+        30.09326171875,
+        30.10498046875
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 1,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        33302,
+        33659,
+        33883,
+        33782,
+        33579,
+        33903,
+        33955,
+        33912
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.521484375,
+        32.8701171875,
+        33.0888671875,
+        32.990234375,
+        32.7919921875,
+        33.1083984375,
+        33.1591796875,
+        33.1171875
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 1,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        33295,
+        33817,
+        33820,
+        33828,
+        33601,
+        33945,
+        33921,
+        33929
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.5146484375,
+        33.0244140625,
+        33.02734375,
+        33.03515625,
+        32.8134765625,
+        33.1494140625,
+        33.1259765625,
+        33.1337890625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 2,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        68791,
+        69192,
+        69288,
+        69328,
+        61506,
+        61592,
+        61628,
+        61668
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.58935546875,
+        33.78515625,
+        33.83203125,
+        33.8515625,
+        30.0322265625,
+        30.07421875,
+        30.091796875,
+        30.111328125
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 3,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        101099,
+        101758,
+        101801,
+        101833,
+        94720,
+        94716,
+        94800,
+        94794
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.909830729166664,
+        33.124348958333336,
+        33.138346354166664,
+        33.148763020833336,
+        30.833333333333332,
+        30.83203125,
+        30.859375,
+        30.857421875
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 4,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        133845,
+        135040,
+        135069,
+        135054,
+        134537,
+        134949,
+        134978,
+        135048
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.677001953125,
+        32.96875,
+        32.975830078125,
+        32.97216796875,
+        32.845947265625,
+        32.946533203125,
+        32.95361328125,
+        32.970703125
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 8,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        275087,
+        276378,
+        276301,
+        276430,
+        275806,
+        276296,
+        276400,
+        276348
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.5799560546875,
+        33.737548828125,
+        33.7281494140625,
+        33.743896484375,
+        33.667724609375,
+        33.7275390625,
+        33.740234375,
+        33.73388671875
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 1,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        33292,
+        33724,
+        33826,
+        33834,
+        33598,
+        33881,
+        33927,
+        33935
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.51171875,
+        32.93359375,
+        33.033203125,
+        33.041015625,
+        32.810546875,
+        33.0869140625,
+        33.1318359375,
+        33.1396484375
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 2,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        68490,
+        69175,
+        69302,
+        69310,
+        61520,
+        61575,
+        61657,
+        61665
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.4423828125,
+        33.77685546875,
+        33.8388671875,
+        33.8427734375,
+        30.0390625,
+        30.06591796875,
+        30.10595703125,
+        30.10986328125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 4,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        134281,
+        135031,
+        135074,
+        135044,
+        134733,
+        135025,
+        135047,
+        135038
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.783447265625,
+        32.966552734375,
+        32.97705078125,
+        32.9697265625,
+        32.893798828125,
+        32.965087890625,
+        32.970458984375,
+        32.96826171875
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 8,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        275789,
+        276376,
+        276156,
+        276422,
+        276108,
+        276294,
+        276315,
+        276340
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.6656494140625,
+        33.7373046875,
+        33.71044921875,
+        33.742919921875,
+        33.70458984375,
+        33.727294921875,
+        33.7298583984375,
+        33.73291015625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 8,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        275482,
+        276209,
+        276374,
+        276413,
+        275953,
+        276308,
+        276292,
+        276331
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.628173828125,
+        33.7169189453125,
+        33.737060546875,
+        33.7418212890625,
+        33.6856689453125,
+        33.72900390625,
+        33.72705078125,
+        33.7318115234375
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 4,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        133886,
+        134606,
+        135048,
+        135061,
+        134578,
+        134893,
+        135042,
+        135035
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.68701171875,
+        32.86279296875,
+        32.970703125,
+        32.973876953125,
+        32.85595703125,
+        32.932861328125,
+        32.96923828125,
+        32.967529296875
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 3,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        101110,
+        101772,
+        101816,
+        101825,
+        94707,
+        94771,
+        94815,
+        94783
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.913411458333336,
+        33.12890625,
+        33.143229166666664,
+        33.146158854166664,
+        30.8291015625,
+        30.849934895833332,
+        30.8642578125,
+        30.853841145833332
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 2,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        68306,
+        69291,
+        69199,
+        69288,
+        61516,
+        61631,
+        61629,
+        61688
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.3525390625,
+        33.83349609375,
+        33.78857421875,
+        33.83203125,
+        30.037109375,
+        30.09326171875,
+        30.09228515625,
+        30.12109375
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 1,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        33300,
+        33718,
+        33820,
+        33828,
+        33461,
+        33875,
+        33921,
+        33929
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.51953125,
+        32.927734375,
+        33.02734375,
+        33.03515625,
+        32.6767578125,
+        33.0810546875,
+        33.1259765625,
+        33.1337890625
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 8,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        275062,
+        276076,
+        276369,
+        276408,
+        275781,
+        276235,
+        276287,
+        276326
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.576904296875,
+        33.70068359375,
+        33.7364501953125,
+        33.7412109375,
+        33.6646728515625,
+        33.7200927734375,
+        33.7264404296875,
+        33.731201171875
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 4,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        133993,
+        135064,
+        135082,
+        135024,
+        134634,
+        134973,
+        135076,
+        135018
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.713134765625,
+        32.974609375,
+        32.97900390625,
+        32.96484375,
+        32.86962890625,
+        32.952392578125,
+        32.9775390625,
+        32.96337890625
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 2,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        68691,
+        69316,
+        69281,
+        69305,
+        61526,
+        61626,
+        61681,
+        61705
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.54052734375,
+        33.845703125,
+        33.82861328125,
+        33.84033203125,
+        30.0419921875,
+        30.0908203125,
+        30.11767578125,
+        30.12939453125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 1,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        33300,
+        33718,
+        33820,
+        33828,
+        33461,
+        33875,
+        33921,
+        33929
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.51953125,
+        32.927734375,
+        33.02734375,
+        33.03515625,
+        32.6767578125,
+        33.0810546875,
+        33.1259765625,
+        33.1337890625
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 1,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        33302,
+        33720,
+        33822,
+        33830,
+        33463,
+        33877,
+        33923,
+        33931
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.521484375,
+        32.9296875,
+        33.029296875,
+        33.037109375,
+        32.6787109375,
+        33.0830078125,
+        33.1279296875,
+        33.1357421875
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 2,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        68465,
+        69231,
+        69298,
+        69307,
+        61525,
+        61631,
+        61638,
+        61662
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.43017578125,
+        33.80419921875,
+        33.8369140625,
+        33.84130859375,
+        30.04150390625,
+        30.09326171875,
+        30.0966796875,
+        30.1083984375
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 3,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        101307,
+        101785,
+        101754,
+        101834,
+        94680,
+        94784,
+        94855,
+        94792
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.9775390625,
+        33.133138020833336,
+        33.123046875,
+        33.149088541666664,
+        30.8203125,
+        30.854166666666668,
+        30.877278645833332,
+        30.856770833333332
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 4,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        134286,
+        134882,
+        135037,
+        135093,
+        134739,
+        135007,
+        135031,
+        135087
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.78466796875,
+        32.93017578125,
+        32.968017578125,
+        32.981689453125,
+        32.895263671875,
+        32.960693359375,
+        32.966552734375,
+        32.980224609375
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 8,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        274845,
+        276327,
+        276379,
+        276386,
+        275723,
+        276256,
+        276308,
+        276304
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.5504150390625,
+        33.7313232421875,
+        33.7376708984375,
+        33.738525390625,
+        33.6575927734375,
+        33.72265625,
+        33.72900390625,
+        33.728515625
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 1,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        33305,
+        33775,
+        33861,
+        33834,
+        33553,
+        33903,
+        33933,
+        33935
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.5244140625,
+        32.9833984375,
+        33.0673828125,
+        33.041015625,
+        32.7666015625,
+        33.1083984375,
+        33.1376953125,
+        33.1396484375
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 2,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        68715,
+        69281,
+        69207,
+        69326,
+        61520,
+        61621,
+        61637,
+        61681
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.55224609375,
+        33.82861328125,
+        33.79248046875,
+        33.8505859375,
+        30.0390625,
+        30.08837890625,
+        30.09619140625,
+        30.11767578125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 4,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        134042,
+        135010,
+        135050,
+        135074,
+        134653,
+        134986,
+        135044,
+        135068
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.72509765625,
+        32.96142578125,
+        32.97119140625,
+        32.97705078125,
+        32.874267578125,
+        32.95556640625,
+        32.9697265625,
+        32.9755859375
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 8,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        275549,
+        276319,
+        276412,
+        276389,
+        275961,
+        276237,
+        276330,
+        276307
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.6363525390625,
+        33.7303466796875,
+        33.74169921875,
+        33.7388916015625,
+        33.6866455078125,
+        33.7203369140625,
+        33.731689453125,
+        33.7288818359375
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 8,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        274685,
+        276362,
+        276398,
+        276377,
+        275619,
+        276280,
+        276319,
+        276294
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.5308837890625,
+        33.735595703125,
+        33.739990234375,
+        33.7374267578125,
+        33.6448974609375,
+        33.7255859375,
+        33.7303466796875,
+        33.727294921875
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 4,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        133557,
+        135086,
+        135001,
+        135073,
+        134492,
+        134995,
+        135089,
+        135067
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.606689453125,
+        32.97998046875,
+        32.959228515625,
+        32.976806640625,
+        32.8349609375,
+        32.957763671875,
+        32.980712890625,
+        32.975341796875
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 3,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        101309,
+        101679,
+        101796,
+        101828,
+        94658,
+        94761,
+        94795,
+        94789
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.978190104166664,
+        33.0986328125,
+        33.13671875,
+        33.147135416666664,
+        30.813151041666668,
+        30.8466796875,
+        30.857747395833332,
+        30.855794270833332
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 2,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        68329,
+        69264,
+        69287,
+        69327,
+        61494,
+        61604,
+        61627,
+        61667
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.36376953125,
+        33.8203125,
+        33.83154296875,
+        33.85107421875,
+        30.0263671875,
+        30.080078125,
+        30.09130859375,
+        30.11083984375
+      ]
+    },
+    {
+      "dtype": "f16",
+      "D": 1,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        33299,
+        33774,
+        33860,
+        33833,
+        33518,
+        33902,
+        33932,
+        33934
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.5185546875,
+        32.982421875,
+        33.06640625,
+        33.0400390625,
+        32.732421875,
+        33.107421875,
+        33.13671875,
+        33.138671875
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 8,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        275544,
+        276398,
+        276306,
+        276337,
+        276013,
+        276316,
+        276407,
+        276436
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.6357421875,
+        33.739990234375,
+        33.728759765625,
+        33.7325439453125,
+        33.6929931640625,
+        33.72998046875,
+        33.7410888671875,
+        33.74462890625
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 4,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        134639,
+        134898,
+        135056,
+        135075,
+        134850,
+        134986,
+        134965,
+        135069
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.870849609375,
+        32.93408203125,
+        32.97265625,
+        32.977294921875,
+        32.92236328125,
+        32.95556640625,
+        32.950439453125,
+        32.975830078125
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 2,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        68476,
+        69255,
+        69274,
+        69315,
+        61506,
+        61595,
+        61614,
+        61655
+      ],
+      "cycles_per_hmma_per_warp": [
+        33.435546875,
+        33.81591796875,
+        33.8251953125,
+        33.84521484375,
+        30.0322265625,
+        30.07568359375,
+        30.0849609375,
+        30.10498046875
+      ]
+    },
+    {
+      "dtype": "bf16",
+      "D": 1,
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        33299,
+        33787,
+        33873,
+        33846,
+        33663,
+        33915,
+        33945,
+        33947
+      ],
+      "cycles_per_hmma_per_warp": [
+        32.5185546875,
+        32.9951171875,
+        33.0791015625,
+        33.052734375,
+        32.8740234375,
+        33.1201171875,
+        33.1494140625,
+        33.1513671875
+      ]
+    }
+  ],
+  "feed_rows": [
+    {
+      "feed_mode": 3,
+      "feed_name": "ldmatrix_x4_64B_bankconf",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        524248,
+        524355,
+        524506,
+        524610
+      ],
+      "cycles_per_hmma_per_warp": [
+        63.9951171875,
+        64.0081787109375,
+        64.026611328125,
+        64.039306640625
+      ]
+    },
+    {
+      "feed_mode": 2,
+      "feed_name": "ldmatrix_x4_80B",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        201849,
+        201873,
+        201852,
+        201872
+      ],
+      "cycles_per_hmma_per_warp": [
+        24.6397705078125,
+        24.6427001953125,
+        24.64013671875,
+        24.642578125
+      ]
+    },
+    {
+      "feed_mode": 1,
+      "feed_name": "quad_native_lds128",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        214092,
+        214097,
+        214117,
+        214110
+      ],
+      "cycles_per_hmma_per_warp": [
+        26.13427734375,
+        26.1348876953125,
+        26.1373291015625,
+        26.136474609375
+      ]
+    },
+    {
+      "feed_mode": 0,
+      "feed_name": "row_lds128_80B",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        282923,
+        282920,
+        283048,
+        283048
+      ],
+      "cycles_per_hmma_per_warp": [
+        34.5364990234375,
+        34.5361328125,
+        34.5517578125,
+        34.5517578125
+      ]
+    },
+    {
+      "feed_mode": 0,
+      "feed_name": "row_lds128_80B",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        283048,
+        282920,
+        282923,
+        283048
+      ],
+      "cycles_per_hmma_per_warp": [
+        34.5517578125,
+        34.5361328125,
+        34.5364990234375,
+        34.5517578125
+      ]
+    },
+    {
+      "feed_mode": 1,
+      "feed_name": "quad_native_lds128",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        214097,
+        214092,
+        214116,
+        214110
+      ],
+      "cycles_per_hmma_per_warp": [
+        26.1348876953125,
+        26.13427734375,
+        26.13720703125,
+        26.136474609375
+      ]
+    },
+    {
+      "feed_mode": 2,
+      "feed_name": "ldmatrix_x4_80B",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        201873,
+        201849,
+        201852,
+        201872
+      ],
+      "cycles_per_hmma_per_warp": [
+        24.6427001953125,
+        24.6397705078125,
+        24.64013671875,
+        24.642578125
+      ]
+    },
+    {
+      "feed_mode": 3,
+      "feed_name": "ldmatrix_x4_64B_bankconf",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        524355,
+        524248,
+        524505,
+        524610
+      ],
+      "cycles_per_hmma_per_warp": [
+        64.0081787109375,
+        63.9951171875,
+        64.0264892578125,
+        64.039306640625
+      ]
+    },
+    {
+      "feed_mode": 3,
+      "feed_name": "ldmatrix_x4_64B_bankconf",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        524355,
+        524248,
+        524506,
+        524610
+      ],
+      "cycles_per_hmma_per_warp": [
+        64.0081787109375,
+        63.9951171875,
+        64.026611328125,
+        64.039306640625
+      ]
+    },
+    {
+      "feed_mode": 2,
+      "feed_name": "ldmatrix_x4_80B",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        201849,
+        201852,
+        201873,
+        201872
+      ],
+      "cycles_per_hmma_per_warp": [
+        24.6397705078125,
+        24.64013671875,
+        24.6427001953125,
+        24.642578125
+      ]
+    },
+    {
+      "feed_mode": 1,
+      "feed_name": "quad_native_lds128",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        214092,
+        214097,
+        214117,
+        214110
+      ],
+      "cycles_per_hmma_per_warp": [
+        26.13427734375,
+        26.1348876953125,
+        26.1373291015625,
+        26.136474609375
+      ]
+    },
+    {
+      "feed_mode": 0,
+      "feed_name": "row_lds128_80B",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        282923,
+        282920,
+        283047,
+        283048
+      ],
+      "cycles_per_hmma_per_warp": [
+        34.5364990234375,
+        34.5361328125,
+        34.5516357421875,
+        34.5517578125
+      ]
+    },
+    {
+      "feed_mode": 0,
+      "feed_name": "row_lds128_80B",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        282920,
+        282923,
+        283048,
+        283048
+      ],
+      "cycles_per_hmma_per_warp": [
+        34.5361328125,
+        34.5364990234375,
+        34.5517578125,
+        34.5517578125
+      ]
+    },
+    {
+      "feed_mode": 1,
+      "feed_name": "quad_native_lds128",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        214092,
+        214097,
+        214117,
+        214110
+      ],
+      "cycles_per_hmma_per_warp": [
+        26.13427734375,
+        26.1348876953125,
+        26.1373291015625,
+        26.136474609375
+      ]
+    },
+    {
+      "feed_mode": 2,
+      "feed_name": "ldmatrix_x4_80B",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        201849,
+        201873,
+        201852,
+        201872
+      ],
+      "cycles_per_hmma_per_warp": [
+        24.6397705078125,
+        24.6427001953125,
+        24.64013671875,
+        24.642578125
+      ]
+    },
+    {
+      "feed_mode": 3,
+      "feed_name": "ldmatrix_x4_64B_bankconf",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        524248,
+        524355,
+        524506,
+        524610
+      ],
+      "cycles_per_hmma_per_warp": [
+        63.9951171875,
+        64.0081787109375,
+        64.026611328125,
+        64.039306640625
+      ]
+    },
+    {
+      "feed_mode": 3,
+      "feed_name": "ldmatrix_x4_64B_bankconf",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        524355,
+        524248,
+        524506,
+        524610
+      ],
+      "cycles_per_hmma_per_warp": [
+        64.0081787109375,
+        63.9951171875,
+        64.026611328125,
+        64.039306640625
+      ]
+    },
+    {
+      "feed_mode": 2,
+      "feed_name": "ldmatrix_x4_80B",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        201873,
+        201849,
+        201852,
+        201872
+      ],
+      "cycles_per_hmma_per_warp": [
+        24.6427001953125,
+        24.6397705078125,
+        24.64013671875,
+        24.642578125
+      ]
+    },
+    {
+      "feed_mode": 1,
+      "feed_name": "quad_native_lds128",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        214097,
+        214092,
+        214117,
+        214110
+      ],
+      "cycles_per_hmma_per_warp": [
+        26.1348876953125,
+        26.13427734375,
+        26.1373291015625,
+        26.136474609375
+      ]
+    },
+    {
+      "feed_mode": 0,
+      "feed_name": "row_lds128_80B",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        282923,
+        282920,
+        283048,
+        283048
+      ],
+      "cycles_per_hmma_per_warp": [
+        34.5364990234375,
+        34.5361328125,
+        34.5517578125,
+        34.5517578125
+      ]
+    },
+    {
+      "feed_mode": 0,
+      "feed_name": "row_lds128_80B",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        282923,
+        282920,
+        283048,
+        283048
+      ],
+      "cycles_per_hmma_per_warp": [
+        34.5364990234375,
+        34.5361328125,
+        34.5517578125,
+        34.5517578125
+      ]
+    },
+    {
+      "feed_mode": 1,
+      "feed_name": "quad_native_lds128",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        214092,
+        214097,
+        214117,
+        214110
+      ],
+      "cycles_per_hmma_per_warp": [
+        26.13427734375,
+        26.1348876953125,
+        26.1373291015625,
+        26.136474609375
+      ]
+    },
+    {
+      "feed_mode": 2,
+      "feed_name": "ldmatrix_x4_80B",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        201849,
+        201852,
+        201873,
+        201872
+      ],
+      "cycles_per_hmma_per_warp": [
+        24.6397705078125,
+        24.64013671875,
+        24.6427001953125,
+        24.642578125
+      ]
+    },
+    {
+      "feed_mode": 3,
+      "feed_name": "ldmatrix_x4_64B_bankconf",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        524248,
+        524355,
+        524506,
+        524610
+      ],
+      "cycles_per_hmma_per_warp": [
+        63.9951171875,
+        64.0081787109375,
+        64.026611328125,
+        64.039306640625
+      ]
+    },
+    {
+      "feed_mode": 3,
+      "feed_name": "ldmatrix_x4_64B_bankconf",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        524355,
+        524248,
+        524506,
+        524610
+      ],
+      "cycles_per_hmma_per_warp": [
+        64.0081787109375,
+        63.9951171875,
+        64.026611328125,
+        64.039306640625
+      ]
+    },
+    {
+      "feed_mode": 2,
+      "feed_name": "ldmatrix_x4_80B",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        201873,
+        201849,
+        201852,
+        201872
+      ],
+      "cycles_per_hmma_per_warp": [
+        24.6427001953125,
+        24.6397705078125,
+        24.64013671875,
+        24.642578125
+      ]
+    },
+    {
+      "feed_mode": 1,
+      "feed_name": "quad_native_lds128",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        214092,
+        214097,
+        214117,
+        214110
+      ],
+      "cycles_per_hmma_per_warp": [
+        26.13427734375,
+        26.1348876953125,
+        26.1373291015625,
+        26.136474609375
+      ]
+    },
+    {
+      "feed_mode": 0,
+      "feed_name": "row_lds128_80B",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        282920,
+        282923,
+        283048,
+        283048
+      ],
+      "cycles_per_hmma_per_warp": [
+        34.5361328125,
+        34.5364990234375,
+        34.5517578125,
+        34.5517578125
+      ]
+    },
+    {
+      "feed_mode": 3,
+      "feed_name": "ldmatrix_x4_64B_bankconf",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        1017988,
+        1018086,
+        1049074,
+        1049305,
+        1017764,
+        1017892,
+        1049199,
+        1049393
+      ],
+      "cycles_per_hmma_per_warp": [
+        124.26611328125,
+        124.278076171875,
+        128.060791015625,
+        128.0889892578125,
+        124.23876953125,
+        124.25439453125,
+        128.0760498046875,
+        128.0997314453125
+      ]
+    },
+    {
+      "feed_mode": 2,
+      "feed_name": "ldmatrix_x4_80B",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        310854,
+        310496,
+        310645,
+        310725,
+        310775,
+        310436,
+        310585,
+        310665
+      ],
+      "cycles_per_hmma_per_warp": [
+        37.946044921875,
+        37.90234375,
+        37.9205322265625,
+        37.9302978515625,
+        37.9364013671875,
+        37.89501953125,
+        37.9132080078125,
+        37.9229736328125
+      ]
+    },
+    {
+      "feed_mode": 1,
+      "feed_name": "quad_native_lds128",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        294819,
+        294669,
+        294856,
+        294621,
+        294748,
+        294617,
+        294777,
+        294673
+      ],
+      "cycles_per_hmma_per_warp": [
+        35.9886474609375,
+        35.9703369140625,
+        35.9931640625,
+        35.9644775390625,
+        35.97998046875,
+        35.9639892578125,
+        35.9835205078125,
+        35.9708251953125
+      ]
+    },
+    {
+      "feed_mode": 0,
+      "feed_name": "row_lds128_80B",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        531528,
+        532102,
+        528258,
+        530190,
+        531580,
+        532154,
+        528206,
+        530242
+      ],
+      "cycles_per_hmma_per_warp": [
+        64.8837890625,
+        64.953857421875,
+        64.484619140625,
+        64.720458984375,
+        64.89013671875,
+        64.960205078125,
+        64.478271484375,
+        64.726806640625
+      ]
+    },
+    {
+      "feed_mode": 0,
+      "feed_name": "row_lds128_80B",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        531982,
+        528419,
+        530784,
+        531452,
+        532034,
+        528359,
+        530891,
+        531504
+      ],
+      "cycles_per_hmma_per_warp": [
+        64.939208984375,
+        64.5042724609375,
+        64.79296875,
+        64.87451171875,
+        64.945556640625,
+        64.4969482421875,
+        64.8060302734375,
+        64.880859375
+      ]
+    },
+    {
+      "feed_mode": 1,
+      "feed_name": "quad_native_lds128",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        301139,
+        301281,
+        301098,
+        301234,
+        301068,
+        301228,
+        301027,
+        301163
+      ],
+      "cycles_per_hmma_per_warp": [
+        36.7601318359375,
+        36.7774658203125,
+        36.755126953125,
+        36.771728515625,
+        36.75146484375,
+        36.77099609375,
+        36.7464599609375,
+        36.7630615234375
+      ]
+    },
+    {
+      "feed_mode": 2,
+      "feed_name": "ldmatrix_x4_80B",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        311992,
+        312084,
+        312156,
+        312244,
+        311938,
+        312030,
+        312096,
+        312184
+      ],
+      "cycles_per_hmma_per_warp": [
+        38.0849609375,
+        38.09619140625,
+        38.10498046875,
+        38.11572265625,
+        38.078369140625,
+        38.089599609375,
+        38.09765625,
+        38.1083984375
+      ]
+    },
+    {
+      "feed_mode": 3,
+      "feed_name": "ldmatrix_x4_64B_bankconf",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        1018083,
+        1017892,
+        1049327,
+        1049096,
+        1017892,
+        1017636,
+        1049415,
+        1049221
+      ],
+      "cycles_per_hmma_per_warp": [
+        124.2777099609375,
+        124.25439453125,
+        128.0916748046875,
+        128.0634765625,
+        124.25439453125,
+        124.22314453125,
+        128.1024169921875,
+        128.0787353515625
+      ]
+    },
+    {
+      "feed_mode": 3,
+      "feed_name": "ldmatrix_x4_64B_bankconf",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        1048548,
+        1048710,
+        1048324,
+        1048487,
+        1048678,
+        1048798,
+        1048513,
+        1048646
+      ],
+      "cycles_per_hmma_per_warp": [
+        127.99658203125,
+        128.016357421875,
+        127.96923828125,
+        127.9891357421875,
+        128.012451171875,
+        128.027099609375,
+        127.9923095703125,
+        128.008544921875
+      ]
+    },
+    {
+      "feed_mode": 2,
+      "feed_name": "ldmatrix_x4_80B",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        305898,
+        305990,
+        306135,
+        305949,
+        305838,
+        305930,
+        306075,
+        306022
+      ],
+      "cycles_per_hmma_per_warp": [
+        37.341064453125,
+        37.352294921875,
+        37.3699951171875,
+        37.3472900390625,
+        37.333740234375,
+        37.344970703125,
+        37.3626708984375,
+        37.356201171875
+      ]
+    },
+    {
+      "feed_mode": 1,
+      "feed_name": "quad_native_lds128",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        300748,
+        301264,
+        301168,
+        301101,
+        300669,
+        301185,
+        301108,
+        301004
+      ],
+      "cycles_per_hmma_per_warp": [
+        36.71240234375,
+        36.775390625,
+        36.763671875,
+        36.7554931640625,
+        36.7027587890625,
+        36.7657470703125,
+        36.75634765625,
+        36.74365234375
+      ]
+    },
+    {
+      "feed_mode": 0,
+      "feed_name": "row_lds128_80B",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        532755,
+        530917,
+        530320,
+        530183,
+        532519,
+        530865,
+        530213,
+        530131
+      ],
+      "cycles_per_hmma_per_warp": [
+        65.0335693359375,
+        64.8092041015625,
+        64.736328125,
+        64.7196044921875,
+        65.0047607421875,
+        64.8028564453125,
+        64.7232666015625,
+        64.7132568359375
+      ]
+    },
+    {
+      "feed_mode": 0,
+      "feed_name": "row_lds128_80B",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        530719,
+        532145,
+        530976,
+        528651,
+        530771,
+        531901,
+        531028,
+        528555
+      ],
+      "cycles_per_hmma_per_warp": [
+        64.7850341796875,
+        64.9591064453125,
+        64.81640625,
+        64.5325927734375,
+        64.7913818359375,
+        64.9293212890625,
+        64.82275390625,
+        64.5208740234375
+      ]
+    },
+    {
+      "feed_mode": 1,
+      "feed_name": "quad_native_lds128",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        307420,
+        307816,
+        307846,
+        307685,
+        307368,
+        307745,
+        307775,
+        307633
+      ],
+      "cycles_per_hmma_per_warp": [
+        37.52685546875,
+        37.5751953125,
+        37.578857421875,
+        37.5592041015625,
+        37.5205078125,
+        37.5665283203125,
+        37.5701904296875,
+        37.5528564453125
+      ]
+    },
+    {
+      "feed_mode": 2,
+      "feed_name": "ldmatrix_x4_80B",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        307427,
+        307477,
+        307498,
+        307567,
+        307373,
+        307423,
+        307571,
+        307621
+      ],
+      "cycles_per_hmma_per_warp": [
+        37.5277099609375,
+        37.5338134765625,
+        37.536376953125,
+        37.5447998046875,
+        37.5211181640625,
+        37.5272216796875,
+        37.5452880859375,
+        37.5513916015625
+      ]
+    },
+    {
+      "feed_mode": 3,
+      "feed_name": "ldmatrix_x4_64B_bankconf",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        1017892,
+        1017955,
+        1049898,
+        1049754,
+        1017636,
+        1017703,
+        1050043,
+        1049960
+      ],
+      "cycles_per_hmma_per_warp": [
+        124.25439453125,
+        124.2620849609375,
+        128.161376953125,
+        128.143798828125,
+        124.22314453125,
+        124.2313232421875,
+        128.1790771484375,
+        128.1689453125
+      ]
+    },
+    {
+      "feed_mode": 3,
+      "feed_name": "ldmatrix_x4_64B_bankconf",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        1017988,
+        1018086,
+        1049074,
+        1049305,
+        1017764,
+        1017892,
+        1049199,
+        1049393
+      ],
+      "cycles_per_hmma_per_warp": [
+        124.26611328125,
+        124.278076171875,
+        128.060791015625,
+        128.0889892578125,
+        124.23876953125,
+        124.25439453125,
+        128.0760498046875,
+        128.0997314453125
+      ]
+    },
+    {
+      "feed_mode": 2,
+      "feed_name": "ldmatrix_x4_80B",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        305990,
+        305898,
+        306135,
+        305949,
+        305930,
+        305838,
+        306075,
+        306022
+      ],
+      "cycles_per_hmma_per_warp": [
+        37.352294921875,
+        37.341064453125,
+        37.3699951171875,
+        37.3472900390625,
+        37.344970703125,
+        37.333740234375,
+        37.3626708984375,
+        37.356201171875
+      ]
+    },
+    {
+      "feed_mode": 1,
+      "feed_name": "quad_native_lds128",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        301321,
+        301753,
+        301622,
+        301512,
+        301261,
+        301674,
+        301562,
+        301452
+      ],
+      "cycles_per_hmma_per_warp": [
+        36.7823486328125,
+        36.8350830078125,
+        36.819091796875,
+        36.8056640625,
+        36.7750244140625,
+        36.825439453125,
+        36.811767578125,
+        36.79833984375
+      ]
+    },
+    {
+      "feed_mode": 0,
+      "feed_name": "row_lds128_80B",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        532755,
+        530917,
+        530320,
+        530183,
+        532519,
+        530865,
+        530213,
+        530131
+      ],
+      "cycles_per_hmma_per_warp": [
+        65.0335693359375,
+        64.8092041015625,
+        64.736328125,
+        64.7196044921875,
+        65.0047607421875,
+        64.8028564453125,
+        64.7232666015625,
+        64.7132568359375
+      ]
+    },
+    {
+      "feed_mode": 0,
+      "feed_name": "row_lds128_80B",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        531175,
+        532086,
+        529661,
+        529228,
+        531411,
+        532026,
+        529601,
+        529148
+      ],
+      "cycles_per_hmma_per_warp": [
+        64.8406982421875,
+        64.951904296875,
+        64.6558837890625,
+        64.60302734375,
+        64.8695068359375,
+        64.944580078125,
+        64.6485595703125,
+        64.59326171875
+      ]
+    },
+    {
+      "feed_mode": 1,
+      "feed_name": "quad_native_lds128",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        301598,
+        301697,
+        301739,
+        301550,
+        301527,
+        301645,
+        301687,
+        301498
+      ],
+      "cycles_per_hmma_per_warp": [
+        36.816162109375,
+        36.8282470703125,
+        36.8333740234375,
+        36.810302734375,
+        36.8074951171875,
+        36.8218994140625,
+        36.8270263671875,
+        36.803955078125
+      ]
+    },
+    {
+      "feed_mode": 2,
+      "feed_name": "ldmatrix_x4_80B",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        307030,
+        306316,
+        307117,
+        307191,
+        306934,
+        306389,
+        307038,
+        307112
+      ],
+      "cycles_per_hmma_per_warp": [
+        37.479248046875,
+        37.39208984375,
+        37.4898681640625,
+        37.4989013671875,
+        37.467529296875,
+        37.4010009765625,
+        37.480224609375,
+        37.4892578125
+      ]
+    },
+    {
+      "feed_mode": 3,
+      "feed_name": "ldmatrix_x4_64B_bankconf",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        1048647,
+        1048391,
+        1048644,
+        1048388,
+        1048747,
+        1048580,
+        1048744,
+        1048577
+      ],
+      "cycles_per_hmma_per_warp": [
+        128.0086669921875,
+        127.9774169921875,
+        128.00830078125,
+        127.97705078125,
+        128.0208740234375,
+        128.00048828125,
+        128.0205078125,
+        128.0001220703125
+      ]
+    },
+    {
+      "feed_mode": 3,
+      "feed_name": "ldmatrix_x4_64B_bankconf",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        1048647,
+        1048388,
+        1048391,
+        1048644,
+        1048747,
+        1048577,
+        1048580,
+        1048744
+      ],
+      "cycles_per_hmma_per_warp": [
+        128.0086669921875,
+        127.97705078125,
+        127.9774169921875,
+        128.00830078125,
+        128.0208740234375,
+        128.0001220703125,
+        128.00048828125,
+        128.0205078125
+      ]
+    },
+    {
+      "feed_mode": 2,
+      "feed_name": "ldmatrix_x4_80B",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        309402,
+        309226,
+        308790,
+        309579,
+        309323,
+        309147,
+        308730,
+        309500
+      ],
+      "cycles_per_hmma_per_warp": [
+        37.768798828125,
+        37.747314453125,
+        37.694091796875,
+        37.7904052734375,
+        37.7591552734375,
+        37.7376708984375,
+        37.686767578125,
+        37.78076171875
+      ]
+    },
+    {
+      "feed_mode": 1,
+      "feed_name": "quad_native_lds128",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        308446,
+        308195,
+        308304,
+        308342,
+        308394,
+        308135,
+        308244,
+        308282
+      ],
+      "cycles_per_hmma_per_warp": [
+        37.652099609375,
+        37.6214599609375,
+        37.634765625,
+        37.639404296875,
+        37.645751953125,
+        37.6141357421875,
+        37.62744140625,
+        37.632080078125
+      ]
+    },
+    {
+      "feed_mode": 0,
+      "feed_name": "row_lds128_80B",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "nrep": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        531676,
+        532892,
+        531626,
+        530966,
+        531708,
+        532944,
+        531347,
+        530610
+      ],
+      "cycles_per_hmma_per_warp": [
+        64.90185546875,
+        65.05029296875,
+        64.895751953125,
+        64.815185546875,
+        64.90576171875,
+        65.056640625,
+        64.8616943359375,
+        64.771728515625
+      ]
+    }
+  ]
+}

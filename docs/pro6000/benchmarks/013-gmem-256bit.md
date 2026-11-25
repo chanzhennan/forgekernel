@@ -2,7 +2,7 @@
 
 ## 结论
 对标原 [`hw_kb/cuda/sm100/gmem_256bit_ldg_stg.md`](../../../hw_kb/cuda/sm100/gmem_256bit_ldg_stg.md)，在 PRO6000 (`sm_120`) 上实测通过：
-1. **指令可用性与 SASS 下降（Lowering）完全原生支持**：在 `-arch=sm_120` 下，PTX `ld.global.nc.v8.b32` / `st.global.v8.b32`、带 cache hint 的 `.L1::no_allocate` / `.L1::evict_first`、C++ `alignas(32)` 结构体以及 CUDA 13 `ulonglong4_32a` **全部原生生成单条 256-bit 指令（`LDG.E.*.256` / `STG.E.*.256`）**，未被拆为 2 条 `.128`；主路径静态指令数从 `2×128-bit` 对照版的 48 条降至 40 条，且全部 6 个 kernel 均 `0 LDL/STL` spill。
+1. **指令可用性与 SASS 下降（Lowering）完全原生支持**：在 `-arch=sm_120` 下，PTX `ld.global.nc.v8.b32` / `st.global.v8.b32`、带 cache hint 的 `.L1::no_allocate` / `.L1::evict_first`、C++ `alignas(32)` 结构体以及 CUDA 13 `ulonglong4_32a` **全部原生生成单条 256-bit 指令（`LDG.E.*.256` / `STG.E.*.256`）**，未被拆为 2 条 `.128`；全函数静态指令数（含尾部/NOP，并非仅主路径）从 `2×128-bit` 对照版的 48 条降至 40 条，且全部 6 个 kernel 均 `0 LDL/STL` spill。
 2. **正确性与 32B 对齐边界**：114 组 32B 对齐固定样本（19 种尺寸 × 6 种模式）+ 28 组非 32B 对齐偏移测试（共 206,371 个元素）全部 PASS，`max_diff=0.0`，前后 32B guard 完好；直接 256-bit 模式对非 32B 对齐指针显式报错拒绝，受保护模式（`copy_guarded_256_k`）在 16B 对齐时回退 `.128`、其余偏移回退标量。
 3. **同线程归属（32B/thread）下的原口径配对性能（`measure_paired`）**：
    - **16 MiB/tensor（48 MiB 总显存 < 128 MB L2 热缓存）**：`2×128-bit` 对照 device 中位数 `10.278 ~ 10.289 μs` → 256-bit `8.209 ~ 8.210 μs`，同窗口加速比 **`1.252x ~ 1.253x`**（两侧 `host_bound_ratio` `0.20 ~ 0.27 < 0.5`）。
@@ -27,7 +27,7 @@
 - 原 `parse_probe_verdict(..., audit=True)` 审计通过：`passed=True, max_diff=0.0`。
 
 ## 原 `timing.py` 配对性能对照（`measure_paired` / `paired_performance`）
-使用未修改的原 `timing.py`（4 秒 burn-in + ABBA 镜像顺序，每尺寸 × 每候选重复 3 次独立 paired 测量）。对照基线（`ref`）与候选（`kernel`）具有**完全相同的线程元素归属（每线程连续 32 B，相同的 grid/block 尺寸）**，唯一差异是每线程发出 2 条 128-bit 指令还是 1 条 256-bit 指令：
+使用未修改的原 `timing.py`（4 秒 burn-in + ABBA 镜像顺序，每尺寸 × 每候选重复 3 次独立 paired 测量）。对照基线（`ref`）与候选（`kernel`）具有**完全相同的线程元素归属（每线程连续 32 B，相同的 grid/block 尺寸）**，主要差异是每线程发出 2 条 128-bit 指令还是 1 条 256-bit 指令；但还包含`.nc`/NA/EF缓存语义和地址/控制指令变化，不能当作仅改变宽度的单一因果实验：
 
 | 规模 (`n` floats) | 候选 vs 基线 (`2x128_uint4`) | 基线 e2e (μs) | 候选 e2e (μs) | 基线 device 中位数 [min, max] (μs) | 候选 device 中位数 [min, max] (μs) | `vs_ref_device` 中位数 [min, max] | `host_bound_ratio` (ref / cand) |
 |---|---|---|---|---|---|---|---|
@@ -49,4 +49,4 @@ CUDA_VISIBLE_DEVICES=0 MAX_JOBS=1 FK_KERNEL_BUILD_DIR="$R/build" python -u "$R/r
 - [执行日志](../../../probes/pro6000/logs-013/execution.log)、[完整配对计时与正确性 JSON](../../../probes/pro6000/logs-013/results.json)。
 - [SASS 反汇编](../../../probes/pro6000/logs-013/sass.log)、[原工具 SASS 统计 JSON](../../../probes/pro6000/logs-013/sass-counts.json)、[原 parser 审计](../../../probes/pro6000/logs-013/parser-audit.log)。
 - [产物 manifest](../../../probes/pro6000/logs-013/artifact.json)、[本地哈希](../../../probes/pro6000/logs-013/local-hashes.json)、[前置环境](../../../probes/pro6000/logs-013/environment-before.log)、[后置环境与远端哈希](../../../probes/pro6000/logs-013/environment-after.log)。
-- 边界声明：本项证明在相同每线程 32B 连续归属与 32B 对齐前提下，SM120 原生 `.256` 访存指令的生成与同窗口配对收益；若算子需重排线程归属才能凑齐 32B，仍需在具体算子中同任务实测。本轮新增源码未跑 sanitizer，暂未写入正式 KB，待主代理审核后入库。
+- 边界声明：本项证明在相同每线程 32B 连续归属与 32B 对齐前提下，SM120 原生 `.256` 访存指令的生成与同窗口配对收益；若算子需重排线程归属才能凑齐 32B，仍需在具体算子中同任务实测。本轮新增源码未跑 sanitizer；已审核收录[SM120条目](../../../hw_kb/cuda/sm120/gmem_256bit_ldg_stg.md)，独立CPU-only原loader/lint复验exit0。56MiB单call读写112MiB仍可能命中缓存，总分配168MiB不证明DRAM-only；无flush/轮换缓存实验。详见[接入记录](../kb-integration.md)。

@@ -1,0 +1,36 @@
+[[BEGIN]]compile
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]isa_matrix snippet=elect_sync arch=sm_120 exit=0 sass_count=48
+[[N]]isa_matrix snippet=elect_sync arch=sm_120a exit=0 sass_count=48
+[[N]]isa_matrix snippet=mbarrier_cta arch=sm_120 exit=0 sass_count=96
+[[N]]isa_matrix snippet=mbarrier_cta arch=sm_120a exit=0 sass_count=96
+[[N]]isa_matrix snippet=cp_async_bulk_shared_cluster arch=sm_120 exit=0 sass_count=128
+[[N]]isa_matrix snippet=cp_async_bulk_shared_cluster arch=sm_120a exit=0 sass_count=128
+[[N]]isa_matrix snippet=cp_async_bulk_shared_cta arch=sm_120 exit=0 sass_count=96
+[[N]]isa_matrix snippet=cp_async_bulk_shared_cta arch=sm_120a exit=0 sass_count=96
+[[N]]isa_matrix snippet=clusterlaunchcontrol_try_cancel arch=sm_120 exit=0 sass_count=64
+[[N]]isa_matrix snippet=clusterlaunchcontrol_try_cancel arch=sm_120a exit=0 sass_count=64
+[[N]]isa_matrix snippet=tcgen05_alloc arch=sm_120 exit=255 sass_count=0
+[[N]]isa_matrix snippet=tcgen05_alloc arch=sm_120a exit=255 sass_count=0
+[[N]]isa_matrix snippet=tcgen05_mma arch=sm_120 exit=255 sass_count=0
+[[N]]isa_matrix snippet=tcgen05_mma arch=sm_120a exit=255 sass_count=0
+[[N]]compile=PASS {"module": "fk_kernel_4973dc84d839", "binary": "/ssd1/zhennanc/pro6000-validation-015-20261125T115800Z/build/fk_kernel_4973dc84d839/fk_kernel_4973dc84d839.so", "binary_sha256": "bfd26f5308dc973af63a249dd9cff134f858c9f8fb613891ff3d4a7dffcc6bc6", "source_sha256": "8431a9f2997c39a6a6fdcd6dc8230afccf88b7199184dc1a6125f43da4c913d1"}
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]elect_contracts R0=[32, 32, 32, 32] R1=[1, 1, 1, 1] R2=[1, 0, 0, 0] parity=[1, 0, 1, 0] R4=[1, 1, 1, 1] leaders=[0, 0, 0, 0] pub_ok=True
+[[N]]bulk_gather cases=12 elements=92160 max_diff=0.0
+[[N]]elect_timing {"mode": 0, "name": "elect_sync", "iters": 1024, "launches": 20, "median_cycles_per_iter": 47.654296875, "min_cycles_per_iter": 47.654296875, "max_cycles_per_iter": 47.654296875}
+[[N]]elect_timing {"mode": 1, "name": "lane0_branch", "iters": 1024, "launches": 20, "median_cycles_per_iter": 45.15234375, "min_cycles_per_iter": 45.15234375, "max_cycles_per_iter": 45.15234375}
+[[N]]mbar_fastpath {"mode": 0, "name": "try_wait_nohint", "iters": 1024, "launches": 20, "median_cycles_per_wait": 64.189453125, "min_cycles_per_wait": 64.1884765625, "max_cycles_per_wait": 64.189453125}
+[[N]]mbar_fastpath {"mode": 1, "name": "try_wait_hint1000", "iters": 1024, "launches": 20, "median_cycles_per_wait": 64.189453125, "min_cycles_per_wait": 64.1884765625, "max_cycles_per_wait": 64.189453125}
+[[N]]mbar_fastpath {"mode": 2, "name": "test_wait_spin", "iters": 1024, "launches": 20, "median_cycles_per_wait": 121.19189453125, "min_cycles_per_wait": 121.18701171875, "max_cycles_per_wait": 121.19384765625}
+[[N]]mbar_pingpong {"ctas": 1, "mode": 0, "name": "try_wait_nohint", "iters": 512, "launches": 20, "median_cycles_per_handshake": 119.55078125, "min_cycles_per_handshake": 119.55078125, "max_cycles_per_handshake": 119.552734375, "producer_median_cycles": 119.337890625, "consumer_median_cycles": 119.763671875}
+[[N]]mbar_pingpong {"ctas": 1, "mode": 1, "name": "try_wait_hint1000", "iters": 512, "launches": 20, "median_cycles_per_handshake": 168.1640625, "min_cycles_per_handshake": 168.1640625, "max_cycles_per_handshake": 168.1640625, "producer_median_cycles": 167.869140625, "consumer_median_cycles": 168.458984375}
+[[N]]mbar_pingpong {"ctas": 1, "mode": 2, "name": "test_wait_spin", "iters": 512, "launches": 20, "median_cycles_per_handshake": 150.6142578125, "min_cycles_per_handshake": 150.6142578125, "max_cycles_per_handshake": 150.6142578125, "producer_median_cycles": 150.32421875, "consumer_median_cycles": 150.904296875}
+[[N]]mbar_pingpong {"ctas": 32, "mode": 0, "name": "try_wait_nohint", "iters": 512, "launches": 20, "median_cycles_per_handshake": 119.5517578125, "min_cycles_per_handshake": 119.5517578125, "max_cycles_per_handshake": 119.5537109375, "producer_median_cycles": 119.34765625, "consumer_median_cycles": 119.7734375}
+[[N]]mbar_pingpong {"ctas": 32, "mode": 1, "name": "try_wait_hint1000", "iters": 512, "launches": 20, "median_cycles_per_handshake": 168.1650390625, "min_cycles_per_handshake": 168.138671875, "max_cycles_per_handshake": 168.1875, "producer_median_cycles": 167.87890625, "consumer_median_cycles": 168.46875}
+[[N]]mbar_pingpong {"ctas": 32, "mode": 2, "name": "test_wait_spin", "iters": 512, "launches": 20, "median_cycles_per_handshake": 150.615234375, "min_cycles_per_handshake": 150.615234375, "max_cycles_per_handshake": 150.615234375, "producer_median_cycles": 150.333984375, "consumer_median_cycles": 150.9140625}
+PROBE PASS max_diff=0.0 # arch-boundary-sync bulk_cases=12 bulk_elements=92160
+DIGEST [{"stage": "compile", "exit": 0, "wall_seconds": 24.642, "pass": true}, {"stage": "run", "exit": 0, "wall_seconds": 1.816, "pass": true}]
+REMOTE_EXIT=0
+KUBECTL_EXIT=0

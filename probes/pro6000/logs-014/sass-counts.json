@@ -1,0 +1,525 @@
+{
+  "_Z6feed_kILi3EEvPKjPfPyi": {
+    "all_static_instructions": 192,
+    "between_clocks_instructions": 41,
+    "between_clocks_histogram": {
+      "LDCU": 1,
+      "CS2R": 8,
+      "UISETP.GE.AND": 1,
+      "BRA.U": 2,
+      "IMAD.SHL.U32": 1,
+      "LOP3.LUT": 2,
+      "UIADD3": 2,
+      "MOV": 1,
+      "IADD3": 1,
+      "LDSM.16.M88.4": 8,
+      "UISETP.NE.AND": 1,
+      "HMMA.16816.F32": 8,
+      "NOP": 5
+    },
+    "loop_static_instructions": 24,
+    "loop_histogram": {
+      "LDSM.16.M88.4": 8,
+      "UIADD3": 1,
+      "UISETP.NE.AND": 1,
+      "HMMA.16816.F32": 8,
+      "NOP": 5,
+      "BRA.U": 1
+    },
+    "loop_hmma_count": 8,
+    "loop_hmma_dests": [
+      "R36",
+      "R12",
+      "R16",
+      "R4",
+      "R36",
+      "R12",
+      "R16",
+      "R4"
+    ],
+    "min_same_acc_distance": 4,
+    "loop_moves": 0,
+    "window_moves": 1,
+    "spills": 0
+  },
+  "_Z6feed_kILi2EEvPKjPfPyi": {
+    "all_static_instructions": 192,
+    "between_clocks_instructions": 45,
+    "between_clocks_histogram": {
+      "LDCU": 1,
+      "CS2R": 8,
+      "UISETP.GE.AND": 1,
+      "BRA.U": 2,
+      "SHF.R.U32.HI": 1,
+      "UIADD3": 2,
+      "LOP3.LUT": 3,
+      "IADD3": 1,
+      "MOV": 1,
+      "IMAD": 2,
+      "LEA": 1,
+      "LDSM.16.M88.4": 8,
+      "UISETP.NE.AND": 1,
+      "HMMA.16816.F32": 8,
+      "NOP": 5
+    },
+    "loop_static_instructions": 24,
+    "loop_histogram": {
+      "LDSM.16.M88.4": 8,
+      "UIADD3": 1,
+      "UISETP.NE.AND": 1,
+      "HMMA.16816.F32": 8,
+      "NOP": 5,
+      "BRA.U": 1
+    },
+    "loop_hmma_count": 8,
+    "loop_hmma_dests": [
+      "R36",
+      "R12",
+      "R16",
+      "R4",
+      "R36",
+      "R12",
+      "R16",
+      "R4"
+    ],
+    "min_same_acc_distance": 4,
+    "loop_moves": 0,
+    "window_moves": 1,
+    "spills": 0
+  },
+  "_Z6feed_kILi1EEvPKjPfPyi": {
+    "all_static_instructions": 184,
+    "between_clocks_instructions": 38,
+    "between_clocks_histogram": {
+      "LDCU": 1,
+      "CS2R": 8,
+      "UISETP.GE.AND": 1,
+      "BRA.U": 2,
+      "LEA": 1,
+      "UIADD3": 2,
+      "MOV": 1,
+      "LDS.128": 8,
+      "UISETP.NE.AND": 1,
+      "HMMA.16816.F32": 8,
+      "NOP": 5
+    },
+    "loop_static_instructions": 24,
+    "loop_histogram": {
+      "LDS.128": 8,
+      "UIADD3": 1,
+      "UISETP.NE.AND": 1,
+      "HMMA.16816.F32": 8,
+      "NOP": 5,
+      "BRA.U": 1
+    },
+    "loop_hmma_count": 8,
+    "loop_hmma_dests": [
+      "R36",
+      "R12",
+      "R16",
+      "R4",
+      "R36",
+      "R12",
+      "R16",
+      "R4"
+    ],
+    "min_same_acc_distance": 4,
+    "loop_moves": 0,
+    "window_moves": 1,
+    "spills": 0
+  },
+  "_Z6feed_kILi0EEvPKjPfPyi": {
+    "all_static_instructions": 224,
+    "between_clocks_instructions": 71,
+    "between_clocks_histogram": {
+      "LDCU": 1,
+      "CS2R": 8,
+      "UISETP.GE.AND": 1,
+      "BRA.U": 2,
+      "IMAD.SHL.U32": 1,
+      "SHF.R.U32.HI": 1,
+      "UIADD3": 2,
+      "LOP3.LUT": 1,
+      "IADD3": 1,
+      "MOV": 33,
+      "IMAD": 1,
+      "LDS.128": 8,
+      "UISETP.NE.AND": 1,
+      "HMMA.16816.F32": 8,
+      "NOP": 2
+    },
+    "loop_static_instructions": 53,
+    "loop_histogram": {
+      "LDS.128": 8,
+      "UIADD3": 1,
+      "UISETP.NE.AND": 1,
+      "MOV": 32,
+      "HMMA.16816.F32": 8,
+      "NOP": 2,
+      "BRA.U": 1
+    },
+    "loop_hmma_count": 8,
+    "loop_hmma_dests": [
+      "R48",
+      "R48",
+      "R4",
+      "R8",
+      "R12",
+      "R4",
+      "R8",
+      "R12"
+    ],
+    "min_same_acc_distance": 1,
+    "loop_moves": 32,
+    "window_moves": 33,
+    "spills": 0
+  },
+  "_Z6dist_kILi8ELb1EEvPKjPfPyi": {
+    "all_static_instructions": 136,
+    "between_clocks_instructions": 55,
+    "between_clocks_histogram": {
+      "LDCU": 1,
+      "CS2R": 16,
+      "UISETP.GE.AND": 1,
+      "BRA.U": 2,
+      "MOV": 21,
+      "UIADD3": 2,
+      "HMMA.16816.F32.BF16": 8,
+      "UISETP.NE.AND": 1,
+      "NOP": 3
+    },
+    "loop_static_instructions": 34,
+    "loop_histogram": {
+      "MOV": 20,
+      "HMMA.16816.F32.BF16": 8,
+      "UIADD3": 1,
+      "UISETP.NE.AND": 1,
+      "NOP": 3,
+      "BRA.U": 1
+    },
+    "loop_hmma_count": 8,
+    "loop_hmma_dests": [
+      "R24",
+      "R28",
+      "R16",
+      "R44",
+      "R20",
+      "R32",
+      "R36",
+      "R40"
+    ],
+    "min_same_acc_distance": 8,
+    "loop_moves": 20,
+    "window_moves": 21,
+    "spills": 0
+  },
+  "_Z6dist_kILi4ELb1EEvPKjPfPyi": {
+    "all_static_instructions": 88,
+    "between_clocks_instructions": 25,
+    "between_clocks_histogram": {
+      "LDCU": 1,
+      "CS2R": 8,
+      "UISETP.GE.AND": 1,
+      "BRA.U": 2,
+      "MOV": 3,
+      "UIADD3": 2,
+      "HMMA.16816.F32.BF16": 4,
+      "UISETP.NE.AND": 1,
+      "NOP": 3
+    },
+    "loop_static_instructions": 12,
+    "loop_histogram": {
+      "MOV": 2,
+      "HMMA.16816.F32.BF16": 4,
+      "UIADD3": 1,
+      "UISETP.NE.AND": 1,
+      "NOP": 3,
+      "BRA.U": 1
+    },
+    "loop_hmma_count": 4,
+    "loop_hmma_dests": [
+      "R16",
+      "R20",
+      "R28",
+      "R24"
+    ],
+    "min_same_acc_distance": 4,
+    "loop_moves": 2,
+    "window_moves": 3,
+    "spills": 0
+  },
+  "_Z6dist_kILi2ELb1EEvPKjPfPyi": {
+    "all_static_instructions": 64,
+    "between_clocks_instructions": 15,
+    "between_clocks_histogram": {
+      "LDCU": 1,
+      "CS2R": 4,
+      "UISETP.GE.AND": 1,
+      "BRA.U": 2,
+      "MOV": 1,
+      "UIADD3": 2,
+      "HMMA.16816.F32.BF16": 2,
+      "UISETP.NE.AND": 1,
+      "NOP": 1
+    },
+    "loop_static_instructions": 6,
+    "loop_histogram": {
+      "HMMA.16816.F32.BF16": 2,
+      "UIADD3": 1,
+      "UISETP.NE.AND": 1,
+      "NOP": 1,
+      "BRA.U": 1
+    },
+    "loop_hmma_count": 2,
+    "loop_hmma_dests": [
+      "R4",
+      "R8"
+    ],
+    "min_same_acc_distance": 2,
+    "loop_moves": 0,
+    "window_moves": 1,
+    "spills": 0
+  },
+  "_Z6dist_kILi1ELb1EEvPKjPfPyi": {
+    "all_static_instructions": 56,
+    "between_clocks_instructions": 12,
+    "between_clocks_histogram": {
+      "LDCU": 1,
+      "CS2R": 4,
+      "UISETP.GE.AND": 1,
+      "BRA.U": 2,
+      "UIADD3": 2,
+      "HMMA.16816.F32.BF16": 1,
+      "UISETP.NE.AND": 1
+    },
+    "loop_static_instructions": 4,
+    "loop_histogram": {
+      "HMMA.16816.F32.BF16": 1,
+      "UIADD3": 1,
+      "UISETP.NE.AND": 1,
+      "BRA.U": 1
+    },
+    "loop_hmma_count": 1,
+    "loop_hmma_dests": [
+      "R4"
+    ],
+    "min_same_acc_distance": 1,
+    "loop_moves": 0,
+    "window_moves": 0,
+    "spills": 0
+  },
+  "_Z6dist_kILi8ELb0EEvPKjPfPyi": {
+    "all_static_instructions": 136,
+    "between_clocks_instructions": 55,
+    "between_clocks_histogram": {
+      "LDCU": 1,
+      "CS2R": 16,
+      "UISETP.GE.AND": 1,
+      "BRA.U": 2,
+      "MOV": 21,
+      "UIADD3": 2,
+      "HMMA.16816.F32": 8,
+      "UISETP.NE.AND": 1,
+      "NOP": 3
+    },
+    "loop_static_instructions": 34,
+    "loop_histogram": {
+      "MOV": 20,
+      "HMMA.16816.F32": 8,
+      "UIADD3": 1,
+      "UISETP.NE.AND": 1,
+      "NOP": 3,
+      "BRA.U": 1
+    },
+    "loop_hmma_count": 8,
+    "loop_hmma_dests": [
+      "R24",
+      "R28",
+      "R16",
+      "R44",
+      "R20",
+      "R32",
+      "R36",
+      "R40"
+    ],
+    "min_same_acc_distance": 8,
+    "loop_moves": 20,
+    "window_moves": 21,
+    "spills": 0
+  },
+  "_Z6dist_kILi4ELb0EEvPKjPfPyi": {
+    "all_static_instructions": 88,
+    "between_clocks_instructions": 25,
+    "between_clocks_histogram": {
+      "LDCU": 1,
+      "CS2R": 8,
+      "UISETP.GE.AND": 1,
+      "BRA.U": 2,
+      "MOV": 3,
+      "UIADD3": 2,
+      "HMMA.16816.F32": 4,
+      "UISETP.NE.AND": 1,
+      "NOP": 3
+    },
+    "loop_static_instructions": 12,
+    "loop_histogram": {
+      "MOV": 2,
+      "HMMA.16816.F32": 4,
+      "UIADD3": 1,
+      "UISETP.NE.AND": 1,
+      "NOP": 3,
+      "BRA.U": 1
+    },
+    "loop_hmma_count": 4,
+    "loop_hmma_dests": [
+      "R16",
+      "R20",
+      "R28",
+      "R24"
+    ],
+    "min_same_acc_distance": 4,
+    "loop_moves": 2,
+    "window_moves": 3,
+    "spills": 0
+  },
+  "_Z6dist_kILi3ELb0EEvPKjPfPyi": {
+    "all_static_instructions": 80,
+    "between_clocks_instructions": 19,
+    "between_clocks_histogram": {
+      "LDCU": 1,
+      "CS2R": 6,
+      "UISETP.GE.AND": 1,
+      "BRA.U": 2,
+      "MOV": 1,
+      "UIADD3": 2,
+      "HMMA.16816.F32": 3,
+      "UISETP.NE.AND": 1,
+      "NOP": 2
+    },
+    "loop_static_instructions": 8,
+    "loop_histogram": {
+      "HMMA.16816.F32": 3,
+      "UIADD3": 1,
+      "UISETP.NE.AND": 1,
+      "NOP": 2,
+      "BRA.U": 1
+    },
+    "loop_hmma_count": 3,
+    "loop_hmma_dests": [
+      "R12",
+      "R8",
+      "R4"
+    ],
+    "min_same_acc_distance": 3,
+    "loop_moves": 0,
+    "window_moves": 1,
+    "spills": 0
+  },
+  "_Z6dist_kILi2ELb0EEvPKjPfPyi": {
+    "all_static_instructions": 64,
+    "between_clocks_instructions": 15,
+    "between_clocks_histogram": {
+      "LDCU": 1,
+      "CS2R": 4,
+      "UISETP.GE.AND": 1,
+      "BRA.U": 2,
+      "MOV": 1,
+      "UIADD3": 2,
+      "HMMA.16816.F32": 2,
+      "UISETP.NE.AND": 1,
+      "NOP": 1
+    },
+    "loop_static_instructions": 6,
+    "loop_histogram": {
+      "HMMA.16816.F32": 2,
+      "UIADD3": 1,
+      "UISETP.NE.AND": 1,
+      "NOP": 1,
+      "BRA.U": 1
+    },
+    "loop_hmma_count": 2,
+    "loop_hmma_dests": [
+      "R4",
+      "R8"
+    ],
+    "min_same_acc_distance": 2,
+    "loop_moves": 0,
+    "window_moves": 1,
+    "spills": 0
+  },
+  "_Z6dist_kILi1ELb0EEvPKjPfPyi": {
+    "all_static_instructions": 56,
+    "between_clocks_instructions": 12,
+    "between_clocks_histogram": {
+      "LDCU": 1,
+      "CS2R": 4,
+      "UISETP.GE.AND": 1,
+      "BRA.U": 2,
+      "UIADD3": 2,
+      "HMMA.16816.F32": 1,
+      "UISETP.NE.AND": 1
+    },
+    "loop_static_instructions": 4,
+    "loop_histogram": {
+      "HMMA.16816.F32": 1,
+      "UIADD3": 1,
+      "UISETP.NE.AND": 1,
+      "BRA.U": 1
+    },
+    "loop_hmma_count": 1,
+    "loop_hmma_dests": [
+      "R4"
+    ],
+    "min_same_acc_distance": 1,
+    "loop_moves": 0,
+    "window_moves": 0,
+    "spills": 0
+  },
+  "_Z17mma_tile_verify_kPKtS0_PKfPfib": {
+    "all_static_instructions": 120,
+    "all_histogram": {
+      "LDC": 1,
+      "S2R": 1,
+      "LDCU.64": 1,
+      "BSSY.RECONVERGENT": 2,
+      "ISETP.GT.U32.AND": 2,
+      "BRA": 6,
+      "S2UR": 3,
+      "UMOV": 3,
+      "MOV": 4,
+      "LDC.64": 4,
+      "ULEA": 5,
+      "LEA": 5,
+      "IMAD.WIDE.U32": 6,
+      "LDG.E.U16": 2,
+      "ISETP.GE.U32.AND": 2,
+      "IADD3": 5,
+      "IADD.64": 2,
+      "STS.U16": 2,
+      "BSYNC.RECONVERGENT": 2,
+      "UIADD3": 3,
+      "BAR.SYNC.DEFER_BLOCKING": 2,
+      "SHF.R.U32.HI": 1,
+      "IMAD.SHL.U32": 3,
+      "LOP3.LUT": 4,
+      "LDS": 10,
+      "LDCU": 1,
+      "UISETP.NE.AND": 1,
+      "STS.128": 1,
+      "BRA.U": 1,
+      "ISETP.NE.AND": 2,
+      "LDSM.16.M88.4": 1,
+      "LDS.128": 1,
+      "IMAD": 1,
+      "LDC.U8": 1,
+      "LDG.E": 4,
+      "PRMT": 1,
+      "HMMA.16816.F32.BF16": 1,
+      "NOP": 17,
+      "HMMA.16816.F32": 1,
+      "STG.E": 4,
+      "EXIT": 1
+    },
+    "spills": 0
+  }
+}

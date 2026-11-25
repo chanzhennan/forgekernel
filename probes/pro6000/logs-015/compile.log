@@ -1,0 +1,17 @@
+[[BEGIN]]compile
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]isa_matrix snippet=elect_sync arch=sm_120 exit=0 sass_count=48
+[[N]]isa_matrix snippet=elect_sync arch=sm_120a exit=0 sass_count=48
+[[N]]isa_matrix snippet=mbarrier_cta arch=sm_120 exit=0 sass_count=96
+[[N]]isa_matrix snippet=mbarrier_cta arch=sm_120a exit=0 sass_count=96
+[[N]]isa_matrix snippet=cp_async_bulk_shared_cluster arch=sm_120 exit=0 sass_count=128
+[[N]]isa_matrix snippet=cp_async_bulk_shared_cluster arch=sm_120a exit=0 sass_count=128
+[[N]]isa_matrix snippet=cp_async_bulk_shared_cta arch=sm_120 exit=0 sass_count=96
+[[N]]isa_matrix snippet=cp_async_bulk_shared_cta arch=sm_120a exit=0 sass_count=96
+[[N]]isa_matrix snippet=clusterlaunchcontrol_try_cancel arch=sm_120 exit=0 sass_count=64
+[[N]]isa_matrix snippet=clusterlaunchcontrol_try_cancel arch=sm_120a exit=0 sass_count=64
+[[N]]isa_matrix snippet=tcgen05_alloc arch=sm_120 exit=255 sass_count=0
+[[N]]isa_matrix snippet=tcgen05_alloc arch=sm_120a exit=255 sass_count=0
+[[N]]isa_matrix snippet=tcgen05_mma arch=sm_120 exit=255 sass_count=0
+[[N]]isa_matrix snippet=tcgen05_mma arch=sm_120a exit=255 sass_count=0
+[[N]]compile=PASS {"module": "fk_kernel_4973dc84d839", "binary": "/ssd1/zhennanc/pro6000-validation-015-20261125T115800Z/build/fk_kernel_4973dc84d839/fk_kernel_4973dc84d839.so", "binary_sha256": "bfd26f5308dc973af63a249dd9cff134f858c9f8fb613891ff3d4a7dffcc6bc6", "source_sha256": "8431a9f2997c39a6a6fdcd6dc8230afccf88b7199184dc1a6125f43da4c913d1"}

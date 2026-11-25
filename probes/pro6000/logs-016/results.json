@@ -1,0 +1,171 @@
+{
+  "overall_max_diff": 0.0,
+  "bijection_cases": 24,
+  "cfrag_stsm_mma_cases": 4,
+  "stsm_ldsm_timing": [
+    {
+      "threads": 128,
+      "mode": 0,
+      "name": "unswizzled_128B",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 1024.2802734375,
+      "min_cycles_per_iter": 1024.275390625,
+      "max_cycles_per_iter": 1024.28515625,
+      "cycles_per_stsm_ldsm_pair": 256.070068359375
+    },
+    {
+      "threads": 128,
+      "mode": 1,
+      "name": "sw128_xor",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 224.6865234375,
+      "min_cycles_per_iter": 224.6826171875,
+      "max_cycles_per_iter": 224.7177734375,
+      "cycles_per_stsm_ldsm_pair": 56.171630859375
+    },
+    {
+      "threads": 256,
+      "mode": 0,
+      "name": "unswizzled_128B",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 2048.05859375,
+      "min_cycles_per_iter": 2048.05078125,
+      "max_cycles_per_iter": 2048.072265625,
+      "cycles_per_stsm_ldsm_pair": 512.0146484375
+    },
+    {
+      "threads": 256,
+      "mode": 1,
+      "name": "sw128_xor",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 256.33203125,
+      "min_cycles_per_iter": 256.3173828125,
+      "max_cycles_per_iter": 256.357421875,
+      "cycles_per_stsm_ldsm_pair": 64.0830078125
+    }
+  ],
+  "merge_face_lds128_timing": [
+    {
+      "threads": 128,
+      "mode": 0,
+      "name": "V0_rowmap_P64_8way",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 1024.2392578125,
+      "min_cycles_per_iter": 1024.2392578125,
+      "max_cycles_per_iter": 1024.2392578125,
+      "cycles_per_lds128": 128.0299072265625
+    },
+    {
+      "threads": 128,
+      "mode": 1,
+      "name": "V1_rowmap_P68_pad16B",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 202.037109375,
+      "min_cycles_per_iter": 202.037109375,
+      "max_cycles_per_iter": 202.037109375,
+      "cycles_per_lds128": 25.254638671875
+    },
+    {
+      "threads": 128,
+      "mode": 2,
+      "name": "V2_chunkmap_P64",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 185.876953125,
+      "min_cycles_per_iter": 185.876953125,
+      "max_cycles_per_iter": 185.876953125,
+      "cycles_per_lds128": 23.234619140625
+    },
+    {
+      "threads": 256,
+      "mode": 0,
+      "name": "V0_rowmap_P64_8way",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 2047.6474609375,
+      "min_cycles_per_iter": 2047.6474609375,
+      "max_cycles_per_iter": 2047.6474609375,
+      "cycles_per_lds128": 255.9559326171875
+    },
+    {
+      "threads": 256,
+      "mode": 1,
+      "name": "V1_rowmap_P68_pad16B",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 290.6181640625,
+      "min_cycles_per_iter": 290.6181640625,
+      "max_cycles_per_iter": 290.6181640625,
+      "cycles_per_lds128": 36.3272705078125
+    },
+    {
+      "threads": 256,
+      "mode": 2,
+      "name": "V2_chunkmap_P64",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 283.4541015625,
+      "min_cycles_per_iter": 283.4541015625,
+      "max_cycles_per_iter": 283.4541015625,
+      "cycles_per_lds128": 35.4317626953125
+    }
+  ],
+  "sw64_store_width_timing": [
+    {
+      "threads": 128,
+      "mode": 0,
+      "name": "sw64_u32_narrow_16x",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 240.138671875,
+      "min_cycles_per_iter": 240.138671875,
+      "max_cycles_per_iter": 240.138671875,
+      "bitwise_identical_to_u32": true
+    },
+    {
+      "threads": 128,
+      "mode": 1,
+      "name": "sw64_v4_wide_4x",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 70.3447265625,
+      "min_cycles_per_iter": 70.3447265625,
+      "max_cycles_per_iter": 70.3447265625,
+      "bitwise_identical_to_u32": true
+    },
+    {
+      "threads": 256,
+      "mode": 0,
+      "name": "sw64_u32_narrow_16x",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 480.322265625,
+      "min_cycles_per_iter": 480.318359375,
+      "max_cycles_per_iter": 480.322265625,
+      "bitwise_identical_to_u32": true
+    },
+    {
+      "threads": 256,
+      "mode": 1,
+      "name": "sw64_v4_wide_4x",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 128.7099609375,
+      "min_cycles_per_iter": 128.7099609375,
+      "max_cycles_per_iter": 128.7099609375,
+      "bitwise_identical_to_u32": true
+    }
+  ],
+  "ncu_probe": {
+    "command": "ncu --metrics l1tex__data_pipe_lsu_wavefronts_mem_shared_op_ld.sum,l1tex__data_pipe_lsu_wavefronts_mem_shared_op_st.sum,l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum,l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum --csv <binary>",
+    "exit_code": 1,
+    "output": "==PROF== Connected to process 18248 (/tmp/fk_ncu_016_clcbiepn/tiny)\n==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM\n==PROF== Disconnected from process 18248",
+    "permission_granted": false
+  }
+}

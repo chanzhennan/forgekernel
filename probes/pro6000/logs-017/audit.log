@@ -1,0 +1,18 @@
+OVERALL_MAX_DIFF 0.0
+PARSER_VERDICT ProbeVerdict(passed=True, max_diff=0.0, numeric=True, found=True, reason='', contracts=(ProbeContract(index=1, verdict='PASS', raw='0.0', note='codegen-lowering-opts cases=23'),), reading=None)
+FUNC _Z13select_mask_kILi0ELi0EEvijfPfPm static= 312  select_metrics={'FSEL': 16, 'I2F': 16, 'FMA_pipe_FFMA_FMUL_FADD': 64, 'FMNMX': 0, 'LOP3': 22, 'BSSY': 0}
+FUNC _Z13select_mask_kILi0ELi1EEvijfPfPm static= 312  select_metrics={'FSEL': 16, 'I2F': 16, 'FMA_pipe_FFMA_FMUL_FADD': 32, 'FMNMX': 32, 'LOP3': 22, 'BSSY': 0}
+FUNC _Z13select_mask_kILi1ELi0EEvijfPfPm static= 432  select_metrics={'FSEL': 47, 'I2F': 16, 'FMA_pipe_FFMA_FMUL_FADD': 128, 'FMNMX': 0, 'LOP3': 21, 'BSSY': 0}
+FUNC _Z13select_mask_kILi1ELi1EEvijfPfPm static= 432  select_metrics={'FSEL': 47, 'I2F': 16, 'FMA_pipe_FFMA_FMUL_FADD': 32, 'FMNMX': 96, 'LOP3': 21, 'BSSY': 0}
+FUNC _Z13select_mask_kILi2ELi0EEvijfPfPm static= 312  select_metrics={'FSEL': 16, 'I2F': 16, 'FMA_pipe_FFMA_FMUL_FADD': 64, 'FMNMX': 0, 'LOP3': 22, 'BSSY': 0}
+FUNC _Z13select_mask_kILi2ELi1EEvijfPfPm static= 312  select_metrics={'FSEL': 16, 'I2F': 16, 'FMA_pipe_FFMA_FMUL_FADD': 32, 'FMNMX': 32, 'LOP3': 22, 'BSSY': 0}
+FUNC _Z13select_mask_kILi3ELi0EEvijfPfPm static= 320  select_metrics={'FSEL': 0, 'I2F': 16, 'FMA_pipe_FFMA_FMUL_FADD': 84, 'FMNMX': 0, 'LOP3': 17, 'BSSY': 0}
+FUNC _Z13select_mask_kILi3ELi1EEvijfPfPm static= 320  select_metrics={'FSEL': 0, 'I2F': 16, 'FMA_pipe_FFMA_FMUL_FADD': 52, 'FMNMX': 32, 'LOP3': 17, 'BSSY': 0}
+FUNC _Z16smem_ptr_chase_kILi0EEviPiPm static= 392  genLD=120 genST=5 LDS=1 LDS128=0 STS=1
+FUNC _Z16smem_ptr_chase_kILi1EEviPiPm static= 384  genLD=0 genST=0 LDS=121 LDS128=0 STS=6
+FUNC _Z18ldg_prologue_mma_kILi0EEvPKjifPfPm static= 192  first_hmma=59 segP_zero_writes=52
+FUNC _Z18ldg_prologue_mma_kILi1EEvPKjifPfPm static= 160  first_hmma=42 segP_zero_writes=0
+FUNC _Z18smem_addr_gather_kILi0EEvPKiPfPj static= 128  genLD=9 genST=2 LDS=1 LDS128=0 STS=1
+FUNC _Z18smem_addr_gather_kILi1EEvPKiPfPj static= 104  genLD=0 genST=0 LDS=10 LDS128=1 STS=3
+FUNC _Z18smem_addr_gather_kILi2EEvPKiPfPj static= 104  genLD=0 genST=0 LDS=10 LDS128=1 STS=3
+FUNC _Z18smem_addr_gather_kILi3EEvPKiPfPj static= 112  genLD=0 genST=0 LDS=10 LDS128=1 STS=3

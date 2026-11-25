@@ -1,0 +1,261 @@
+{
+  "overall_max_diff": 0.0,
+  "smem_addr": [
+    {
+      "mode": 0,
+      "name": "anti_uintptr_roundtrip",
+      "rem1024": 160,
+      "max_diff": 0.0
+    },
+    {
+      "mode": 1,
+      "name": "spelling_A_ptr_offset",
+      "rem1024": 160,
+      "max_diff": 0.0
+    },
+    {
+      "mode": 2,
+      "name": "spelling_B_align1024",
+      "rem1024": 0,
+      "max_diff": 0.0
+    },
+    {
+      "mode": 3,
+      "name": "spelling_C_inline_ptx",
+      "rem1024": 160,
+      "max_diff": 0.0
+    }
+  ],
+  "ptr_chase": [
+    {
+      "mode": 0,
+      "name": "anti_generic_LDE",
+      "hops": 4096,
+      "median_cycles_per_hop": 38.013671875,
+      "min_cycles_per_hop": 38.013671875,
+      "max_cycles_per_hop": 38.01708984375
+    },
+    {
+      "mode": 1,
+      "name": "spelling_A_shared_LDS",
+      "hops": 4096,
+      "median_cycles_per_hop": 33.607421875,
+      "min_cycles_per_hop": 33.607421875,
+      "max_cycles_per_hop": 33.611083984375
+    }
+  ],
+  "ldg_prologue": [
+    {
+      "M": 64,
+      "max_diff_vs_zerofill": 0.0,
+      "zerofill_median_cycles": 961.0,
+      "clamped_median_cycles": 1434.5
+    },
+    {
+      "M": 96,
+      "max_diff_vs_zerofill": 0.0,
+      "zerofill_median_cycles": 1359.25,
+      "clamped_median_cycles": 1466.25
+    },
+    {
+      "M": 128,
+      "max_diff_vs_zerofill": 0.0,
+      "zerofill_median_cycles": 1449.5,
+      "clamped_median_cycles": 1473.75
+    }
+  ],
+  "select_mask": [
+    {
+      "downstream": "fma_bound",
+      "threads": 128,
+      "form": 0,
+      "name": "cpp_ternary",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 83.427734375,
+      "min_cycles_per_iter": 83.427734375,
+      "max_cycles_per_iter": 83.427734375,
+      "max_diff_vs_ternary": 0.0
+    },
+    {
+      "downstream": "fma_bound",
+      "threads": 128,
+      "form": 1,
+      "name": "ptx_selp",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 66.5859375,
+      "min_cycles_per_iter": 66.5859375,
+      "max_cycles_per_iter": 66.5859375,
+      "max_diff_vs_ternary": 0.0
+    },
+    {
+      "downstream": "fma_bound",
+      "threads": 128,
+      "form": 2,
+      "name": "bitmask_lop3",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 83.427734375,
+      "min_cycles_per_iter": 83.427734375,
+      "max_cycles_per_iter": 83.427734375,
+      "max_diff_vs_ternary": 0.0
+    },
+    {
+      "downstream": "fma_bound",
+      "threads": 128,
+      "form": 3,
+      "name": "float_mul_add",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 91.3828125,
+      "min_cycles_per_iter": 91.3828125,
+      "max_cycles_per_iter": 91.3828125,
+      "max_diff_vs_ternary": 0.0
+    },
+    {
+      "downstream": "fma_bound",
+      "threads": 256,
+      "form": 0,
+      "name": "cpp_ternary",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 146.3271484375,
+      "min_cycles_per_iter": 146.3271484375,
+      "max_cycles_per_iter": 146.3271484375,
+      "max_diff_vs_ternary": 0.0
+    },
+    {
+      "downstream": "fma_bound",
+      "threads": 256,
+      "form": 1,
+      "name": "ptx_selp",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 110.5576171875,
+      "min_cycles_per_iter": 110.5576171875,
+      "max_cycles_per_iter": 110.5576171875,
+      "max_diff_vs_ternary": 0.0
+    },
+    {
+      "downstream": "fma_bound",
+      "threads": 256,
+      "form": 2,
+      "name": "bitmask_lop3",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 146.3271484375,
+      "min_cycles_per_iter": 146.3271484375,
+      "max_cycles_per_iter": 146.3271484375,
+      "max_diff_vs_ternary": 0.0
+    },
+    {
+      "downstream": "fma_bound",
+      "threads": 256,
+      "form": 3,
+      "name": "float_mul_add",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 155.3017578125,
+      "min_cycles_per_iter": 155.3017578125,
+      "max_cycles_per_iter": 155.3017578125,
+      "max_diff_vs_ternary": 0.0
+    },
+    {
+      "downstream": "alu_fmnmx_bound",
+      "threads": 128,
+      "form": 0,
+      "name": "cpp_ternary",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 82.427734375,
+      "min_cycles_per_iter": 82.427734375,
+      "max_cycles_per_iter": 82.427734375,
+      "max_diff_vs_ternary": 0.0
+    },
+    {
+      "downstream": "alu_fmnmx_bound",
+      "threads": 128,
+      "form": 1,
+      "name": "ptx_selp",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 66.580078125,
+      "min_cycles_per_iter": 66.580078125,
+      "max_cycles_per_iter": 66.580078125,
+      "max_diff_vs_ternary": 0.0
+    },
+    {
+      "downstream": "alu_fmnmx_bound",
+      "threads": 128,
+      "form": 2,
+      "name": "bitmask_lop3",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 82.427734375,
+      "min_cycles_per_iter": 82.427734375,
+      "max_cycles_per_iter": 82.427734375,
+      "max_diff_vs_ternary": 0.0
+    },
+    {
+      "downstream": "alu_fmnmx_bound",
+      "threads": 128,
+      "form": 3,
+      "name": "float_mul_add",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 88.3828125,
+      "min_cycles_per_iter": 88.3828125,
+      "max_cycles_per_iter": 88.3828125,
+      "max_diff_vs_ternary": 0.0
+    },
+    {
+      "downstream": "alu_fmnmx_bound",
+      "threads": 256,
+      "form": 0,
+      "name": "cpp_ternary",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 144.3388671875,
+      "min_cycles_per_iter": 144.3388671875,
+      "max_cycles_per_iter": 144.3388671875,
+      "max_diff_vs_ternary": 0.0
+    },
+    {
+      "downstream": "alu_fmnmx_bound",
+      "threads": 256,
+      "form": 1,
+      "name": "ptx_selp",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 110.4892578125,
+      "min_cycles_per_iter": 110.4892578125,
+      "max_cycles_per_iter": 110.4892578125,
+      "max_diff_vs_ternary": 0.0
+    },
+    {
+      "downstream": "alu_fmnmx_bound",
+      "threads": 256,
+      "form": 2,
+      "name": "bitmask_lop3",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 144.3388671875,
+      "min_cycles_per_iter": 144.3388671875,
+      "max_cycles_per_iter": 144.3388671875,
+      "max_diff_vs_ternary": 0.0
+    },
+    {
+      "downstream": "alu_fmnmx_bound",
+      "threads": 256,
+      "form": 3,
+      "name": "float_mul_add",
+      "iters": 512,
+      "launches": 15,
+      "median_cycles_per_iter": 151.30859375,
+      "min_cycles_per_iter": 151.30859375,
+      "max_cycles_per_iter": 151.30859375,
+      "max_diff_vs_ternary": 0.0
+    }
+  ]
+}

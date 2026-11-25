@@ -1,0 +1,18 @@
+[[BEGIN]]compile
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]ncu_probe exit=1 permission_granted=False
+[[N]]compile=PASS {"module": "fk_kernel_c2d66faf4ec1", "binary": "/ssd1/zhennanc/pro6000-validation-016-20261125T121200Z/build/fk_kernel_c2d66faf4ec1/fk_kernel_c2d66faf4ec1.so", "binary_sha256": "87f18b630463037a650f1fb9cf79339546b1110fe55f5ed8f706cb5bb0384860", "source_sha256": "e5b28538bc6c8af6216d049828d6dc62d5e8b7d790e050f83a81cb0d86ab9384"}
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]stsm_ldsm_bijection cases=24 max_diff=0.0
+[[N]]cfrag_stsm_mma cases=4 elements=1024 max_diff=0.0
+Traceback (most recent call last):
+  File "/ssd1/zhennanc/pro6000-validation-016-20261125T121200Z/run_smem_atoms_swizzle.py", line 314, in main
+    stage(args.stage)
+  File "/ssd1/zhennanc/pro6000-validation-016-20261125T121200Z/run_smem_atoms_swizzle.py", line 216, in stage
+    run_smem_bench(0, mode, threads, iters)
+RuntimeError: misaligned address
+PROBE FAIL max_diff=nan # run
+PROBE FAIL max_diff=nan # run exit=1
+DIGEST [{"stage": "compile", "exit": 0, "wall_seconds": 13.529, "pass": true}, {"stage": "run", "exit": 1, "wall_seconds": 1.966, "pass": false}]
+REMOTE_EXIT=1

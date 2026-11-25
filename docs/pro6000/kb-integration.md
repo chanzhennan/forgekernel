@@ -158,4 +158,85 @@ SM120条目只记录已测：`fma.rn.ftz.f32x2`→32×`FFMA.FTZ`+MOV/常数构�
 
 新快照 `/ssd1/zhennanc/pro6000-kb-integration-012-20261125` 预检不存在，同步后执行原loader/lint，精确8文件集合，CPU-only [日志](integration-logs/cpu-check-012.log)：Python3.12.15，CUDA root/read path/SM100隔离/DSL缺失拒绝/lint0，exit0。无GPU、服务修改、安装、删除、提交、push；旧证据保留，后台job已收集。
 
-下一唯一项：先规划实际模型生成验收；本次未启动009/013。
+## 013 256-bit global访问收录
+
+已独立核对[013报告](benchmarks/013-gmem-256bit.md)、源码/driver、parser、全部本地哈希、六kernel静态SASS与12个paired结果。114 aligned+28 offset cases=206371元素误差0；六kernel无LDL/STL。三种wide写法（PTX v8、alignas32、ulonglong4_32a）及hint变体均原生.256；表的48/40指令数是全函数静态计数，不是主路径动态计数。
+
+[KB](../../hw_kb/cuda/sm120/gmem_256bit_ldg_stg.md)记录同32B/thread归属下16MiB/tensor约1.25x、56MiB约1.55x，完整三次paired范围保留；两侧hostbound<0.5。缓存语义/地址指令不同，非仅宽度因果；168MiB总分配不证明112MiB单call一定DRAM-only；未sanitizer、不继承早期copy安全认证。
+
+检查脚本精确集合为9文件；新独立快照 `/ssd1/zhennanc/pro6000-kb-integration-013-20261125`，预先test不存在、同步原代码/知识库后：
+
+```sh
+R=/ssd1/zhennanc/pro6000-kb-integration-013-20261125
+kubectl --kubeconfig /ssd3/zhennanc/pro6000.yaml exec \
+  dongxinyu03-h3-test-5cc8846fff-84jnx -c h3 --request-timeout=20s -- \
+  env CUDA_VISIBLE_DEVICES= python "$R/probes/pro6000/check_kb_integration.py" "$R"
+```
+
+组合命令set -euo pipefail，exit0；[日志](integration-logs/cpu-check-013.log)显示原路径/精确9文件/SM100隔离/DSL缺失拒绝/lint0全部通过。CPU-only无GPU/服务/安装删除提交push；旧证据不覆盖，后台job已收集。
+
+## 014 MMA register-feed限定收录
+
+已核对[014报告](benchmarks/014-mma-sync-hmma.md)、完整源码、results、SASS计数/parser及全部local-hashes。[条目](../../hw_kb/cuda/sm120/mma_sync_hmma_run_register_feed.md)含完整FP16/BF16 lane映射、150tiles/19200输出误差0、D距离表及feed表。保留重要限定：数值mode0的lo/hi LDS128结果未用，实际qa取shared标量索引，不给独立timing row-wise路径继承150tile认证；BF16 D3未测；SMSP仅名义归一化，bank conflict和MOV因果未NCU验证，不作B200吞吐一半结论。单host时钟实际2295MHz。
+
+原检查脚本精确集合更新10文件；新快照 `/ssd1/zhennanc/pro6000-kb-integration-014-20261125` 先确认不存在，原代码/KB同步后CPU-only运行：
+
+```sh
+R=/ssd1/zhennanc/pro6000-kb-integration-014-20261125
+kubectl --kubeconfig /ssd3/zhennanc/pro6000.yaml exec \
+  dongxinyu03-h3-test-5cc8846fff-84jnx -c h3 --request-timeout=20s -- \
+  env CUDA_VISIBLE_DEVICES= python "$R/probes/pro6000/check_kb_integration.py" "$R"
+```
+
+组合命令set -euo pipefail，exit0；[日志](integration-logs/cpu-check-014.log)原路径/精确10文件/SM100隔离/DSL缺失拒绝/lint0全部通过。后台job已收集；旧证据保留，无GPU/服务/安装删除提交push；next与validation-log不修改避免015冲突。
+
+## 015同步与bulk三条目收录
+
+已核对完整源代码、results/compile_matrix/SASS计数及全部本地哈希：5 elect契约+fresh parity通过；elect/lane0为47.6543/45.1523cycles；fast wait为64.19/64.19/121.19，1/32CTA pingpong无hint119.55、hint168.16/168.17、spin150.61/150.62；bulk12cases92160元素误差0，两scope static736/336、CALL16/0、MOV120/15。收录[elect](../../hw_kb/cuda/sm120/elect_one.md)、[wait](../../hw_kb/cuda/sm120/mbarrier_wait_encoding.md)、[bulk](../../hw_kb/cuda/sm120/cp_async_bulk_1d_mbarrier_gather.md)。
+
+严格边界：无hint为所测ring最快的推荐，非所有等待普适必须；CUDA13.0.88的tcgen05 alloc/mma在sm120/120a均exit255，明确生成禁用、走已认证mma.sync，但不把编译拒绝夸大为完整物理TMEM盘点；CLC仅compile无runtime认证。未sanitizer。
+
+检查脚本精确13文件，新快照 `/ssd1/zhennanc/pro6000-kb-integration-015-20261125` 先test不存在，原源码/KB同步后：
+
+```sh
+R=/ssd1/zhennanc/pro6000-kb-integration-015-20261125
+kubectl --kubeconfig /ssd3/zhennanc/pro6000.yaml exec \
+  dongxinyu03-h3-test-5cc8846fff-84jnx -c h3 --request-timeout=20s -- \
+  env CUDA_VISIBLE_DEVICES= python "$R/probes/pro6000/check_kb_integration.py" "$R"
+```
+
+set -euo pipefail组合命令exit0；[日志](integration-logs/cpu-check-015.log)精确集合/原loader/SM100隔离/缺失DSL拒绝/lint0均通过，CPU-only不跑GPU不改服务。后台job已收集，旧日志保留，无安装删除提交push；next与validation-log未改避免016冲突。
+
+## 016 shared原子/映射/宽度三条目收录
+
+完整源码/driver及本地哈希、results、九kernel SASS无spill、NCU原报错已核对。三条目保留24bijections+4闭环、SW128周期1024.28/2048.06→224.69/256.33与MOV220→0；merge三映射1024.24/2047.65→202.04/290.62或185.88/283.45；SW64 240.14/480.32→70.34/128.71。NCU exit1 ERR_NVGPUCTRPERM，未伪造counter。r1对齐错误/r2跨warp存储覆盖历史保留。
+
+审核发现并明确：merge256T初始化仍有同值重复写、4096读回只证明face图像；SW64 r3只检查前4warp2048words，不扩大到全部8warp；未sanitizer，bank conflict为地址分析而非硬件计数实测。
+
+精确16文件集合，新独立 `/ssd1/zhennanc/pro6000-kb-integration-016-20261125` 先确认不存在后同步，执行：
+
+```sh
+R=/ssd1/zhennanc/pro6000-kb-integration-016-20261125
+kubectl --kubeconfig /ssd3/zhennanc/pro6000.yaml exec \
+  dongxinyu03-h3-test-5cc8846fff-84jnx -c h3 --request-timeout=20s -- \
+  env CUDA_VISIBLE_DEVICES= python "$R/probes/pro6000/check_kb_integration.py" "$R"
+```
+
+set -euo pipefail组合命令exit0；[日志](integration-logs/cpu-check-016.log)原loader/精确集合/SM100隔离/缺失DSL拒绝/lint0均通过。CPU-only无GPU/服务/安装删除提交push，旧证据保留，job已收集；next/validation未改避免017冲突。
+
+## 017 codegen三条目收录与总状态同步
+
+新增shared寻址、LDG prologue、branch-free select三条目，源码/全部hash/results/16kernel no-spill核对通过。保留38.0137→33.6074追逐、clamp零写52→0但M64/96更慢、selp完整循环最快和浮点blend负结果；不声称NCU pipe/scoreboard实测或任意FP等价，选择校验仅每thread最终sum。同步next/validation把013–017标已限定收录。
+
+精确19文件；首次 `/ssd1/zhennanc/pro6000-kb-integration-017-20261125` 原lint把表头`cycles/iter 128T`误判历史iteration，exit1：[日志](integration-logs/cpu-check-017.log)。修正为完整单位表头，未放宽lint。新-r2快照复验：
+
+```sh
+R=/ssd1/zhennanc/pro6000-kb-integration-017-20261125-r2
+kubectl --kubeconfig /ssd3/zhennanc/pro6000.yaml exec \
+  dongxinyu03-h3-test-5cc8846fff-84jnx -c h3 --request-timeout=20s -- \
+  env CUDA_VISIBLE_DEVICES= python "$R/probes/pro6000/check_kb_integration.py" "$R"
+```
+
+set -euo pipefail组合命令exit0；[r2日志](integration-logs/cpu-check-017-r2.log)原路径/精确19文件/SM100隔离/DSL缺失拒绝/lint0全部通过。首轮/复验两job均收集。旧证据保留，CPU-only无GPU/服务/安装删除commit/push。
+
+下一唯一项：先规划实际模型生成验收；本次未启动新GPU任务。

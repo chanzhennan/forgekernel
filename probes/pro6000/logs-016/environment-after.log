@@ -1,0 +1,23 @@
+ELF file    1: smem_atoms_swizzle.sm_120.cubin
+f2b08344deb85e238434bac8e5a832bb3225e17fa9a9e030ebc2f0be332bdbfe  /ssd1/zhennanc/pro6000-validation-016-20261125T121200Z-r3/smem_atoms_swizzle.cu
+6b2f7dc776828d9b16118f83e441e381eb5c4fdeb259ccf48462feb4ec5298dd  /ssd1/zhennanc/pro6000-validation-016-20261125T121200Z-r3/run_smem_atoms_swizzle.py
+f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228  /ssd1/zhennanc/pro6000-validation-016-20261125T121200Z-r3/builder/leaderboard.py
+09b403332abae307aca676acd16cae9552a759812f1bad0a8a7d28a3710d987c  /ssd1/zhennanc/pro6000-validation-016-20261125T121200Z-r3/build/fk_kernel_27f405a427eb/fk_kernel_27f405a427eb.so
+index, uuid, utilization.gpu [%], memory.used [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu
+0, GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 0 %, 75467 MiB, 2295 MHz, 12481 MHz, 33
+1, GPU-1a6702e5-1e81-a946-e8f4-601b191e6ca6, 0 %, 75467 MiB, 2310 MHz, 12481 MHz, 33
+2, GPU-f83df9f6-e043-6987-2a51-5420b3bdcc4e, 0 %, 75467 MiB, 2317 MHz, 12481 MHz, 33
+3, GPU-3475e507-d8a7-0466-d884-fcec6e5a9cc6, 0 %, 75467 MiB, 2347 MHz, 12481 MHz, 41
+4, GPU-af226471-f157-b883-3561-9f0f12f4e861, 0 %, 75467 MiB, 2302 MHz, 12481 MHz, 32
+5, GPU-f1484bfa-887d-b1d0-269f-7e876ccb33b8, 0 %, 75467 MiB, 2317 MHz, 12481 MHz, 33
+6, GPU-dc16a776-508c-f8f4-229a-b06387518092, 0 %, 75467 MiB, 2332 MHz, 12481 MHz, 33
+7, GPU-1b0acb9e-3a8c-8a69-11d1-3507424a3fd0, 0 %, 75467 MiB, 2325 MHz, 12481 MHz, 33
+gpu_uuid, pid, process_name, used_gpu_memory [MiB]
+GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 9639, sgl_diffusion::scheduler_U0, 75444 MiB
+GPU-1a6702e5-1e81-a946-e8f4-601b191e6ca6, 9640, sgl_diffusion::scheduler_U1, 75444 MiB
+GPU-f83df9f6-e043-6987-2a51-5420b3bdcc4e, 9641, sgl_diffusion::scheduler_U2, 75444 MiB
+GPU-3475e507-d8a7-0466-d884-fcec6e5a9cc6, 9642, sgl_diffusion::scheduler_U3, 75444 MiB
+GPU-af226471-f157-b883-3561-9f0f12f4e861, 9643, sgl_diffusion::scheduler_U4, 75444 MiB
+GPU-f1484bfa-887d-b1d0-269f-7e876ccb33b8, 9644, sgl_diffusion::scheduler_U5, 75444 MiB
+GPU-dc16a776-508c-f8f4-229a-b06387518092, 9645, sgl_diffusion::scheduler_U6, 75444 MiB
+GPU-1b0acb9e-3a8c-8a69-11d1-3507424a3fd0, 9646, sgl_diffusion::scheduler_U7, 75444 MiB
