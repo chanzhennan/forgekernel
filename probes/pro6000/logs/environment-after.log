@@ -1,0 +1,37 @@
+2026-11-24T09:00:22+00:00
+f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228  /ssd1/zhennanc/pro6000-validation-001-20261124T090000Z-r2/builder/leaderboard.py
+6c0a1f713fb49610ff198a7d29ca3884392e146ac3e4c7558d40d33c4c153d30  /ssd1/zhennanc/pro6000-validation-001-20261124T090000Z-r2/cuda_smoke.cu
+3a4d9c55db0ee5c4f7f838373f516b1e14a7fc22d339058924f3e712a758b1dc  /ssd1/zhennanc/pro6000-validation-001-20261124T090000Z-r2/run_cuda_smoke.py
+7b40a69f919ac2772078d3c211b16f03f80cf53275bd7c0bd645fc5e373a21e9  /ssd1/zhennanc/pro6000-validation-001-20261124T090000Z-r2/build/fk_kernel_0ac3626f2033/fk_kernel_0ac3626f2033.so
+ELF file    1: cuda_smoke.sm_120.cubin
+index, uuid, memory.used [MiB], utilization.gpu [%]
+0, GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 75467 MiB, 0 %
+1, GPU-1a6702e5-1e81-a946-e8f4-601b191e6ca6, 75467 MiB, 0 %
+2, GPU-f83df9f6-e043-6987-2a51-5420b3bdcc4e, 75467 MiB, 0 %
+3, GPU-3475e507-d8a7-0466-d884-fcec6e5a9cc6, 75467 MiB, 0 %
+4, GPU-af226471-f157-b883-3561-9f0f12f4e861, 75467 MiB, 0 %
+5, GPU-f1484bfa-887d-b1d0-269f-7e876ccb33b8, 75467 MiB, 0 %
+6, GPU-dc16a776-508c-f8f4-229a-b06387518092, 75467 MiB, 0 %
+7, GPU-1b0acb9e-3a8c-8a69-11d1-3507424a3fd0, 75467 MiB, 0 %
+gpu_uuid, pid, process_name, used_gpu_memory [MiB]
+GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 9639, sgl_diffusion::scheduler_U0, 75444 MiB
+GPU-1a6702e5-1e81-a946-e8f4-601b191e6ca6, 9640, sgl_diffusion::scheduler_U1, 75444 MiB
+GPU-f83df9f6-e043-6987-2a51-5420b3bdcc4e, 9641, sgl_diffusion::scheduler_U2, 75444 MiB
+GPU-3475e507-d8a7-0466-d884-fcec6e5a9cc6, 9642, sgl_diffusion::scheduler_U3, 75444 MiB
+GPU-af226471-f157-b883-3561-9f0f12f4e861, 9643, sgl_diffusion::scheduler_U4, 75444 MiB
+GPU-f1484bfa-887d-b1d0-269f-7e876ccb33b8, 9644, sgl_diffusion::scheduler_U5, 75444 MiB
+GPU-dc16a776-508c-f8f4-229a-b06387518092, 9645, sgl_diffusion::scheduler_U6, 75444 MiB
+GPU-1b0acb9e-3a8c-8a69-11d1-3507424a3fd0, 9646, sgl_diffusion::scheduler_U7, 75444 MiB
+    PID STAT COMMAND
+      1 SLsl /opt/sglang/bin/python /opt/sglang/bin/sglang serve --model-path /ssd2/MiniMax-H3 --model-variant fl2va --num-gpus 8 --ulysses-degree 8 --attention-backend torch_sdpa --performance-mode speed --layerwise-offload-components text_encoder --layerwise-resident-layers video_vae=36 --input-save-path /work/native-baseline/inputs --output-path /work/native-baseline/outputs --host 0.0.0.0 --port 30010
+   9638 S    /opt/sglang/bin/python -c from multiprocessing.resource_tracker import main;main(49)
+   9639 SLl  sgl_diffusion::scheduler_U0
+   9640 SLl  sgl_diffusion::scheduler_U1
+   9641 SLl  sgl_diffusion::scheduler_U2
+   9642 RLl  sgl_diffusion::scheduler_U3
+   9643 SLl  sgl_diffusion::scheduler_U4
+   9644 SLl  sgl_diffusion::scheduler_U5
+   9645 RLl  sgl_diffusion::scheduler_U6
+   9646 RLl  sgl_diffusion::scheduler_U7
+  10471 Z    [git] <defunct>
+  11091 Rs   ps -eo pid,stat,args

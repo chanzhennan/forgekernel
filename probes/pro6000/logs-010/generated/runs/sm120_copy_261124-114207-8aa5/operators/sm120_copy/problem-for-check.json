@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "suite": "forgekernel",
+  "definition": {
+    "name": "sm120_copy",
+    "axes": {
+      "n": {
+        "type": "var"
+      }
+    },
+    "inputs": {
+      "x": {
+        "shape": [
+          "n"
+        ],
+        "dtype": "float32"
+      }
+    },
+    "outputs": {
+      "y": {
+        "shape": [
+          "n"
+        ],
+        "dtype": "float32"
+      }
+    },
+    "reference": "def run(x):\n    return x.clone()\n",
+    "custom_inputs_entrypoint": "make_inputs"
+  },
+  "workload": {
+    "uuid": "small",
+    "axes": {
+      "n": 128
+    },
+    "input_groups": []
+  },
+  "dps": false,
+  "kernel_file": "kernel.cu",
+  "entry": "run",
+  "reference_impl": {
+    "kind": "definition",
+    "name": "the judge (not timed)"
+  },
+  "time_reference": false,
+  "timing": "device",
+  "tolerance": {
+    "outputs": {},
+    "rule": "max|y - judge| / max|judge| per output, never below two units of the output dtype's rounding"
+  },
+  "source": {
+    "task": "sm120_copy",
+    "upstream": "forgekernel task",
+    "dataset": "the task's own shapes and input groups"
+  }
+}

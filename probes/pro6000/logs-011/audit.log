@@ -1,0 +1,192 @@
+{'threads': 32, 'reps': 4096, 'chains': 0, 'launches': 7, 'median_cycles_per_round': 0.002197265625, 'min': 0.002197265625, 'max': 0.002197265625, 'per_launch_warp_medians': [0.002197265625, 0.002197265625, 0.002197265625, 0.002197265625, 0.002197265625, 0.002197265625, 0.002197265625]}
+{'threads': 32, 'reps': 4096, 'chains': 1, 'launches': 7, 'median_cycles_per_round': 76.15478515625, 'min': 76.154541015625, 'max': 76.15576171875, 'per_launch_warp_medians': [76.15576171875, 76.15478515625, 76.155029296875, 76.154541015625, 76.155517578125, 76.154541015625, 76.15478515625]}
+{'threads': 32, 'reps': 4096, 'chains': 4, 'launches': 7, 'median_cycles_per_round': 31.15478515625, 'min': 31.154296875, 'max': 31.156005859375, 'per_launch_warp_medians': [31.155029296875, 31.154541015625, 31.155029296875, 31.154296875, 31.15478515625, 31.15478515625, 31.156005859375]}
+{'threads': 32, 'reps': 4096, 'chains': 16, 'launches': 7, 'median_cycles_per_round': 30.154541015625, 'min': 30.15380859375, 'max': 30.155517578125, 'per_launch_warp_medians': [30.154541015625, 30.15380859375, 30.1552734375, 30.154541015625, 30.155029296875, 30.155517578125, 30.154541015625]}
+{'threads': 128, 'reps': 4096, 'chains': 0, 'launches': 7, 'median_cycles_per_round': 0.020751953125, 'min': 0.020751953125, 'max': 0.021728515625, 'per_launch_warp_medians': [0.020751953125, 0.021728515625, 0.020751953125, 0.021728515625, 0.020751953125, 0.021728515625, 0.020751953125]}
+{'threads': 128, 'reps': 4096, 'chains': 1, 'launches': 7, 'median_cycles_per_round': 76.308349609375, 'min': 76.30322265625, 'max': 76.328369140625, 'per_launch_warp_medians': [76.325927734375, 76.30322265625, 76.311279296875, 76.308349609375, 76.328369140625, 76.306640625, 76.307373046875]}
+{'threads': 128, 'reps': 4096, 'chains': 4, 'launches': 7, 'median_cycles_per_round': 31.32373046875, 'min': 31.3087158203125, 'max': 31.326171875, 'per_launch_warp_medians': [31.325439453125, 31.31005859375, 31.326171875, 31.3087158203125, 31.32373046875, 31.31298828125, 31.32568359375]}
+{'threads': 128, 'reps': 4096, 'chains': 16, 'launches': 7, 'median_cycles_per_round': 30.30908203125, 'min': 30.30712890625, 'max': 30.330322265625, 'per_launch_warp_medians': [30.30810546875, 30.3291015625, 30.307373046875, 30.316650390625, 30.30908203125, 30.330322265625, 30.30712890625]}
+CLOCK_SAMPLES [{'monotonic': 3901196.061162109, 'exit': 0, 'reading': 'GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 2302, 12481, 0'}]
+SASS {
+  "_Z8chain_16PKfPfPyijff": {
+    "all_static_instructions": 88,
+    "all_histogram": {
+      "LDC": 1,
+      "S2R": 1,
+      "LDC.64": 4,
+      "LDCU.64": 2,
+      "SHF.L.U32": 1,
+      "IMAD.WIDE.U32": 3,
+      "LDG.E": 16,
+      "LDCU": 1,
+      "MOV": 1,
+      "UMOV": 1,
+      "CS2UR": 1,
+      "UIADD3": 1,
+      "FFMA": 16,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 2,
+      "BRA": 2,
+      "CS2R": 1,
+      "STG.E": 16,
+      "IADD.64": 1,
+      "EXIT": 2,
+      "SHF.R.U32.HI": 1,
+      "STG.E.64": 1,
+      "NOP": 12
+    },
+    "between_clocks_histogram": {
+      "LDC.64": 1,
+      "LDCU.64": 1,
+      "UIADD3": 1,
+      "FFMA": 16,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 1,
+      "BRA": 1
+    },
+    "loop_histogram": {
+      "UIADD3": 1,
+      "FFMA": 16,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 1,
+      "BRA": 1
+    },
+    "clock_reads": [
+      "Instr(addr='01b0', opcode='CS2UR', operands='UR8, SR_CLOCKLO')",
+      "Instr(addr='0320', opcode='CS2R', operands='R4, SR_CLOCKLO')"
+    ],
+    "spills": 0,
+    "empty_loop_eliminated": false
+  },
+  "_Z7chain_4PKfPfPyijff": {
+    "all_static_instructions": 88,
+    "all_histogram": {
+      "LDC": 1,
+      "S2R": 1,
+      "LDC.64": 4,
+      "LDCU.64": 2,
+      "SHF.L.U32": 1,
+      "IMAD.WIDE.U32": 3,
+      "LDG.E": 16,
+      "LDCU": 1,
+      "MOV": 1,
+      "UMOV": 1,
+      "CS2UR": 1,
+      "UIADD3": 1,
+      "FFMA": 16,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 2,
+      "BRA": 2,
+      "CS2R": 1,
+      "STG.E": 16,
+      "IADD.64": 1,
+      "EXIT": 2,
+      "SHF.R.U32.HI": 1,
+      "STG.E.64": 1,
+      "NOP": 12
+    },
+    "between_clocks_histogram": {
+      "LDC.64": 1,
+      "LDCU.64": 1,
+      "UIADD3": 1,
+      "FFMA": 16,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 1,
+      "BRA": 1
+    },
+    "loop_histogram": {
+      "UIADD3": 1,
+      "FFMA": 16,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 1,
+      "BRA": 1
+    },
+    "clock_reads": [
+      "Instr(addr='01b0', opcode='CS2UR', operands='UR8, SR_CLOCKLO')",
+      "Instr(addr='0320', opcode='CS2R', operands='R4, SR_CLOCKLO')"
+    ],
+    "spills": 0,
+    "empty_loop_eliminated": false
+  },
+  "_Z7chain_1PKfPfPyijff": {
+    "all_static_instructions": 88,
+    "all_histogram": {
+      "LDC": 1,
+      "S2R": 1,
+      "LDC.64": 4,
+      "LDCU.64": 2,
+      "SHF.L.U32": 1,
+      "IMAD.WIDE.U32": 3,
+      "LDG.E": 16,
+      "LDCU": 1,
+      "MOV": 1,
+      "UMOV": 1,
+      "CS2UR": 1,
+      "FFMA": 16,
+      "UIADD3": 1,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 2,
+      "BRA": 2,
+      "CS2R": 1,
+      "STG.E": 16,
+      "IADD.64": 1,
+      "EXIT": 2,
+      "SHF.R.U32.HI": 1,
+      "STG.E.64": 1,
+      "NOP": 12
+    },
+    "between_clocks_histogram": {
+      "LDC.64": 1,
+      "LDCU.64": 1,
+      "FFMA": 16,
+      "UIADD3": 1,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 1,
+      "BRA": 1
+    },
+    "loop_histogram": {
+      "FFMA": 16,
+      "UIADD3": 1,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 1,
+      "BRA": 1
+    },
+    "clock_reads": [
+      "Instr(addr='01b0', opcode='CS2UR', operands='UR8, SR_CLOCKLO')",
+      "Instr(addr='0320', opcode='CS2R', operands='R4, SR_CLOCKLO')"
+    ],
+    "spills": 0,
+    "empty_loop_eliminated": false
+  },
+  "_Z7chain_0PKfPfPyijff": {
+    "all_static_instructions": 64,
+    "all_histogram": {
+      "LDC": 1,
+      "S2R": 1,
+      "LDC.64": 3,
+      "LDCU.64": 1,
+      "SHF.L.U32": 1,
+      "IMAD.WIDE.U32": 3,
+      "LDG.E": 16,
+      "CS2UR": 1,
+      "CS2R": 1,
+      "LOP3.LUT": 1,
+      "STG.E": 16,
+      "IADD.64": 1,
+      "EXIT": 2,
+      "SHF.R.U32.HI": 1,
+      "STG.E.64": 1,
+      "BRA": 1,
+      "NOP": 13
+    },
+    "between_clocks_histogram": {},
+    "loop_histogram": {},
+    "clock_reads": [
+      "Instr(addr='0180', opcode='CS2UR', operands='UR6, SR_CLOCKLO')",
+      "Instr(addr='0190', opcode='CS2R', operands='R4, SR_CLOCKLO')"
+    ],
+    "spills": 0,
+    "empty_loop_eliminated": true
+  }
+}
+ProbeVerdict(passed=True, max_diff=0.0, numeric=True, found=True, reason='', contracts=(ProbeContract(index=1, verdict='PASS', raw='0.0', note='reg-chain samples=192 elements=245760'),), reading=None)

@@ -1,0 +1,10 @@
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]n=1 elements=1 max_diff=0.0 guards=PASS finite=PASS
+[[N]]n=31 elements=31 max_diff=0.0 guards=PASS finite=PASS
+[[N]]n=255 elements=255 max_diff=0.0 guards=PASS finite=PASS
+[[N]]n=256 elements=256 max_diff=0.0 guards=PASS finite=PASS
+[[N]]n=257 elements=257 max_diff=0.0 guards=PASS finite=PASS
+[[N]]n=1023 elements=1023 max_diff=0.0 guards=PASS finite=PASS
+[[N]]n=4097 elements=4097 max_diff=0.0 guards=PASS finite=PASS
+PROBE PASS max_diff=0.0 # launch-readback samples=7 elements=5920

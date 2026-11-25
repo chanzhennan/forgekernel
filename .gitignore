@@ -13,3 +13,10 @@ __pycache__/
 # This machine: GPU, ssh host, credentials. Never committed.
 local.env
 uv.lock
+
+# Local CUDA SDK snapshots and build products from GPU validation.
+/probes/pro6000/logs-006/public-headers/
+/probes/pro6000/logs/build/
+# Generated task snapshots retain results/config; their copied README links point outside the snapshot.
+/probes/pro6000/logs-009/generated/runs/*/operators/*/README.md
+/probes/pro6000/logs-010/generated/runs/*/operators/*/README.md

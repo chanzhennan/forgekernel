@@ -1,0 +1,15 @@
+========= COMPUTE-SANITIZER
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]mode=0 blocks=1 elements=512 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=0 blocks=2 elements=1024 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=0 blocks=4 elements=2048 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=0 blocks=8 elements=4096 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=0 blocks=16 elements=8192 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=1 blocks=1 elements=512 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=1 blocks=2 elements=1024 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=1 blocks=4 elements=2048 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=1 blocks=8 elements=4096 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=1 blocks=16 elements=8192 max_abs=0 max_rel=0 guards=PASS finite=PASS
+PROBE PASS max_diff=0.0 # cp-async samples=10 elements=31744
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

@@ -1,0 +1,6 @@
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]mode=0 sizes=22 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=1 sizes=22 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=2 sizes=22 max_abs=0 max_rel=0 guards=PASS finite=PASS
+PROBE PASS max_diff=0.0 # warp-shuffle samples=66 input_elements=50439 output_elements=34161

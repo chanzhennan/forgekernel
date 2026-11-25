@@ -1,0 +1,8 @@
+{
+  "probes/pro6000/mufu_f2fp.cu": "d4df04d060f50da60420b0a74b176fd391af85249abb53c7d315ce617a759574",
+  "probes/pro6000/run_mufu_f2fp.py": "b1d6a844c7daf484027013de3ce3b7721057ec9c5c1e2cdf6a491fb8763dd554",
+  "probes/pro6000/audit_mufu_f2fp.py": "78cf5a73db9c20530a41b061c9a212c121c2e0f40851c4278b1cac304f0f10e5",
+  "src/forgekernel/card_template/eval/leaderboard.py": "f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228",
+  "skills/sass/sass_tools.py": "fee39837a1b12226c8f889d1ca50c4e77fd73b12bfd34ad1d9ccf5cc5f24a5ef",
+  "src/forgekernel/loop/parse.py": "bba4426f0cf91cdc5ceff06114dd2f1a9f154c33935d5cf0480b72330f735273"
+}

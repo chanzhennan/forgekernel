@@ -1,0 +1,1 @@
+ProbeVerdict(passed=True, max_diff=5.960464e-08, numeric=True, found=True, reason='', contracts=(ProbeContract(index=1, verdict='PASS', raw='5.960464e-08', note='mufu-f2fp samples=240 elements=737280 pack_cases=8'),), reading=None)

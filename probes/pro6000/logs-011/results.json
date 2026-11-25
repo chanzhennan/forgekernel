@@ -1,0 +1,2969 @@
+{
+  "rows": [
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 16,
+      "repeat": 1,
+      "warp_ticks": [
+        8316
+      ],
+      "cycles_per_round": [
+        32.484375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 4,
+      "repeat": 1,
+      "warp_ticks": [
+        8647
+      ],
+      "cycles_per_round": [
+        33.77734375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 1,
+      "repeat": 1,
+      "warp_ticks": [
+        20127
+      ],
+      "cycles_per_round": [
+        78.62109375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 0,
+      "repeat": 1,
+      "warp_ticks": [
+        1
+      ],
+      "cycles_per_round": [
+        0.00390625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 0,
+      "repeat": 2,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.03515625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 1,
+      "repeat": 2,
+      "warp_ticks": [
+        20093
+      ],
+      "cycles_per_round": [
+        78.48828125
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 4,
+      "repeat": 2,
+      "warp_ticks": [
+        8574
+      ],
+      "cycles_per_round": [
+        33.4921875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 16,
+      "repeat": 2,
+      "warp_ticks": [
+        8314
+      ],
+      "cycles_per_round": [
+        32.4765625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 16,
+      "repeat": 3,
+      "warp_ticks": [
+        8317
+      ],
+      "cycles_per_round": [
+        32.48828125
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 4,
+      "repeat": 3,
+      "warp_ticks": [
+        8573
+      ],
+      "cycles_per_round": [
+        33.48828125
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 1,
+      "repeat": 3,
+      "warp_ticks": [
+        20090
+      ],
+      "cycles_per_round": [
+        78.4765625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 0,
+      "repeat": 3,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.03515625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 0,
+      "repeat": 4,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.03515625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 1,
+      "repeat": 4,
+      "warp_ticks": [
+        20092
+      ],
+      "cycles_per_round": [
+        78.484375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 4,
+      "repeat": 4,
+      "warp_ticks": [
+        8571
+      ],
+      "cycles_per_round": [
+        33.48046875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 16,
+      "repeat": 4,
+      "warp_ticks": [
+        8311
+      ],
+      "cycles_per_round": [
+        32.46484375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 16,
+      "repeat": 5,
+      "warp_ticks": [
+        8313
+      ],
+      "cycles_per_round": [
+        32.47265625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 4,
+      "repeat": 5,
+      "warp_ticks": [
+        8566
+      ],
+      "cycles_per_round": [
+        33.4609375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 1,
+      "repeat": 5,
+      "warp_ticks": [
+        20094
+      ],
+      "cycles_per_round": [
+        78.4921875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 0,
+      "repeat": 5,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.03515625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 0,
+      "repeat": 6,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.03515625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 1,
+      "repeat": 6,
+      "warp_ticks": [
+        20091
+      ],
+      "cycles_per_round": [
+        78.48046875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 4,
+      "repeat": 6,
+      "warp_ticks": [
+        8571
+      ],
+      "cycles_per_round": [
+        33.48046875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 16,
+      "repeat": 6,
+      "warp_ticks": [
+        8308
+      ],
+      "cycles_per_round": [
+        32.453125
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 16,
+      "repeat": 7,
+      "warp_ticks": [
+        8310
+      ],
+      "cycles_per_round": [
+        32.4609375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 4,
+      "repeat": 7,
+      "warp_ticks": [
+        8568
+      ],
+      "cycles_per_round": [
+        33.46875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 1,
+      "repeat": 7,
+      "warp_ticks": [
+        20092
+      ],
+      "cycles_per_round": [
+        78.484375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 0,
+      "repeat": 7,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.03515625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 16,
+      "repeat": 1,
+      "warp_ticks": [
+        31355
+      ],
+      "cycles_per_round": [
+        30.6201171875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 4,
+      "repeat": 1,
+      "warp_ticks": [
+        32380
+      ],
+      "cycles_per_round": [
+        31.62109375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 1,
+      "repeat": 1,
+      "warp_ticks": [
+        78462
+      ],
+      "cycles_per_round": [
+        76.623046875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 0,
+      "repeat": 1,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.0087890625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 0,
+      "repeat": 2,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.0087890625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 1,
+      "repeat": 2,
+      "warp_ticks": [
+        78460
+      ],
+      "cycles_per_round": [
+        76.62109375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 4,
+      "repeat": 2,
+      "warp_ticks": [
+        32377
+      ],
+      "cycles_per_round": [
+        31.6181640625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 16,
+      "repeat": 2,
+      "warp_ticks": [
+        31357
+      ],
+      "cycles_per_round": [
+        30.6220703125
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 16,
+      "repeat": 3,
+      "warp_ticks": [
+        31356
+      ],
+      "cycles_per_round": [
+        30.62109375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 4,
+      "repeat": 3,
+      "warp_ticks": [
+        32377
+      ],
+      "cycles_per_round": [
+        31.6181640625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 1,
+      "repeat": 3,
+      "warp_ticks": [
+        78462
+      ],
+      "cycles_per_round": [
+        76.623046875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 0,
+      "repeat": 3,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.0087890625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 0,
+      "repeat": 4,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.0087890625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 1,
+      "repeat": 4,
+      "warp_ticks": [
+        78456
+      ],
+      "cycles_per_round": [
+        76.6171875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 4,
+      "repeat": 4,
+      "warp_ticks": [
+        32377
+      ],
+      "cycles_per_round": [
+        31.6181640625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 16,
+      "repeat": 4,
+      "warp_ticks": [
+        31353
+      ],
+      "cycles_per_round": [
+        30.6181640625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 16,
+      "repeat": 5,
+      "warp_ticks": [
+        31353
+      ],
+      "cycles_per_round": [
+        30.6181640625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 4,
+      "repeat": 5,
+      "warp_ticks": [
+        32377
+      ],
+      "cycles_per_round": [
+        31.6181640625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 1,
+      "repeat": 5,
+      "warp_ticks": [
+        78457
+      ],
+      "cycles_per_round": [
+        76.6181640625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 0,
+      "repeat": 5,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.0087890625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 0,
+      "repeat": 6,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.0087890625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 1,
+      "repeat": 6,
+      "warp_ticks": [
+        78460
+      ],
+      "cycles_per_round": [
+        76.62109375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 4,
+      "repeat": 6,
+      "warp_ticks": [
+        32378
+      ],
+      "cycles_per_round": [
+        31.619140625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 16,
+      "repeat": 6,
+      "warp_ticks": [
+        31355
+      ],
+      "cycles_per_round": [
+        30.6201171875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 16,
+      "repeat": 7,
+      "warp_ticks": [
+        31355
+      ],
+      "cycles_per_round": [
+        30.6201171875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 4,
+      "repeat": 7,
+      "warp_ticks": [
+        32379
+      ],
+      "cycles_per_round": [
+        31.6201171875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 1,
+      "repeat": 7,
+      "warp_ticks": [
+        78456
+      ],
+      "cycles_per_round": [
+        76.6171875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 0,
+      "repeat": 7,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.0087890625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 16,
+      "repeat": 1,
+      "warp_ticks": [
+        123513
+      ],
+      "cycles_per_round": [
+        30.154541015625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 4,
+      "repeat": 1,
+      "warp_ticks": [
+        127611
+      ],
+      "cycles_per_round": [
+        31.155029296875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 1,
+      "repeat": 1,
+      "warp_ticks": [
+        311934
+      ],
+      "cycles_per_round": [
+        76.15576171875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 0,
+      "repeat": 1,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.002197265625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 0,
+      "repeat": 2,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.002197265625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 1,
+      "repeat": 2,
+      "warp_ticks": [
+        311930
+      ],
+      "cycles_per_round": [
+        76.15478515625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 4,
+      "repeat": 2,
+      "warp_ticks": [
+        127609
+      ],
+      "cycles_per_round": [
+        31.154541015625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 16,
+      "repeat": 2,
+      "warp_ticks": [
+        123510
+      ],
+      "cycles_per_round": [
+        30.15380859375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 16,
+      "repeat": 3,
+      "warp_ticks": [
+        123516
+      ],
+      "cycles_per_round": [
+        30.1552734375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 4,
+      "repeat": 3,
+      "warp_ticks": [
+        127611
+      ],
+      "cycles_per_round": [
+        31.155029296875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 1,
+      "repeat": 3,
+      "warp_ticks": [
+        311931
+      ],
+      "cycles_per_round": [
+        76.155029296875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 0,
+      "repeat": 3,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.002197265625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 0,
+      "repeat": 4,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.002197265625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 1,
+      "repeat": 4,
+      "warp_ticks": [
+        311929
+      ],
+      "cycles_per_round": [
+        76.154541015625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 4,
+      "repeat": 4,
+      "warp_ticks": [
+        127608
+      ],
+      "cycles_per_round": [
+        31.154296875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 16,
+      "repeat": 4,
+      "warp_ticks": [
+        123513
+      ],
+      "cycles_per_round": [
+        30.154541015625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 16,
+      "repeat": 5,
+      "warp_ticks": [
+        123515
+      ],
+      "cycles_per_round": [
+        30.155029296875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 4,
+      "repeat": 5,
+      "warp_ticks": [
+        127610
+      ],
+      "cycles_per_round": [
+        31.15478515625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 1,
+      "repeat": 5,
+      "warp_ticks": [
+        311933
+      ],
+      "cycles_per_round": [
+        76.155517578125
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 0,
+      "repeat": 5,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.002197265625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 0,
+      "repeat": 6,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.002197265625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 1,
+      "repeat": 6,
+      "warp_ticks": [
+        311929
+      ],
+      "cycles_per_round": [
+        76.154541015625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 4,
+      "repeat": 6,
+      "warp_ticks": [
+        127610
+      ],
+      "cycles_per_round": [
+        31.15478515625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 16,
+      "repeat": 6,
+      "warp_ticks": [
+        123517
+      ],
+      "cycles_per_round": [
+        30.155517578125
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 16,
+      "repeat": 7,
+      "warp_ticks": [
+        123513
+      ],
+      "cycles_per_round": [
+        30.154541015625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 4,
+      "repeat": 7,
+      "warp_ticks": [
+        127615
+      ],
+      "cycles_per_round": [
+        31.156005859375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 1,
+      "repeat": 7,
+      "warp_ticks": [
+        311930
+      ],
+      "cycles_per_round": [
+        76.15478515625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 0,
+      "repeat": 7,
+      "warp_ticks": [
+        9
+      ],
+      "cycles_per_round": [
+        0.002197265625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 16,
+      "repeat": 1,
+      "warp_ticks": [
+        8570,
+        8922,
+        8970,
+        8986
+      ],
+      "cycles_per_round": [
+        33.4765625,
+        34.8515625,
+        35.0390625,
+        35.1015625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 4,
+      "repeat": 1,
+      "warp_ticks": [
+        9325,
+        9258,
+        9274,
+        9226
+      ],
+      "cycles_per_round": [
+        36.42578125,
+        36.1640625,
+        36.2265625,
+        36.0390625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 1,
+      "repeat": 1,
+      "warp_ticks": [
+        20808,
+        20776,
+        20632,
+        20841
+      ],
+      "cycles_per_round": [
+        81.28125,
+        81.15625,
+        80.59375,
+        81.41015625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 0,
+      "repeat": 1,
+      "warp_ticks": [
+        87,
+        83,
+        79,
+        87
+      ],
+      "cycles_per_round": [
+        0.33984375,
+        0.32421875,
+        0.30859375,
+        0.33984375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 0,
+      "repeat": 2,
+      "warp_ticks": [
+        91,
+        91,
+        87,
+        87
+      ],
+      "cycles_per_round": [
+        0.35546875,
+        0.35546875,
+        0.33984375,
+        0.33984375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 1,
+      "repeat": 2,
+      "warp_ticks": [
+        20564,
+        20740,
+        20790,
+        20660
+      ],
+      "cycles_per_round": [
+        80.328125,
+        81.015625,
+        81.2109375,
+        80.703125
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 4,
+      "repeat": 2,
+      "warp_ticks": [
+        9181,
+        9229,
+        9245,
+        9020
+      ],
+      "cycles_per_round": [
+        35.86328125,
+        36.05078125,
+        36.11328125,
+        35.234375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 16,
+      "repeat": 2,
+      "warp_ticks": [
+        9051,
+        9035,
+        8939,
+        9017
+      ],
+      "cycles_per_round": [
+        35.35546875,
+        35.29296875,
+        34.91796875,
+        35.22265625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 16,
+      "repeat": 3,
+      "warp_ticks": [
+        8619,
+        8923,
+        8971,
+        8987
+      ],
+      "cycles_per_round": [
+        33.66796875,
+        34.85546875,
+        35.04296875,
+        35.10546875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 4,
+      "repeat": 3,
+      "warp_ticks": [
+        9323,
+        9256,
+        9272,
+        9224
+      ],
+      "cycles_per_round": [
+        36.41796875,
+        36.15625,
+        36.21875,
+        36.03125
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 1,
+      "repeat": 3,
+      "warp_ticks": [
+        20506,
+        20730,
+        20698,
+        20763
+      ],
+      "cycles_per_round": [
+        80.1015625,
+        80.9765625,
+        80.8515625,
+        81.10546875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 0,
+      "repeat": 3,
+      "warp_ticks": [
+        87,
+        87,
+        83,
+        79
+      ],
+      "cycles_per_round": [
+        0.33984375,
+        0.33984375,
+        0.32421875,
+        0.30859375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 0,
+      "repeat": 4,
+      "warp_ticks": [
+        91,
+        91,
+        87,
+        87
+      ],
+      "cycles_per_round": [
+        0.35546875,
+        0.35546875,
+        0.33984375,
+        0.33984375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 1,
+      "repeat": 4,
+      "warp_ticks": [
+        20668,
+        20732,
+        20782,
+        20636
+      ],
+      "cycles_per_round": [
+        80.734375,
+        80.984375,
+        81.1796875,
+        80.609375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 4,
+      "repeat": 4,
+      "warp_ticks": [
+        9095,
+        9240,
+        9256,
+        9159
+      ],
+      "cycles_per_round": [
+        35.52734375,
+        36.09375,
+        36.15625,
+        35.77734375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 16,
+      "repeat": 4,
+      "warp_ticks": [
+        8987,
+        8971,
+        9020,
+        8907
+      ],
+      "cycles_per_round": [
+        35.10546875,
+        35.04296875,
+        35.234375,
+        34.79296875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 16,
+      "repeat": 5,
+      "warp_ticks": [
+        8560,
+        8912,
+        8960,
+        8976
+      ],
+      "cycles_per_round": [
+        33.4375,
+        34.8125,
+        35.0,
+        35.0625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 4,
+      "repeat": 5,
+      "warp_ticks": [
+        9325,
+        9242,
+        9258,
+        9274
+      ],
+      "cycles_per_round": [
+        36.42578125,
+        36.1015625,
+        36.1640625,
+        36.2265625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 1,
+      "repeat": 5,
+      "warp_ticks": [
+        20823,
+        20759,
+        20663,
+        20839
+      ],
+      "cycles_per_round": [
+        81.33984375,
+        81.08984375,
+        80.71484375,
+        81.40234375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 0,
+      "repeat": 5,
+      "warp_ticks": [
+        87,
+        83,
+        79,
+        87
+      ],
+      "cycles_per_round": [
+        0.33984375,
+        0.32421875,
+        0.30859375,
+        0.33984375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 0,
+      "repeat": 6,
+      "warp_ticks": [
+        91,
+        91,
+        87,
+        87
+      ],
+      "cycles_per_round": [
+        0.35546875,
+        0.35546875,
+        0.33984375,
+        0.33984375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 1,
+      "repeat": 6,
+      "warp_ticks": [
+        20644,
+        20740,
+        20790,
+        20676
+      ],
+      "cycles_per_round": [
+        80.640625,
+        81.015625,
+        81.2109375,
+        80.765625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 4,
+      "repeat": 6,
+      "warp_ticks": [
+        9208,
+        9240,
+        9224,
+        8967
+      ],
+      "cycles_per_round": [
+        35.96875,
+        36.09375,
+        36.03125,
+        35.02734375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 16,
+      "repeat": 6,
+      "warp_ticks": [
+        9036,
+        9052,
+        8924,
+        8986
+      ],
+      "cycles_per_round": [
+        35.296875,
+        35.359375,
+        34.859375,
+        35.1015625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 16,
+      "repeat": 7,
+      "warp_ticks": [
+        8614,
+        8918,
+        8966,
+        8982
+      ],
+      "cycles_per_round": [
+        33.6484375,
+        34.8359375,
+        35.0234375,
+        35.0859375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 4,
+      "repeat": 7,
+      "warp_ticks": [
+        9329,
+        9262,
+        9278,
+        9230
+      ],
+      "cycles_per_round": [
+        36.44140625,
+        36.1796875,
+        36.2421875,
+        36.0546875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 1,
+      "repeat": 7,
+      "warp_ticks": [
+        20507,
+        20731,
+        20699,
+        20764
+      ],
+      "cycles_per_round": [
+        80.10546875,
+        80.98046875,
+        80.85546875,
+        81.109375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 0,
+      "repeat": 7,
+      "warp_ticks": [
+        87,
+        87,
+        83,
+        79
+      ],
+      "cycles_per_round": [
+        0.33984375,
+        0.33984375,
+        0.32421875,
+        0.30859375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 16,
+      "repeat": 1,
+      "warp_ticks": [
+        31661,
+        31965,
+        32013,
+        32029
+      ],
+      "cycles_per_round": [
+        30.9189453125,
+        31.2158203125,
+        31.2626953125,
+        31.2783203125
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 4,
+      "repeat": 1,
+      "warp_ticks": [
+        33123,
+        33040,
+        33056,
+        33072
+      ],
+      "cycles_per_round": [
+        32.3466796875,
+        32.265625,
+        32.28125,
+        32.296875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 1,
+      "repeat": 1,
+      "warp_ticks": [
+        79190,
+        79126,
+        79078,
+        79206
+      ],
+      "cycles_per_round": [
+        77.333984375,
+        77.271484375,
+        77.224609375,
+        77.349609375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 0,
+      "repeat": 1,
+      "warp_ticks": [
+        87,
+        83,
+        79,
+        87
+      ],
+      "cycles_per_round": [
+        0.0849609375,
+        0.0810546875,
+        0.0771484375,
+        0.0849609375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 0,
+      "repeat": 2,
+      "warp_ticks": [
+        91,
+        91,
+        87,
+        87
+      ],
+      "cycles_per_round": [
+        0.0888671875,
+        0.0888671875,
+        0.0849609375,
+        0.0849609375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 1,
+      "repeat": 2,
+      "warp_ticks": [
+        78907,
+        79115,
+        79165,
+        79035
+      ],
+      "cycles_per_round": [
+        77.0576171875,
+        77.2607421875,
+        77.3095703125,
+        77.1826171875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 4,
+      "repeat": 2,
+      "warp_ticks": [
+        32986,
+        33034,
+        33050,
+        32777
+      ],
+      "cycles_per_round": [
+        32.212890625,
+        32.259765625,
+        32.275390625,
+        32.0087890625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 16,
+      "repeat": 2,
+      "warp_ticks": [
+        32094,
+        32078,
+        31982,
+        32060
+      ],
+      "cycles_per_round": [
+        31.341796875,
+        31.326171875,
+        31.232421875,
+        31.30859375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 16,
+      "repeat": 3,
+      "warp_ticks": [
+        31604,
+        31956,
+        32004,
+        32020
+      ],
+      "cycles_per_round": [
+        30.86328125,
+        31.20703125,
+        31.25390625,
+        31.26953125
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 4,
+      "repeat": 3,
+      "warp_ticks": [
+        33144,
+        33061,
+        33077,
+        33093
+      ],
+      "cycles_per_round": [
+        32.3671875,
+        32.2861328125,
+        32.3017578125,
+        32.3173828125
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 1,
+      "repeat": 3,
+      "warp_ticks": [
+        78877,
+        79101,
+        79069,
+        79134
+      ],
+      "cycles_per_round": [
+        77.0283203125,
+        77.2470703125,
+        77.2158203125,
+        77.279296875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 0,
+      "repeat": 3,
+      "warp_ticks": [
+        87,
+        87,
+        83,
+        79
+      ],
+      "cycles_per_round": [
+        0.0849609375,
+        0.0849609375,
+        0.0810546875,
+        0.0771484375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 0,
+      "repeat": 4,
+      "warp_ticks": [
+        91,
+        91,
+        87,
+        87
+      ],
+      "cycles_per_round": [
+        0.0888671875,
+        0.0888671875,
+        0.0849609375,
+        0.0849609375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 1,
+      "repeat": 4,
+      "warp_ticks": [
+        79019,
+        79115,
+        79165,
+        79051
+      ],
+      "cycles_per_round": [
+        77.1669921875,
+        77.2607421875,
+        77.3095703125,
+        77.1982421875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 4,
+      "repeat": 4,
+      "warp_ticks": [
+        32897,
+        33042,
+        33058,
+        32961
+      ],
+      "cycles_per_round": [
+        32.1259765625,
+        32.267578125,
+        32.283203125,
+        32.1884765625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 16,
+      "repeat": 4,
+      "warp_ticks": [
+        32018,
+        32002,
+        32051,
+        31938
+      ],
+      "cycles_per_round": [
+        31.267578125,
+        31.251953125,
+        31.2998046875,
+        31.189453125
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 16,
+      "repeat": 5,
+      "warp_ticks": [
+        31609,
+        31961,
+        32009,
+        32025
+      ],
+      "cycles_per_round": [
+        30.8681640625,
+        31.2119140625,
+        31.2587890625,
+        31.2744140625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 4,
+      "repeat": 5,
+      "warp_ticks": [
+        33125,
+        33042,
+        33058,
+        33074
+      ],
+      "cycles_per_round": [
+        32.3486328125,
+        32.267578125,
+        32.283203125,
+        32.298828125
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 1,
+      "repeat": 5,
+      "warp_ticks": [
+        79200,
+        79136,
+        79088,
+        79216
+      ],
+      "cycles_per_round": [
+        77.34375,
+        77.28125,
+        77.234375,
+        77.359375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 0,
+      "repeat": 5,
+      "warp_ticks": [
+        87,
+        83,
+        79,
+        87
+      ],
+      "cycles_per_round": [
+        0.0849609375,
+        0.0810546875,
+        0.0771484375,
+        0.0849609375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 0,
+      "repeat": 6,
+      "warp_ticks": [
+        91,
+        91,
+        87,
+        87
+      ],
+      "cycles_per_round": [
+        0.0888671875,
+        0.0888671875,
+        0.0849609375,
+        0.0849609375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 1,
+      "repeat": 6,
+      "warp_ticks": [
+        79017,
+        79113,
+        79163,
+        79049
+      ],
+      "cycles_per_round": [
+        77.1650390625,
+        77.2587890625,
+        77.3076171875,
+        77.1962890625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 4,
+      "repeat": 6,
+      "warp_ticks": [
+        32996,
+        33044,
+        33060,
+        32883
+      ],
+      "cycles_per_round": [
+        32.22265625,
+        32.26953125,
+        32.28515625,
+        32.1123046875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 16,
+      "repeat": 6,
+      "warp_ticks": [
+        32078,
+        32062,
+        31950,
+        32044
+      ],
+      "cycles_per_round": [
+        31.326171875,
+        31.310546875,
+        31.201171875,
+        31.29296875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 16,
+      "repeat": 7,
+      "warp_ticks": [
+        31599,
+        31951,
+        31999,
+        32015
+      ],
+      "cycles_per_round": [
+        30.8583984375,
+        31.2021484375,
+        31.2490234375,
+        31.2646484375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 4,
+      "repeat": 7,
+      "warp_ticks": [
+        33129,
+        33046,
+        33062,
+        33078
+      ],
+      "cycles_per_round": [
+        32.3525390625,
+        32.271484375,
+        32.287109375,
+        32.302734375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 1,
+      "repeat": 7,
+      "warp_ticks": [
+        78883,
+        79107,
+        79075,
+        79140
+      ],
+      "cycles_per_round": [
+        77.0341796875,
+        77.2529296875,
+        77.2216796875,
+        77.28515625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 0,
+      "repeat": 7,
+      "warp_ticks": [
+        87,
+        87,
+        83,
+        79
+      ],
+      "cycles_per_round": [
+        0.0849609375,
+        0.0849609375,
+        0.0810546875,
+        0.0771484375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 16,
+      "repeat": 1,
+      "warp_ticks": [
+        123814,
+        124118,
+        124166,
+        124182
+      ],
+      "cycles_per_round": [
+        30.22802734375,
+        30.30224609375,
+        30.31396484375,
+        30.31787109375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 4,
+      "repeat": 1,
+      "warp_ticks": [
+        128368,
+        128285,
+        128301,
+        128317
+      ],
+      "cycles_per_round": [
+        31.33984375,
+        31.319580078125,
+        31.323486328125,
+        31.327392578125
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 1,
+      "repeat": 1,
+      "warp_ticks": [
+        312647,
+        312615,
+        312471,
+        312680
+      ],
+      "cycles_per_round": [
+        76.329833984375,
+        76.322021484375,
+        76.286865234375,
+        76.337890625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 0,
+      "repeat": 1,
+      "warp_ticks": [
+        87,
+        83,
+        79,
+        87
+      ],
+      "cycles_per_round": [
+        0.021240234375,
+        0.020263671875,
+        0.019287109375,
+        0.021240234375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 0,
+      "repeat": 2,
+      "warp_ticks": [
+        91,
+        91,
+        87,
+        87
+      ],
+      "cycles_per_round": [
+        0.022216796875,
+        0.022216796875,
+        0.021240234375,
+        0.021240234375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 1,
+      "repeat": 2,
+      "warp_ticks": [
+        312490,
+        312586,
+        312636,
+        312458
+      ],
+      "cycles_per_round": [
+        76.29150390625,
+        76.31494140625,
+        76.3271484375,
+        76.28369140625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 4,
+      "repeat": 2,
+      "warp_ticks": [
+        128222,
+        128270,
+        128286,
+        128013
+      ],
+      "cycles_per_round": [
+        31.30419921875,
+        31.31591796875,
+        31.31982421875,
+        31.253173828125
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 16,
+      "repeat": 2,
+      "warp_ticks": [
+        124253,
+        124237,
+        124141,
+        124219
+      ],
+      "cycles_per_round": [
+        30.335205078125,
+        30.331298828125,
+        30.307861328125,
+        30.326904296875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 16,
+      "repeat": 3,
+      "warp_ticks": [
+        123715,
+        124115,
+        124163,
+        124179
+      ],
+      "cycles_per_round": [
+        30.203857421875,
+        30.301513671875,
+        30.313232421875,
+        30.317138671875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 4,
+      "repeat": 3,
+      "warp_ticks": [
+        128371,
+        128304,
+        128320,
+        128272
+      ],
+      "cycles_per_round": [
+        31.340576171875,
+        31.32421875,
+        31.328125,
+        31.31640625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 1,
+      "repeat": 3,
+      "warp_ticks": [
+        312411,
+        312587,
+        312555,
+        312620
+      ],
+      "cycles_per_round": [
+        76.272216796875,
+        76.315185546875,
+        76.307373046875,
+        76.3232421875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 0,
+      "repeat": 3,
+      "warp_ticks": [
+        87,
+        87,
+        83,
+        79
+      ],
+      "cycles_per_round": [
+        0.021240234375,
+        0.021240234375,
+        0.020263671875,
+        0.019287109375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 0,
+      "repeat": 4,
+      "warp_ticks": [
+        91,
+        91,
+        87,
+        87
+      ],
+      "cycles_per_round": [
+        0.022216796875,
+        0.022216796875,
+        0.021240234375,
+        0.021240234375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 1,
+      "repeat": 4,
+      "warp_ticks": [
+        312535,
+        312583,
+        312633,
+        312503
+      ],
+      "cycles_per_round": [
+        76.302490234375,
+        76.314208984375,
+        76.326416015625,
+        76.294677734375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 4,
+      "repeat": 4,
+      "warp_ticks": [
+        128048,
+        128289,
+        128273,
+        128208
+      ],
+      "cycles_per_round": [
+        31.26171875,
+        31.320556640625,
+        31.316650390625,
+        31.30078125
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 16,
+      "repeat": 4,
+      "warp_ticks": [
+        124185,
+        124169,
+        124218,
+        124105
+      ],
+      "cycles_per_round": [
+        30.318603515625,
+        30.314697265625,
+        30.32666015625,
+        30.299072265625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 16,
+      "repeat": 5,
+      "warp_ticks": [
+        123770,
+        124122,
+        124170,
+        124186
+      ],
+      "cycles_per_round": [
+        30.21728515625,
+        30.30322265625,
+        30.31494140625,
+        30.31884765625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 4,
+      "repeat": 5,
+      "warp_ticks": [
+        128361,
+        128294,
+        128310,
+        128262
+      ],
+      "cycles_per_round": [
+        31.338134765625,
+        31.32177734375,
+        31.32568359375,
+        31.31396484375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 1,
+      "repeat": 5,
+      "warp_ticks": [
+        312681,
+        312617,
+        312489,
+        312665
+      ],
+      "cycles_per_round": [
+        76.338134765625,
+        76.322509765625,
+        76.291259765625,
+        76.334228515625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 0,
+      "repeat": 5,
+      "warp_ticks": [
+        87,
+        83,
+        79,
+        87
+      ],
+      "cycles_per_round": [
+        0.021240234375,
+        0.020263671875,
+        0.019287109375,
+        0.021240234375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 0,
+      "repeat": 6,
+      "warp_ticks": [
+        91,
+        91,
+        87,
+        87
+      ],
+      "cycles_per_round": [
+        0.022216796875,
+        0.022216796875,
+        0.021240234375,
+        0.021240234375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 1,
+      "repeat": 6,
+      "warp_ticks": [
+        312384,
+        312592,
+        312642,
+        312512
+      ],
+      "cycles_per_round": [
+        76.265625,
+        76.31640625,
+        76.32861328125,
+        76.296875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 4,
+      "repeat": 6,
+      "warp_ticks": [
+        128234,
+        128282,
+        128298,
+        128073
+      ],
+      "cycles_per_round": [
+        31.30712890625,
+        31.31884765625,
+        31.32275390625,
+        31.267822265625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 16,
+      "repeat": 6,
+      "warp_ticks": [
+        124258,
+        124242,
+        124146,
+        124224
+      ],
+      "cycles_per_round": [
+        30.33642578125,
+        30.33251953125,
+        30.30908203125,
+        30.328125
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 16,
+      "repeat": 7,
+      "warp_ticks": [
+        123810,
+        124114,
+        124162,
+        124178
+      ],
+      "cycles_per_round": [
+        30.22705078125,
+        30.30126953125,
+        30.31298828125,
+        30.31689453125
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 4,
+      "repeat": 7,
+      "warp_ticks": [
+        128369,
+        128286,
+        128302,
+        128318
+      ],
+      "cycles_per_round": [
+        31.340087890625,
+        31.31982421875,
+        31.32373046875,
+        31.32763671875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 1,
+      "repeat": 7,
+      "warp_ticks": [
+        312443,
+        312571,
+        312539,
+        312604
+      ],
+      "cycles_per_round": [
+        76.280029296875,
+        76.311279296875,
+        76.303466796875,
+        76.3193359375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 0,
+      "repeat": 7,
+      "warp_ticks": [
+        87,
+        87,
+        83,
+        79
+      ],
+      "cycles_per_round": [
+        0.021240234375,
+        0.021240234375,
+        0.020263671875,
+        0.019287109375
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 0,
+      "launches": 7,
+      "median_cycles_per_round": 0.03515625,
+      "min": 0.00390625,
+      "max": 0.03515625,
+      "per_launch_warp_medians": [
+        0.00390625,
+        0.03515625,
+        0.03515625,
+        0.03515625,
+        0.03515625,
+        0.03515625,
+        0.03515625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 1,
+      "launches": 7,
+      "median_cycles_per_round": 78.484375,
+      "min": 78.4765625,
+      "max": 78.62109375,
+      "per_launch_warp_medians": [
+        78.62109375,
+        78.48828125,
+        78.4765625,
+        78.484375,
+        78.4921875,
+        78.48046875,
+        78.484375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 4,
+      "launches": 7,
+      "median_cycles_per_round": 33.48046875,
+      "min": 33.4609375,
+      "max": 33.77734375,
+      "per_launch_warp_medians": [
+        33.77734375,
+        33.4921875,
+        33.48828125,
+        33.48046875,
+        33.4609375,
+        33.48046875,
+        33.46875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 256,
+      "chains": 16,
+      "launches": 7,
+      "median_cycles_per_round": 32.47265625,
+      "min": 32.453125,
+      "max": 32.48828125,
+      "per_launch_warp_medians": [
+        32.484375,
+        32.4765625,
+        32.48828125,
+        32.46484375,
+        32.47265625,
+        32.453125,
+        32.4609375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 0,
+      "launches": 7,
+      "median_cycles_per_round": 0.0087890625,
+      "min": 0.0087890625,
+      "max": 0.0087890625,
+      "per_launch_warp_medians": [
+        0.0087890625,
+        0.0087890625,
+        0.0087890625,
+        0.0087890625,
+        0.0087890625,
+        0.0087890625,
+        0.0087890625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 1,
+      "launches": 7,
+      "median_cycles_per_round": 76.62109375,
+      "min": 76.6171875,
+      "max": 76.623046875,
+      "per_launch_warp_medians": [
+        76.623046875,
+        76.62109375,
+        76.623046875,
+        76.6171875,
+        76.6181640625,
+        76.62109375,
+        76.6171875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 4,
+      "launches": 7,
+      "median_cycles_per_round": 31.6181640625,
+      "min": 31.6181640625,
+      "max": 31.62109375,
+      "per_launch_warp_medians": [
+        31.62109375,
+        31.6181640625,
+        31.6181640625,
+        31.6181640625,
+        31.6181640625,
+        31.619140625,
+        31.6201171875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 1024,
+      "chains": 16,
+      "launches": 7,
+      "median_cycles_per_round": 30.6201171875,
+      "min": 30.6181640625,
+      "max": 30.6220703125,
+      "per_launch_warp_medians": [
+        30.6201171875,
+        30.6220703125,
+        30.62109375,
+        30.6181640625,
+        30.6181640625,
+        30.6201171875,
+        30.6201171875
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 0,
+      "launches": 7,
+      "median_cycles_per_round": 0.002197265625,
+      "min": 0.002197265625,
+      "max": 0.002197265625,
+      "per_launch_warp_medians": [
+        0.002197265625,
+        0.002197265625,
+        0.002197265625,
+        0.002197265625,
+        0.002197265625,
+        0.002197265625,
+        0.002197265625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 1,
+      "launches": 7,
+      "median_cycles_per_round": 76.15478515625,
+      "min": 76.154541015625,
+      "max": 76.15576171875,
+      "per_launch_warp_medians": [
+        76.15576171875,
+        76.15478515625,
+        76.155029296875,
+        76.154541015625,
+        76.155517578125,
+        76.154541015625,
+        76.15478515625
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 4,
+      "launches": 7,
+      "median_cycles_per_round": 31.15478515625,
+      "min": 31.154296875,
+      "max": 31.156005859375,
+      "per_launch_warp_medians": [
+        31.155029296875,
+        31.154541015625,
+        31.155029296875,
+        31.154296875,
+        31.15478515625,
+        31.15478515625,
+        31.156005859375
+      ]
+    },
+    {
+      "threads": 32,
+      "reps": 4096,
+      "chains": 16,
+      "launches": 7,
+      "median_cycles_per_round": 30.154541015625,
+      "min": 30.15380859375,
+      "max": 30.155517578125,
+      "per_launch_warp_medians": [
+        30.154541015625,
+        30.15380859375,
+        30.1552734375,
+        30.154541015625,
+        30.155029296875,
+        30.155517578125,
+        30.154541015625
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 0,
+      "launches": 7,
+      "median_cycles_per_round": 0.33203125,
+      "min": 0.33203125,
+      "max": 0.34765625,
+      "per_launch_warp_medians": [
+        0.33203125,
+        0.34765625,
+        0.33203125,
+        0.34765625,
+        0.33203125,
+        0.34765625,
+        0.33203125
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 1,
+      "launches": 7,
+      "median_cycles_per_round": 80.9140625,
+      "min": 80.859375,
+      "max": 81.21875,
+      "per_launch_warp_medians": [
+        81.21875,
+        80.859375,
+        80.9140625,
+        80.859375,
+        81.21484375,
+        80.890625,
+        80.91796875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 4,
+      "launches": 7,
+      "median_cycles_per_round": 36.1875,
+      "min": 35.935546875,
+      "max": 36.2109375,
+      "per_launch_warp_medians": [
+        36.1953125,
+        35.95703125,
+        36.1875,
+        35.935546875,
+        36.1953125,
+        36.0,
+        36.2109375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 256,
+      "chains": 16,
+      "launches": 7,
+      "median_cycles_per_round": 34.94921875,
+      "min": 34.90625,
+      "max": 35.2578125,
+      "per_launch_warp_medians": [
+        34.9453125,
+        35.2578125,
+        34.94921875,
+        35.07421875,
+        34.90625,
+        35.19921875,
+        34.9296875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 0,
+      "launches": 7,
+      "median_cycles_per_round": 0.0830078125,
+      "min": 0.0830078125,
+      "max": 0.0869140625,
+      "per_launch_warp_medians": [
+        0.0830078125,
+        0.0869140625,
+        0.0830078125,
+        0.0869140625,
+        0.0830078125,
+        0.0869140625,
+        0.0830078125
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 1,
+      "launches": 7,
+      "median_cycles_per_round": 77.2314453125,
+      "min": 77.2216796875,
+      "max": 77.3125,
+      "per_launch_warp_medians": [
+        77.302734375,
+        77.2216796875,
+        77.2314453125,
+        77.2294921875,
+        77.3125,
+        77.2275390625,
+        77.2373046875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 4,
+      "launches": 7,
+      "median_cycles_per_round": 32.2890625,
+      "min": 32.22802734375,
+      "max": 32.3095703125,
+      "per_launch_warp_medians": [
+        32.2890625,
+        32.236328125,
+        32.3095703125,
+        32.22802734375,
+        32.291015625,
+        32.24609375,
+        32.294921875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 1024,
+      "chains": 16,
+      "launches": 7,
+      "median_cycles_per_round": 31.2392578125,
+      "min": 31.2255859375,
+      "max": 31.3173828125,
+      "per_launch_warp_medians": [
+        31.2392578125,
+        31.3173828125,
+        31.23046875,
+        31.259765625,
+        31.2353515625,
+        31.3017578125,
+        31.2255859375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 0,
+      "launches": 7,
+      "median_cycles_per_round": 0.020751953125,
+      "min": 0.020751953125,
+      "max": 0.021728515625,
+      "per_launch_warp_medians": [
+        0.020751953125,
+        0.021728515625,
+        0.020751953125,
+        0.021728515625,
+        0.020751953125,
+        0.021728515625,
+        0.020751953125
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 1,
+      "launches": 7,
+      "median_cycles_per_round": 76.308349609375,
+      "min": 76.30322265625,
+      "max": 76.328369140625,
+      "per_launch_warp_medians": [
+        76.325927734375,
+        76.30322265625,
+        76.311279296875,
+        76.308349609375,
+        76.328369140625,
+        76.306640625,
+        76.307373046875
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 4,
+      "launches": 7,
+      "median_cycles_per_round": 31.32373046875,
+      "min": 31.3087158203125,
+      "max": 31.326171875,
+      "per_launch_warp_medians": [
+        31.325439453125,
+        31.31005859375,
+        31.326171875,
+        31.3087158203125,
+        31.32373046875,
+        31.31298828125,
+        31.32568359375
+      ]
+    },
+    {
+      "threads": 128,
+      "reps": 4096,
+      "chains": 16,
+      "launches": 7,
+      "median_cycles_per_round": 30.30908203125,
+      "min": 30.30712890625,
+      "max": 30.330322265625,
+      "per_launch_warp_medians": [
+        30.30810546875,
+        30.3291015625,
+        30.307373046875,
+        30.316650390625,
+        30.30908203125,
+        30.330322265625,
+        30.30712890625
+      ]
+    }
+  ],
+  "clocks_during_run": [
+    {
+      "monotonic": 3901196.061162109,
+      "exit": 0,
+      "reading": "GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 2302, 12481, 0"
+    }
+  ],
+  "samples_including_warmup": 192,
+  "output_elements": 245760,
+  "numerical_max_diff": 0,
+  "clock_note": "Host samples during run, not synchronized to instruction stamps; no cycles-to-ns conversion."
+}

@@ -378,7 +378,11 @@ def render_kernel_stub(task, check) -> str:
             "", "Value-returning: return the output tensor.", "", "Shapes (one kernel serves all):",
             *shapes.splitlines(), "Inputs:", *ins.splitlines(), "Outputs:", *outs.splitlines(),
             "", "Judged against the task's judge (eval/leaderboard/problem.json, \"reference\")."))
-        return f"""{comment}
+        # Preserve legacy targets; only SM120 has a certified task-level override.
+        # This is an initial stub: replace this line when changing target flags,
+        # rather than appending a second -arch/-gencode directive.
+        target = "// fk-cuda-cflags: -arch=sm_120\n" if task.arch == "sm120" else ""
+        return f"""{target}{comment}
 
 #include <torch/extension.h>
 

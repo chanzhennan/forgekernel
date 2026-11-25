@@ -1,0 +1,5 @@
+9a99871cdea56d0d50245ed0ebf03b9ed7a7901646e880e7aaefcc85496c534a  /ssd3/zhennanc/ForgeKernel/probes/pro6000/wmma_fp16.cu
+7dc4370238eed0427335395024db6ab6c9c3cab699f0b3b244cc1b70b56b87b3  /ssd3/zhennanc/ForgeKernel/probes/pro6000/run_wmma_fp16.py
+f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228  /ssd3/zhennanc/ForgeKernel/src/forgekernel/card_template/eval/leaderboard.py
+068a1600b0d6013bd9ba925a2fbf8615045060ea2d35efc5cb5d48e4d1a1d850  /ssd3/zhennanc/ForgeKernel/probes/pro6000/logs-006/public-headers/mma.h
+b29a342d7ef5b540a2a712b9d7b06cb23d2773e6477fca0c5b3bc7a18601ffa2  /ssd3/zhennanc/ForgeKernel/probes/pro6000/logs-006/public-headers/mma.hpp

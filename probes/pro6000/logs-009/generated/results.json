@@ -1,0 +1,24 @@
+{
+  "kind": "CPU-only task/scaffold configuration; not microbenchmark or model generation",
+  "task_language": "cuda",
+  "loop_language": "cuda-sol",
+  "kb_arch": "sm120",
+  "kernel_file": "kernel.cu",
+  "prompt_template": "/ssd1/zhennanc/pro6000-task-integration-009-20261124/meta/cuda/student_prompt.md",
+  "prompt_render": "PASS",
+  "submit_CUTE_DSL_ARCH": "sm_120a",
+  "generated_stub_flags": [
+    "-O3",
+    "--use_fast_math",
+    "-gencode=arch=compute_100a,code=sm_100a"
+  ],
+  "explicit_control_flags": [
+    "-O3",
+    "--use_fast_math",
+    "-arch=sm_120"
+  ],
+  "cuda_arch_propagation": "FAIL: task sm120 silently compiles default sm100a without explicit source flag",
+  "backend_calls": [],
+  "git_commit_created": false,
+  "full_write_card_or_forge_run_executed": false
+}

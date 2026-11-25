@@ -1,0 +1,1 @@
+ProbeVerdict(passed=True, max_diff=0.0, numeric=True, found=True, reason='', contracts=(ProbeContract(index=1, verdict='PASS', raw='0.0', note='wmma-fp16 samples=23 output_elements=5888'),), reading=None)

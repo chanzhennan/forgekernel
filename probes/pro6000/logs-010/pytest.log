@@ -1,0 +1,364 @@
+FFFFF..................                                                  [100%]
+=================================== FAILURES ===================================
+_____ test_task_stub_builder_and_actual_export_targets[sm120--arch=sm_120] _____
+
+card_lb = (<module '_test_cuda_card_lb' from '/ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_.../pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act0/repo/operators/rms'), 'binref_2608f441e7')
+arch = 'sm120', expected = '-arch=sm_120'
+
+    @pytest.mark.parametrize("arch,expected", [
+        ("sm120", "-arch=sm_120"),
+        ("sm100", "-gencode=arch=compute_100a,code=sm_100a"),
+        ("sm90", "-gencode=arch=compute_100a,code=sm_100a"),
+    ])
+    def test_task_stub_builder_and_actual_export_targets(card_lb, arch, expected):
+        builder, _, card, _ = card_lb
+        source = stub(arch=arch)
+        (card / "kernel.cu").write_text(source)
+        flags = builder.cuda_kernel_flags(source)
+        assert flags == ["-O3", "--use_fast_math", expected]
+        assert lb.cuda_kernel_flags(source) == flags
+>       exported = lb.export_solution(card, name="target_check", author="test")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/ssd1/zhennanc/pro6000-target-fix-010-20261124/tests/test_taskcard_cuda_target.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+op_dir = PosixPath('/ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act0/repo/operators/rms')
+name = 'target_check', author = 'test', language = None, description = None
+hardware = 'B200'
+
+    def export_solution(op_dir: Path, *, name: str, author: str, language: str | None = None,
+                        description: str | None = None, hardware: str = "B200") -> dict:
+        """The suite's solution JSON for this card's kernel.py."""
+        op_dir = Path(op_dir)
+        problem = json.loads((op_dir / PROBLEM_FILE).read_text(encoding="utf-8"))
+        kfile = problem.get("kernel_file", "kernel.py")
+        src = (op_dir / kfile).read_text(encoding="utf-8")
+        if (bad := signature_findings(src, problem)):
+>           raise ValueError("; ".join(bad))
+E           ValueError: run(x) — the definition wants run(hidden_states, weight, output)
+
+/ssd1/zhennanc/pro6000-target-fix-010-20261124/src/forgekernel/leaderboard.py:1429: ValueError
+---------------------------- Captured stdout setup -----------------------------
+[new] NOTE SOL board not requested: no T_b / T_SOL, so no SOL score in the eval JSON and no board-derived target — pass the loop an explicit --target-ms
+[new] binary reference binref_2608f441e7: recon tree /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act0/repo/operators/_rmsref — on a GPU run its `bash gpu_entry.sh build`, then `python -m forgekernel.binref install /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act0/repo/operators/rms <the .so> --ref-tree /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act0/repo/operators/_rmsref`; then `crosscheck` there and `cardref` here
+[new] scaffolded operator repo: /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act0/repo/operators/rms
+  + rms/README.md
+  + rms/window.toml
+  + rms/submit.toml
+  + rms/submit.local.toml.example
+  + rms/.gitignore
+  + rms/.gitattributes
+  + rms/agent/student.md
+  + rms/agent/diagnose.md
+  + rms/agent/patch.md
+  + rms/eval/leaderboard/problem.json
+  + rms/eval/leaderboard.py
+  + rms/eval/timing.py
+  + rms/eval/precision.py
+  + rms/eval/bench.py
+  + rms/eval/ncu_run.py
+  + rms/gpu_entry.sh
+  + rms/kernel.cu
+  + rms/loop.toml.example
+  + _rmsref/src/kernel.cu
+  + _rmsref/binref.json
+  + _rmsref/binref.py
+  + _rmsref/eval
+  + _rmsref/eval/ncu_run.py
+  + _rmsref/gpu_entry.sh
+  + _rmsref/submit.toml
+  + _rmsref/.gitignore
+  + _rmsref/README.md
+[new] (skipped git init)
+[new] leaderboard card: sol-execbench 001_rms workload u-0 — review loop.toml.example, then `bash gpu_entry.sh cardref` on a GPU before the first loop
+_ test_task_stub_builder_and_actual_export_targets[sm100--gencode=arch=compute_100a,code=sm_100a] _
+
+card_lb = (<module '_test_cuda_card_lb' from '/ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_.../pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act1/repo/operators/rms'), 'binref_2608f441e7')
+arch = 'sm100', expected = '-gencode=arch=compute_100a,code=sm_100a'
+
+    @pytest.mark.parametrize("arch,expected", [
+        ("sm120", "-arch=sm_120"),
+        ("sm100", "-gencode=arch=compute_100a,code=sm_100a"),
+        ("sm90", "-gencode=arch=compute_100a,code=sm_100a"),
+    ])
+    def test_task_stub_builder_and_actual_export_targets(card_lb, arch, expected):
+        builder, _, card, _ = card_lb
+        source = stub(arch=arch)
+        (card / "kernel.cu").write_text(source)
+        flags = builder.cuda_kernel_flags(source)
+        assert flags == ["-O3", "--use_fast_math", expected]
+        assert lb.cuda_kernel_flags(source) == flags
+>       exported = lb.export_solution(card, name="target_check", author="test")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/ssd1/zhennanc/pro6000-target-fix-010-20261124/tests/test_taskcard_cuda_target.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+op_dir = PosixPath('/ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act1/repo/operators/rms')
+name = 'target_check', author = 'test', language = None, description = None
+hardware = 'B200'
+
+    def export_solution(op_dir: Path, *, name: str, author: str, language: str | None = None,
+                        description: str | None = None, hardware: str = "B200") -> dict:
+        """The suite's solution JSON for this card's kernel.py."""
+        op_dir = Path(op_dir)
+        problem = json.loads((op_dir / PROBLEM_FILE).read_text(encoding="utf-8"))
+        kfile = problem.get("kernel_file", "kernel.py")
+        src = (op_dir / kfile).read_text(encoding="utf-8")
+        if (bad := signature_findings(src, problem)):
+>           raise ValueError("; ".join(bad))
+E           ValueError: run(x) — the definition wants run(hidden_states, weight, output)
+
+/ssd1/zhennanc/pro6000-target-fix-010-20261124/src/forgekernel/leaderboard.py:1429: ValueError
+---------------------------- Captured stdout setup -----------------------------
+[new] NOTE SOL board not requested: no T_b / T_SOL, so no SOL score in the eval JSON and no board-derived target — pass the loop an explicit --target-ms
+[new] binary reference binref_2608f441e7: recon tree /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act1/repo/operators/_rmsref — on a GPU run its `bash gpu_entry.sh build`, then `python -m forgekernel.binref install /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act1/repo/operators/rms <the .so> --ref-tree /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act1/repo/operators/_rmsref`; then `crosscheck` there and `cardref` here
+[new] scaffolded operator repo: /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act1/repo/operators/rms
+  + rms/README.md
+  + rms/window.toml
+  + rms/submit.toml
+  + rms/submit.local.toml.example
+  + rms/.gitignore
+  + rms/.gitattributes
+  + rms/agent/student.md
+  + rms/agent/diagnose.md
+  + rms/agent/patch.md
+  + rms/eval/leaderboard/problem.json
+  + rms/eval/leaderboard.py
+  + rms/eval/timing.py
+  + rms/eval/precision.py
+  + rms/eval/bench.py
+  + rms/eval/ncu_run.py
+  + rms/gpu_entry.sh
+  + rms/kernel.cu
+  + rms/loop.toml.example
+  + _rmsref/src/kernel.cu
+  + _rmsref/binref.json
+  + _rmsref/binref.py
+  + _rmsref/eval
+  + _rmsref/eval/ncu_run.py
+  + _rmsref/gpu_entry.sh
+  + _rmsref/submit.toml
+  + _rmsref/.gitignore
+  + _rmsref/README.md
+[new] (skipped git init)
+[new] leaderboard card: sol-execbench 001_rms workload u-0 — review loop.toml.example, then `bash gpu_entry.sh cardref` on a GPU before the first loop
+_ test_task_stub_builder_and_actual_export_targets[sm90--gencode=arch=compute_100a,code=sm_100a] _
+
+card_lb = (<module '_test_cuda_card_lb' from '/ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_.../pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act2/repo/operators/rms'), 'binref_2608f441e7')
+arch = 'sm90', expected = '-gencode=arch=compute_100a,code=sm_100a'
+
+    @pytest.mark.parametrize("arch,expected", [
+        ("sm120", "-arch=sm_120"),
+        ("sm100", "-gencode=arch=compute_100a,code=sm_100a"),
+        ("sm90", "-gencode=arch=compute_100a,code=sm_100a"),
+    ])
+    def test_task_stub_builder_and_actual_export_targets(card_lb, arch, expected):
+        builder, _, card, _ = card_lb
+        source = stub(arch=arch)
+        (card / "kernel.cu").write_text(source)
+        flags = builder.cuda_kernel_flags(source)
+        assert flags == ["-O3", "--use_fast_math", expected]
+        assert lb.cuda_kernel_flags(source) == flags
+>       exported = lb.export_solution(card, name="target_check", author="test")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/ssd1/zhennanc/pro6000-target-fix-010-20261124/tests/test_taskcard_cuda_target.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+op_dir = PosixPath('/ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act2/repo/operators/rms')
+name = 'target_check', author = 'test', language = None, description = None
+hardware = 'B200'
+
+    def export_solution(op_dir: Path, *, name: str, author: str, language: str | None = None,
+                        description: str | None = None, hardware: str = "B200") -> dict:
+        """The suite's solution JSON for this card's kernel.py."""
+        op_dir = Path(op_dir)
+        problem = json.loads((op_dir / PROBLEM_FILE).read_text(encoding="utf-8"))
+        kfile = problem.get("kernel_file", "kernel.py")
+        src = (op_dir / kfile).read_text(encoding="utf-8")
+        if (bad := signature_findings(src, problem)):
+>           raise ValueError("; ".join(bad))
+E           ValueError: run(x) — the definition wants run(hidden_states, weight, output)
+
+/ssd1/zhennanc/pro6000-target-fix-010-20261124/src/forgekernel/leaderboard.py:1429: ValueError
+---------------------------- Captured stdout setup -----------------------------
+[new] NOTE SOL board not requested: no T_b / T_SOL, so no SOL score in the eval JSON and no board-derived target — pass the loop an explicit --target-ms
+[new] binary reference binref_2608f441e7: recon tree /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act2/repo/operators/_rmsref — on a GPU run its `bash gpu_entry.sh build`, then `python -m forgekernel.binref install /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act2/repo/operators/rms <the .so> --ref-tree /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act2/repo/operators/_rmsref`; then `crosscheck` there and `cardref` here
+[new] scaffolded operator repo: /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_task_stub_builder_and_act2/repo/operators/rms
+  + rms/README.md
+  + rms/window.toml
+  + rms/submit.toml
+  + rms/submit.local.toml.example
+  + rms/.gitignore
+  + rms/.gitattributes
+  + rms/agent/student.md
+  + rms/agent/diagnose.md
+  + rms/agent/patch.md
+  + rms/eval/leaderboard/problem.json
+  + rms/eval/leaderboard.py
+  + rms/eval/timing.py
+  + rms/eval/precision.py
+  + rms/eval/bench.py
+  + rms/eval/ncu_run.py
+  + rms/gpu_entry.sh
+  + rms/kernel.cu
+  + rms/loop.toml.example
+  + _rmsref/src/kernel.cu
+  + _rmsref/binref.json
+  + _rmsref/binref.py
+  + _rmsref/eval
+  + _rmsref/eval/ncu_run.py
+  + _rmsref/gpu_entry.sh
+  + _rmsref/submit.toml
+  + _rmsref/.gitignore
+  + _rmsref/README.md
+[new] (skipped git init)
+[new] leaderboard card: sol-execbench 001_rms workload u-0 — review loop.toml.example, then `bash gpu_entry.sh cardref` on a GPU before the first loop
+_ test_replace_initial_target_preserves_explicit_flag_priority[-arch=sm_120a] __
+
+card_lb = (<module '_test_cuda_card_lb' from '/ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_replace_initial_ta.../pro6000-target-fix-010-20261124/pytest-temp/test_replace_initial_target_pr0/repo/operators/rms'), 'binref_2608f441e7')
+flag = '-arch=sm_120a'
+
+    @pytest.mark.parametrize("flag", ["-arch=sm_120a", "-gencode=arch=compute_120,code=sm_120"])
+    def test_replace_initial_target_preserves_explicit_flag_priority(card_lb, flag):
+        builder, _, card, _ = card_lb
+        # Replace, never append: user edits the initial source directive.
+        source = stub().replace("-arch=sm_120", flag)
+        assert source.count("fk-cuda-cflags:") == 1
+        flags = builder.cuda_kernel_flags(source)
+        assert flags == lb.cuda_kernel_flags(source) == ["-O3", "--use_fast_math", flag]
+        (card / "kernel.cu").write_text(source)
+>       assert lb.export_solution(card, name="explicit", author="test")["spec"]["compile_options"]["cuda_cflags"] == flags
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/ssd1/zhennanc/pro6000-target-fix-010-20261124/tests/test_taskcard_cuda_target.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+op_dir = PosixPath('/ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_replace_initial_target_pr0/repo/operators/rms')
+name = 'explicit', author = 'test', language = None, description = None
+hardware = 'B200'
+
+    def export_solution(op_dir: Path, *, name: str, author: str, language: str | None = None,
+                        description: str | None = None, hardware: str = "B200") -> dict:
+        """The suite's solution JSON for this card's kernel.py."""
+        op_dir = Path(op_dir)
+        problem = json.loads((op_dir / PROBLEM_FILE).read_text(encoding="utf-8"))
+        kfile = problem.get("kernel_file", "kernel.py")
+        src = (op_dir / kfile).read_text(encoding="utf-8")
+        if (bad := signature_findings(src, problem)):
+>           raise ValueError("; ".join(bad))
+E           ValueError: run(x) — the definition wants run(hidden_states, weight, output)
+
+/ssd1/zhennanc/pro6000-target-fix-010-20261124/src/forgekernel/leaderboard.py:1429: ValueError
+---------------------------- Captured stdout setup -----------------------------
+[new] NOTE SOL board not requested: no T_b / T_SOL, so no SOL score in the eval JSON and no board-derived target — pass the loop an explicit --target-ms
+[new] binary reference binref_2608f441e7: recon tree /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_replace_initial_target_pr0/repo/operators/_rmsref — on a GPU run its `bash gpu_entry.sh build`, then `python -m forgekernel.binref install /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_replace_initial_target_pr0/repo/operators/rms <the .so> --ref-tree /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_replace_initial_target_pr0/repo/operators/_rmsref`; then `crosscheck` there and `cardref` here
+[new] scaffolded operator repo: /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_replace_initial_target_pr0/repo/operators/rms
+  + rms/README.md
+  + rms/window.toml
+  + rms/submit.toml
+  + rms/submit.local.toml.example
+  + rms/.gitignore
+  + rms/.gitattributes
+  + rms/agent/student.md
+  + rms/agent/diagnose.md
+  + rms/agent/patch.md
+  + rms/eval/leaderboard/problem.json
+  + rms/eval/leaderboard.py
+  + rms/eval/timing.py
+  + rms/eval/precision.py
+  + rms/eval/bench.py
+  + rms/eval/ncu_run.py
+  + rms/gpu_entry.sh
+  + rms/kernel.cu
+  + rms/loop.toml.example
+  + _rmsref/src/kernel.cu
+  + _rmsref/binref.json
+  + _rmsref/binref.py
+  + _rmsref/eval
+  + _rmsref/eval/ncu_run.py
+  + _rmsref/gpu_entry.sh
+  + _rmsref/submit.toml
+  + _rmsref/.gitignore
+  + _rmsref/README.md
+[new] (skipped git init)
+[new] leaderboard card: sol-execbench 001_rms workload u-0 — review loop.toml.example, then `bash gpu_entry.sh cardref` on a GPU before the first loop
+_ test_replace_initial_target_preserves_explicit_flag_priority[-gencode=arch=compute_120,code=sm_120] _
+
+card_lb = (<module '_test_cuda_card_lb' from '/ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_replace_initial_ta.../pro6000-target-fix-010-20261124/pytest-temp/test_replace_initial_target_pr1/repo/operators/rms'), 'binref_2608f441e7')
+flag = '-gencode=arch=compute_120,code=sm_120'
+
+    @pytest.mark.parametrize("flag", ["-arch=sm_120a", "-gencode=arch=compute_120,code=sm_120"])
+    def test_replace_initial_target_preserves_explicit_flag_priority(card_lb, flag):
+        builder, _, card, _ = card_lb
+        # Replace, never append: user edits the initial source directive.
+        source = stub().replace("-arch=sm_120", flag)
+        assert source.count("fk-cuda-cflags:") == 1
+        flags = builder.cuda_kernel_flags(source)
+        assert flags == lb.cuda_kernel_flags(source) == ["-O3", "--use_fast_math", flag]
+        (card / "kernel.cu").write_text(source)
+>       assert lb.export_solution(card, name="explicit", author="test")["spec"]["compile_options"]["cuda_cflags"] == flags
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/ssd1/zhennanc/pro6000-target-fix-010-20261124/tests/test_taskcard_cuda_target.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+op_dir = PosixPath('/ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_replace_initial_target_pr1/repo/operators/rms')
+name = 'explicit', author = 'test', language = None, description = None
+hardware = 'B200'
+
+    def export_solution(op_dir: Path, *, name: str, author: str, language: str | None = None,
+                        description: str | None = None, hardware: str = "B200") -> dict:
+        """The suite's solution JSON for this card's kernel.py."""
+        op_dir = Path(op_dir)
+        problem = json.loads((op_dir / PROBLEM_FILE).read_text(encoding="utf-8"))
+        kfile = problem.get("kernel_file", "kernel.py")
+        src = (op_dir / kfile).read_text(encoding="utf-8")
+        if (bad := signature_findings(src, problem)):
+>           raise ValueError("; ".join(bad))
+E           ValueError: run(x) — the definition wants run(hidden_states, weight, output)
+
+/ssd1/zhennanc/pro6000-target-fix-010-20261124/src/forgekernel/leaderboard.py:1429: ValueError
+---------------------------- Captured stdout setup -----------------------------
+[new] NOTE SOL board not requested: no T_b / T_SOL, so no SOL score in the eval JSON and no board-derived target — pass the loop an explicit --target-ms
+[new] binary reference binref_2608f441e7: recon tree /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_replace_initial_target_pr1/repo/operators/_rmsref — on a GPU run its `bash gpu_entry.sh build`, then `python -m forgekernel.binref install /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_replace_initial_target_pr1/repo/operators/rms <the .so> --ref-tree /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_replace_initial_target_pr1/repo/operators/_rmsref`; then `crosscheck` there and `cardref` here
+[new] scaffolded operator repo: /ssd1/zhennanc/pro6000-target-fix-010-20261124/pytest-temp/test_replace_initial_target_pr1/repo/operators/rms
+  + rms/README.md
+  + rms/window.toml
+  + rms/submit.toml
+  + rms/submit.local.toml.example
+  + rms/.gitignore
+  + rms/.gitattributes
+  + rms/agent/student.md
+  + rms/agent/diagnose.md
+  + rms/agent/patch.md
+  + rms/eval/leaderboard/problem.json
+  + rms/eval/leaderboard.py
+  + rms/eval/timing.py
+  + rms/eval/precision.py
+  + rms/eval/bench.py
+  + rms/eval/ncu_run.py
+  + rms/gpu_entry.sh
+  + rms/kernel.cu
+  + rms/loop.toml.example
+  + _rmsref/src/kernel.cu
+  + _rmsref/binref.json
+  + _rmsref/binref.py
+  + _rmsref/eval
+  + _rmsref/eval/ncu_run.py
+  + _rmsref/gpu_entry.sh
+  + _rmsref/submit.toml
+  + _rmsref/.gitignore
+  + _rmsref/README.md
+[new] (skipped git init)
+[new] leaderboard card: sol-execbench 001_rms workload u-0 — review loop.toml.example, then `bash gpu_entry.sh cardref` on a GPU before the first loop
+=========================== short test summary info ============================
+FAILED ../../ssd1/zhennanc/pro6000-target-fix-010-20261124/tests/test_taskcard_cuda_target.py::test_task_stub_builder_and_actual_export_targets[sm120--arch=sm_120]
+FAILED ../../ssd1/zhennanc/pro6000-target-fix-010-20261124/tests/test_taskcard_cuda_target.py::test_task_stub_builder_and_actual_export_targets[sm100--gencode=arch=compute_100a,code=sm_100a]
+FAILED ../../ssd1/zhennanc/pro6000-target-fix-010-20261124/tests/test_taskcard_cuda_target.py::test_task_stub_builder_and_actual_export_targets[sm90--gencode=arch=compute_100a,code=sm_100a]
+FAILED ../../ssd1/zhennanc/pro6000-target-fix-010-20261124/tests/test_taskcard_cuda_target.py::test_replace_initial_target_preserves_explicit_flag_priority[-arch=sm_120a]
+FAILED ../../ssd1/zhennanc/pro6000-target-fix-010-20261124/tests/test_taskcard_cuda_target.py::test_replace_initial_target_preserves_explicit_flag_priority[-gencode=arch=compute_120,code=sm_120]
+5 failed, 18 passed, 2 deselected in 1.85s
+command terminated with exit code 1

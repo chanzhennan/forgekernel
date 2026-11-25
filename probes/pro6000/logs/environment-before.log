@@ -1,0 +1,42 @@
+2026-11-24T08:58:33+00:00
+Python 3.12.15
+2.14.1+cu130 13.0
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+index, uuid, name, driver_version, memory.used [MiB], utilization.gpu [%]
+0, GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, CF-NG-RPBZZZ6-P, 580.105.08, 75467 MiB, 0 %
+1, GPU-1a6702e5-1e81-a946-e8f4-601b191e6ca6, CF-NG-RPBZZZ6-P, 580.105.08, 75467 MiB, 0 %
+2, GPU-f83df9f6-e043-6987-2a51-5420b3bdcc4e, CF-NG-RPBZZZ6-P, 580.105.08, 75467 MiB, 0 %
+3, GPU-3475e507-d8a7-0466-d884-fcec6e5a9cc6, CF-NG-RPBZZZ6-P, 580.105.08, 75467 MiB, 0 %
+4, GPU-af226471-f157-b883-3561-9f0f12f4e861, CF-NG-RPBZZZ6-P, 580.105.08, 75467 MiB, 0 %
+5, GPU-f1484bfa-887d-b1d0-269f-7e876ccb33b8, CF-NG-RPBZZZ6-P, 580.105.08, 75467 MiB, 0 %
+6, GPU-dc16a776-508c-f8f4-229a-b06387518092, CF-NG-RPBZZZ6-P, 580.105.08, 75467 MiB, 0 %
+7, GPU-1b0acb9e-3a8c-8a69-11d1-3507424a3fd0, CF-NG-RPBZZZ6-P, 580.105.08, 75467 MiB, 0 %
+gpu_uuid, pid, process_name, used_gpu_memory [MiB]
+GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 9639, sgl_diffusion::scheduler_U0, 75444 MiB
+GPU-1a6702e5-1e81-a946-e8f4-601b191e6ca6, 9640, sgl_diffusion::scheduler_U1, 75444 MiB
+GPU-f83df9f6-e043-6987-2a51-5420b3bdcc4e, 9641, sgl_diffusion::scheduler_U2, 75444 MiB
+GPU-3475e507-d8a7-0466-d884-fcec6e5a9cc6, 9642, sgl_diffusion::scheduler_U3, 75444 MiB
+GPU-af226471-f157-b883-3561-9f0f12f4e861, 9643, sgl_diffusion::scheduler_U4, 75444 MiB
+GPU-f1484bfa-887d-b1d0-269f-7e876ccb33b8, 9644, sgl_diffusion::scheduler_U5, 75444 MiB
+GPU-dc16a776-508c-f8f4-229a-b06387518092, 9645, sgl_diffusion::scheduler_U6, 75444 MiB
+GPU-1b0acb9e-3a8c-8a69-11d1-3507424a3fd0, 9646, sgl_diffusion::scheduler_U7, 75444 MiB
+f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228  /ssd1/zhennanc/pro6000-validation-001-20261124T090000Z/builder/leaderboard.py
+6c0a1f713fb49610ff198a7d29ca3884392e146ac3e4c7558d40d33c4c153d30  /ssd1/zhennanc/pro6000-validation-001-20261124T090000Z/cuda_smoke.cu
+1f912312059142e334bd2dc515d16f5798a9bd60c88d0e6d41c09c5aacb04974  /ssd1/zhennanc/pro6000-validation-001-20261124T090000Z/run_cuda_smoke.py
+    PID STAT COMMAND
+      1 SLsl /opt/sglang/bin/python /opt/sglang/bin/sglang serve --model-path /ssd2/MiniMax-H3 --model-variant fl2va --num-gpus 8 --ulysses-degree 8 --attention-backend torch_sdpa --performance-mode speed --layerwise-offload-components text_encoder --layerwise-resident-layers video_vae=36 --input-save-path /work/native-baseline/inputs --output-path /work/native-baseline/outputs --host 0.0.0.0 --port 30010
+   9638 S    /opt/sglang/bin/python -c from multiprocessing.resource_tracker import main;main(49)
+   9639 RLl  sgl_diffusion::scheduler_U0
+   9640 SLl  sgl_diffusion::scheduler_U1
+   9641 SLl  sgl_diffusion::scheduler_U2
+   9642 SLl  sgl_diffusion::scheduler_U3
+   9643 SLl  sgl_diffusion::scheduler_U4
+   9644 SLl  sgl_diffusion::scheduler_U5
+   9645 SLl  sgl_diffusion::scheduler_U6
+   9646 SLl  sgl_diffusion::scheduler_U7
+  10471 Z    [git] <defunct>
+  10709 Rs   ps -eo pid,stat,args

@@ -1,0 +1,16 @@
+uuid, utilization.gpu [%], memory.used [MiB], clocks.current.sm [MHz]
+GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 0 %, 75467 MiB, 2302 MHz
+    PID COMMAND
+      1 sglang
+   9639 sgl_diffusion::
+   9640 sgl_diffusion::
+   9641 sgl_diffusion::
+   9642 sgl_diffusion::
+   9643 sgl_diffusion::
+   9644 sgl_diffusion::
+   9645 sgl_diffusion::
+   9646 sgl_diffusion::
+8d657a1d09a9a431dc8c92be61b282a77395191d882931ab02fb6c62b51c5534  /ssd1/zhennanc/pro6000-validation-011-20261124T123000Z/reg_chain.cu
+9ad514dfa39e2f998e162101f4bf38d36041047844e2b6580aae480e88b96e79  /ssd1/zhennanc/pro6000-validation-011-20261124T123000Z/run_reg_chain.py
+f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228  /ssd1/zhennanc/pro6000-validation-011-20261124T123000Z/builder/leaderboard.py
+065371ab24f6328d8046eb5a884ab8fce9de293ff4d8d68a276dbba693b2a503  /ssd1/zhennanc/pro6000-validation-011-20261124T123000Z/build/fk_kernel_171570c94878/fk_kernel_171570c94878.so

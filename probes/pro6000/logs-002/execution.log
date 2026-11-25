@@ -1,0 +1,24 @@
+[[BEGIN]]compile
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]compile=PASS {'module': 'fk_kernel_c72467e4e024', 'binary': '/ssd1/zhennanc/pro6000-validation-002-20261124T100000Z/build/fk_kernel_c72467e4e024/fk_kernel_c72467e4e024.so', 'source_sha256': 'ebd0b6b9f5c243c0b5e2519ee55c264ff50a22fb62cc1fa4a4b4cfa7b041b21a'}
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]src_offset=0 dst_offset=0 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=0 dst_offset=1 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=0 dst_offset=2 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=0 dst_offset=3 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=1 dst_offset=0 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=1 dst_offset=1 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=1 dst_offset=2 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=1 dst_offset=3 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=2 dst_offset=0 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=2 dst_offset=1 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=2 dst_offset=2 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=2 dst_offset=3 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=3 dst_offset=0 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=3 dst_offset=1 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=3 dst_offset=2 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=3 dst_offset=3 sizes=19 max_diff=0 guards=PASS
+PROBE PASS max_diff=0.0 # vector-copy samples=304 elements=265936
+DIGEST [{"stage": "compile", "exit": 0, "wall_seconds": 10.576, "pass": true}, {"stage": "run", "exit": 0, "wall_seconds": 1.816, "pass": true}]
+REMOTE_EXIT=0

@@ -1,0 +1,11 @@
+========= COMPUTE-SANITIZER
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]padded=0 mode=0 sizes=22 max_diff=0 guards=PASS finite=PASS
+[[N]]padded=0 mode=1 sizes=22 max_diff=0 guards=PASS finite=PASS
+[[N]]padded=0 mode=2 sizes=22 max_diff=0 guards=PASS finite=PASS
+[[N]]padded=1 mode=0 sizes=22 max_diff=0 guards=PASS finite=PASS
+[[N]]padded=1 mode=1 sizes=22 max_diff=0 guards=PASS finite=PASS
+[[N]]padded=1 mode=2 sizes=22 max_diff=0 guards=PASS finite=PASS
+PROBE PASS max_diff=0.0 # shared-exchange samples=132 elements=100878
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

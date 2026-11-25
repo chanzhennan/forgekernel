@@ -1,0 +1,6 @@
+[task]
+language="cuda"
+arch="sm120"
+[target]
+ms=1.0
+timing="device"

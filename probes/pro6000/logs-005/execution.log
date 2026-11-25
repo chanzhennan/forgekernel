@@ -1,0 +1,18 @@
+[[BEGIN]]compile
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]compile=PASS {'module': 'fk_kernel_3f0abbd65ec3', 'binary': '/ssd1/zhennanc/pro6000-validation-005-20261124T102800Z/build/fk_kernel_3f0abbd65ec3/fk_kernel_3f0abbd65ec3.so', 'source_sha256': '69e41eda800dd5efa5de51ca2c28701498a81fc22f3f1b3e0d5f3b277114c5fb'}
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]mode=0 blocks=1 elements=512 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=0 blocks=2 elements=1024 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=0 blocks=4 elements=2048 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=0 blocks=8 elements=4096 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=0 blocks=16 elements=8192 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=1 blocks=1 elements=512 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=1 blocks=2 elements=1024 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=1 blocks=4 elements=2048 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=1 blocks=8 elements=4096 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=1 blocks=16 elements=8192 max_abs=0 max_rel=0 guards=PASS finite=PASS
+PROBE PASS max_diff=0.0 # cp-async samples=10 elements=31744
+DIGEST [{"stage": "compile", "exit": 0, "wall_seconds": 10.476, "pass": true}, {"stage": "run", "exit": 0, "wall_seconds": 1.716, "pass": true}]
+REMOTE_EXIT=0

@@ -1,0 +1,3 @@
+[[BEGIN]]compile
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]compile=PASS {'module': 'fk_kernel_99ec3c2d4ebd', 'binary': '/ssd1/zhennanc/pro6000-validation-012-20261125T112000Z/build/fk_kernel_99ec3c2d4ebd/fk_kernel_99ec3c2d4ebd.so', 'source_sha256': 'd4df04d060f50da60420b0a74b176fd391af85249abb53c7d315ce617a759574'}

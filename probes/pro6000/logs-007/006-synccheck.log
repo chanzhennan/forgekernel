@@ -1,0 +1,28 @@
+========= COMPUTE-SANITIZER
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]case=identity-left outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=identity-right outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=zero-product-nonzero-C outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=basis-k0 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=basis-k1 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=basis-k2 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=basis-k3 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=basis-k4 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=basis-k5 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=basis-k6 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=basis-k7 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=basis-k8 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=basis-k9 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=basis-k10 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=basis-k11 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=basis-k12 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=basis-k13 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=basis-k14 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=basis-k15 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=signed-pattern-0 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=signed-pattern-1 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=signed-pattern-2 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]case=signed-pattern-3 outputs=256 max_abs=0 max_rel=0 guards=PASS finite=PASS
+PROBE PASS max_diff=0.0 # wmma-fp16 samples=23 output_elements=5888
+========= ERROR SUMMARY: 0 errors

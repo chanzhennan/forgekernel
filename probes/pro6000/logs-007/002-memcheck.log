@@ -1,0 +1,21 @@
+========= COMPUTE-SANITIZER
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]src_offset=0 dst_offset=0 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=0 dst_offset=1 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=0 dst_offset=2 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=0 dst_offset=3 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=1 dst_offset=0 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=1 dst_offset=1 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=1 dst_offset=2 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=1 dst_offset=3 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=2 dst_offset=0 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=2 dst_offset=1 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=2 dst_offset=2 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=2 dst_offset=3 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=3 dst_offset=0 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=3 dst_offset=1 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=3 dst_offset=2 sizes=19 max_diff=0 guards=PASS
+[[N]]src_offset=3 dst_offset=3 sizes=19 max_diff=0 guards=PASS
+PROBE PASS max_diff=0.0 # vector-copy samples=304 elements=265936
+========= ERROR SUMMARY: 0 errors

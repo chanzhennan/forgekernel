@@ -1,0 +1,24 @@
+ELF file    1: shared_exchange.sm_120.cubin
+f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228  /ssd1/zhennanc/pro6000-validation-003-20261124T101000Z/builder/leaderboard.py
+74c58a8adbacf936ed088494fa6fb35ddd93b12bf1f845ce992f1a3388351f1c  /ssd1/zhennanc/pro6000-validation-003-20261124T101000Z/shared_exchange.cu
+8dac9fcd4947a62d50095bc3f988278c9e420c18aa2b745ee49a4159b20e9040  /ssd1/zhennanc/pro6000-validation-003-20261124T101000Z/run_shared_exchange.py
+35ec7d4d24f93fbda6ca03170246054414e234867087e45b07de62e4cb23f8f7  /ssd1/zhennanc/pro6000-validation-003-20261124T101000Z/build/fk_kernel_1b3a690656fe/fk_kernel_1b3a690656fe.so
+index, uuid, utilization.gpu [%], memory.used [MiB]
+0, GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 0 %, 75467 MiB
+1, GPU-1a6702e5-1e81-a946-e8f4-601b191e6ca6, 0 %, 75467 MiB
+2, GPU-f83df9f6-e043-6987-2a51-5420b3bdcc4e, 0 %, 75467 MiB
+3, GPU-3475e507-d8a7-0466-d884-fcec6e5a9cc6, 0 %, 75467 MiB
+4, GPU-af226471-f157-b883-3561-9f0f12f4e861, 0 %, 75467 MiB
+5, GPU-f1484bfa-887d-b1d0-269f-7e876ccb33b8, 0 %, 75467 MiB
+6, GPU-dc16a776-508c-f8f4-229a-b06387518092, 0 %, 75467 MiB
+7, GPU-1b0acb9e-3a8c-8a69-11d1-3507424a3fd0, 0 %, 75467 MiB
+    PID COMMAND
+      1 /opt/sglang/bin/python /opt/sglang/bin/sglang serve --model-path /ssd2/MiniMax-H3 --model-variant fl2va --num-gpus 8 --ulysses-degree 8 --attention-backend torch_sdpa --performance-mode speed --layerwise-offload-components text_encoder --layerwise-resident-layers video_vae=36 --input-save-path /work/native-baseline/inputs --output-path /work/native-baseline/outputs --host 0.0.0.0 --port 30010
+   9639 sgl_diffusion::scheduler_U0
+   9640 sgl_diffusion::scheduler_U1
+   9641 sgl_diffusion::scheduler_U2
+   9642 sgl_diffusion::scheduler_U3
+   9643 sgl_diffusion::scheduler_U4
+   9644 sgl_diffusion::scheduler_U5
+   9645 sgl_diffusion::scheduler_U6
+   9646 sgl_diffusion::scheduler_U7

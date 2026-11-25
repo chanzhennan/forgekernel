@@ -1,0 +1,17 @@
+[[BEGIN]]compile
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]artifact={'module': 'fk_kernel_0ac3626f2033', 'binary': '/ssd1/zhennanc/pro6000-validation-001-20261124T090000Z-r2/build/fk_kernel_0ac3626f2033/fk_kernel_0ac3626f2033.so', 'source_sha256': '6c0a1f713fb49610ff198a7d29ca3884392e146ac3e4c7558d40d33c4c153d30'}
+[[N]]compile=PASS builder=load_cuda_entry
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]n=1 elements=1 max_diff=0.0 guards=PASS finite=PASS
+[[N]]n=31 elements=31 max_diff=0.0 guards=PASS finite=PASS
+[[N]]n=255 elements=255 max_diff=0.0 guards=PASS finite=PASS
+[[N]]n=256 elements=256 max_diff=0.0 guards=PASS finite=PASS
+[[N]]n=257 elements=257 max_diff=0.0 guards=PASS finite=PASS
+[[N]]n=1023 elements=1023 max_diff=0.0 guards=PASS finite=PASS
+[[N]]n=4097 elements=4097 max_diff=0.0 guards=PASS finite=PASS
+PROBE PASS max_diff=0.0 # launch-readback samples=7 elements=5920
+DIGEST [{"stage": "compile", "exit": 0, "wall_seconds": 10.476, "pass": true}, {"stage": "run", "exit": 0, "wall_seconds": 1.716, "pass": true}]
+REMOTE_EXIT=0
+KUBECTL_EXIT=0

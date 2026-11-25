@@ -1,0 +1,6 @@
+Python 3.12.15
+CUDA root / config resolution / original kb_read_dir: PASS /ssd1/zhennanc/pro6000-kb-integration-006-20261124-r2/hw_kb/cuda/sm120
+Selected files: ['cp_async_full_tile.md', 'index.md', 'shared_exchange_barrier.md', 'vectorized_global_copy.md', 'warp_shuffle_full_mask.md', 'wmma_fp16_fp32.md']
+SM100 recipe absent from selected tree; CuTe DSL SM120 missing-tree gate: PASS
+Original lint_kb_dir: PASS, issues=0
+CPU_ONLY: no GPU kernel, no agent generation, no full loop execution

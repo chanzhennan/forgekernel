@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "/ssd1/zhennanc/pro6000-kb-integration-20261124/src/forgekernel/loop/__init__.py", line 1, in <module>
+    from forgekernel.loop.driver import (
+  File "/ssd1/zhennanc/pro6000-kb-integration-20261124/src/forgekernel/loop/driver.py", line 37, in <module>
+    from forgekernel.skills.sass_census import parse_census_line, parse_serial_line
+ModuleNotFoundError: No module named 'forgekernel.skills.sass_census'
+command terminated with exit code 1

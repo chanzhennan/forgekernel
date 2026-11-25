@@ -1,0 +1,225 @@
+{
+  "_Z18copy_guarded_256_kPKfPfi": {
+    "all_static_instructions": 88,
+    "all_histogram": {
+      "LDC": 4,
+      "LDCU": 4,
+      "S2R": 1,
+      "S2UR": 1,
+      "LDCU.64": 1,
+      "ULOP3.LUT": 3,
+      "IMAD": 4,
+      "BRA.U": 2,
+      "BSSY.RECONVERGENT": 2,
+      "SHF.R.S32.HI": 4,
+      "LEA.HI": 2,
+      "LOP3.LUT": 2,
+      "ISETP.GE.AND": 6,
+      "BRA": 4,
+      "LDC.64": 10,
+      "IMAD.WIDE": 10,
+      "LDG.E.ENL2.256.CONSTANT": 1,
+      "STG.E.ENL2.256": 1,
+      "BSYNC.RECONVERGENT": 2,
+      "EXIT": 6,
+      "LDG.E": 3,
+      "STG.E": 3,
+      "IADD3": 1,
+      "LDG.E.128": 1,
+      "STG.E.128": 1,
+      "NOP": 9
+    },
+    "ldg_instructions": [
+      "LDG.E.ENL2.256.CONSTANT R12, R8, desc[UR6][R2.64]",
+      "LDG.E R3, desc[UR6][R2.64]",
+      "LDG.E R3, desc[UR6][R2.64]",
+      "LDG.E.128 R8, desc[UR6][R4.64]",
+      "LDG.E R3, desc[UR6][R2.64]"
+    ],
+    "stg_instructions": [
+      "STG.E.ENL2.256 desc[UR6][R4.64], R8, R12",
+      "STG.E desc[UR6][R4.64], R3",
+      "STG.E desc[UR6][R4.64], R3",
+      "STG.E.128 desc[UR6][R2.64], R8",
+      "STG.E desc[UR6][R4.64], R3"
+    ],
+    "spills": 0
+  },
+  "_Z21copy_ulonglong4_32a_kPKfPfi": {
+    "all_static_instructions": 40,
+    "all_histogram": {
+      "LDC": 3,
+      "S2R": 1,
+      "BSSY.RECONVERGENT": 1,
+      "S2UR": 1,
+      "SHF.R.S32.HI": 2,
+      "LEA.HI": 1,
+      "IMAD": 1,
+      "LOP3.LUT": 1,
+      "LDCU.64": 1,
+      "ISETP.GE.AND": 2,
+      "BRA": 2,
+      "LDC.64": 4,
+      "IMAD.WIDE": 4,
+      "LDG.E.ENL2.256": 1,
+      "STG.E.ENL2.256": 1,
+      "BSYNC.RECONVERGENT": 1,
+      "EXIT": 2,
+      "LEA": 1,
+      "LDG.E": 1,
+      "STG.E": 1,
+      "NOP": 8
+    },
+    "ldg_instructions": [
+      "LDG.E.ENL2.256 R8, R4, desc[UR4][R2.64]",
+      "LDG.E R3, desc[UR4][R2.64]"
+    ],
+    "stg_instructions": [
+      "STG.E.ENL2.256 desc[UR4][R12.64], R4, R8",
+      "STG.E desc[UR4][R4.64], R3"
+    ],
+    "spills": 0
+  },
+  "_Z21copy_align32_struct_kPKfPfi": {
+    "all_static_instructions": 40,
+    "all_histogram": {
+      "LDC": 3,
+      "S2R": 1,
+      "BSSY.RECONVERGENT": 1,
+      "S2UR": 1,
+      "SHF.R.S32.HI": 2,
+      "LEA.HI": 1,
+      "IMAD": 1,
+      "LOP3.LUT": 1,
+      "LDCU.64": 1,
+      "ISETP.GE.AND": 2,
+      "BRA": 2,
+      "LDC.64": 4,
+      "IMAD.WIDE": 4,
+      "LDG.E.ENL2.256": 1,
+      "STG.E.ENL2.256": 1,
+      "BSYNC.RECONVERGENT": 1,
+      "EXIT": 2,
+      "LEA": 1,
+      "LDG.E": 1,
+      "STG.E": 1,
+      "NOP": 8
+    },
+    "ldg_instructions": [
+      "LDG.E.ENL2.256 R12, R8, desc[UR4][R2.64]",
+      "LDG.E R3, desc[UR4][R2.64]"
+    ],
+    "stg_instructions": [
+      "STG.E.ENL2.256 desc[UR4][R4.64], R8, R12",
+      "STG.E desc[UR4][R4.64], R3"
+    ],
+    "spills": 0
+  },
+  "_Z19copy_ptx256_na_ef_kPKfPfi": {
+    "all_static_instructions": 40,
+    "all_histogram": {
+      "LDC": 3,
+      "S2R": 1,
+      "BSSY.RECONVERGENT": 1,
+      "S2UR": 1,
+      "SHF.R.S32.HI": 2,
+      "LEA.HI": 1,
+      "IMAD": 1,
+      "LOP3.LUT": 1,
+      "LDCU.64": 1,
+      "ISETP.GE.AND": 2,
+      "BRA": 2,
+      "LDC.64": 4,
+      "IMAD.WIDE": 4,
+      "LDG.E.NA.ENL2.256.CONSTANT": 1,
+      "STG.E.EF.ENL2.256": 1,
+      "BSYNC.RECONVERGENT": 1,
+      "EXIT": 2,
+      "LEA": 1,
+      "LDG.E": 1,
+      "STG.E": 1,
+      "NOP": 8
+    },
+    "ldg_instructions": [
+      "LDG.E.NA.ENL2.256.CONSTANT R12, R8, desc[UR4][R2.64]",
+      "LDG.E R3, desc[UR4][R2.64]"
+    ],
+    "stg_instructions": [
+      "STG.E.EF.ENL2.256 desc[UR4][R4.64], R8, R12",
+      "STG.E desc[UR4][R4.64], R3"
+    ],
+    "spills": 0
+  },
+  "_Z16copy_ptx256_nc_kPKfPfi": {
+    "all_static_instructions": 40,
+    "all_histogram": {
+      "LDC": 3,
+      "S2R": 1,
+      "BSSY.RECONVERGENT": 1,
+      "S2UR": 1,
+      "SHF.R.S32.HI": 2,
+      "LEA.HI": 1,
+      "IMAD": 1,
+      "LOP3.LUT": 1,
+      "LDCU.64": 1,
+      "ISETP.GE.AND": 2,
+      "BRA": 2,
+      "LDC.64": 4,
+      "IMAD.WIDE": 4,
+      "LDG.E.ENL2.256.CONSTANT": 1,
+      "STG.E.ENL2.256": 1,
+      "BSYNC.RECONVERGENT": 1,
+      "EXIT": 2,
+      "LEA": 1,
+      "LDG.E": 1,
+      "STG.E": 1,
+      "NOP": 8
+    },
+    "ldg_instructions": [
+      "LDG.E.ENL2.256.CONSTANT R12, R8, desc[UR4][R2.64]",
+      "LDG.E R3, desc[UR4][R2.64]"
+    ],
+    "stg_instructions": [
+      "STG.E.ENL2.256 desc[UR4][R4.64], R8, R12",
+      "STG.E desc[UR4][R4.64], R3"
+    ],
+    "spills": 0
+  },
+  "_Z12copy_2x128_kPKfPfi": {
+    "all_static_instructions": 48,
+    "all_histogram": {
+      "LDC": 3,
+      "S2R": 1,
+      "BSSY.RECONVERGENT": 1,
+      "S2UR": 1,
+      "SHF.R.S32.HI": 2,
+      "LEA.HI": 1,
+      "IMAD": 1,
+      "LOP3.LUT": 1,
+      "LDCU.64": 1,
+      "ISETP.GE.AND": 2,
+      "BRA": 2,
+      "LDC.64": 4,
+      "IMAD.WIDE": 4,
+      "LDG.E.128": 2,
+      "STG.E.128": 2,
+      "BSYNC.RECONVERGENT": 1,
+      "EXIT": 2,
+      "LEA": 1,
+      "LDG.E": 1,
+      "STG.E": 1,
+      "NOP": 14
+    },
+    "ldg_instructions": [
+      "LDG.E.128 R8, desc[UR4][R2.64]",
+      "LDG.E.128 R12, desc[UR4][R2.64+0x10]",
+      "LDG.E R3, desc[UR4][R2.64]"
+    ],
+    "stg_instructions": [
+      "STG.E.128 desc[UR4][R4.64], R8",
+      "STG.E.128 desc[UR4][R4.64+0x10], R12",
+      "STG.E desc[UR4][R4.64], R3"
+    ],
+    "spills": 0
+  }
+}

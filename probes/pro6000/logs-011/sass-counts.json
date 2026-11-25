@@ -1,0 +1,182 @@
+{
+  "_Z8chain_16PKfPfPyijff": {
+    "all_static_instructions": 88,
+    "all_histogram": {
+      "LDC": 1,
+      "S2R": 1,
+      "LDC.64": 4,
+      "LDCU.64": 2,
+      "SHF.L.U32": 1,
+      "IMAD.WIDE.U32": 3,
+      "LDG.E": 16,
+      "LDCU": 1,
+      "MOV": 1,
+      "UMOV": 1,
+      "CS2UR": 1,
+      "UIADD3": 1,
+      "FFMA": 16,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 2,
+      "BRA": 2,
+      "CS2R": 1,
+      "STG.E": 16,
+      "IADD.64": 1,
+      "EXIT": 2,
+      "SHF.R.U32.HI": 1,
+      "STG.E.64": 1,
+      "NOP": 12
+    },
+    "between_clocks_histogram": {
+      "LDC.64": 1,
+      "LDCU.64": 1,
+      "UIADD3": 1,
+      "FFMA": 16,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 1,
+      "BRA": 1
+    },
+    "loop_histogram": {
+      "UIADD3": 1,
+      "FFMA": 16,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 1,
+      "BRA": 1
+    },
+    "clock_reads": [
+      "Instr(addr='01b0', opcode='CS2UR', operands='UR8, SR_CLOCKLO')",
+      "Instr(addr='0320', opcode='CS2R', operands='R4, SR_CLOCKLO')"
+    ],
+    "spills": 0,
+    "empty_loop_eliminated": false
+  },
+  "_Z7chain_4PKfPfPyijff": {
+    "all_static_instructions": 88,
+    "all_histogram": {
+      "LDC": 1,
+      "S2R": 1,
+      "LDC.64": 4,
+      "LDCU.64": 2,
+      "SHF.L.U32": 1,
+      "IMAD.WIDE.U32": 3,
+      "LDG.E": 16,
+      "LDCU": 1,
+      "MOV": 1,
+      "UMOV": 1,
+      "CS2UR": 1,
+      "UIADD3": 1,
+      "FFMA": 16,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 2,
+      "BRA": 2,
+      "CS2R": 1,
+      "STG.E": 16,
+      "IADD.64": 1,
+      "EXIT": 2,
+      "SHF.R.U32.HI": 1,
+      "STG.E.64": 1,
+      "NOP": 12
+    },
+    "between_clocks_histogram": {
+      "LDC.64": 1,
+      "LDCU.64": 1,
+      "UIADD3": 1,
+      "FFMA": 16,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 1,
+      "BRA": 1
+    },
+    "loop_histogram": {
+      "UIADD3": 1,
+      "FFMA": 16,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 1,
+      "BRA": 1
+    },
+    "clock_reads": [
+      "Instr(addr='01b0', opcode='CS2UR', operands='UR8, SR_CLOCKLO')",
+      "Instr(addr='0320', opcode='CS2R', operands='R4, SR_CLOCKLO')"
+    ],
+    "spills": 0,
+    "empty_loop_eliminated": false
+  },
+  "_Z7chain_1PKfPfPyijff": {
+    "all_static_instructions": 88,
+    "all_histogram": {
+      "LDC": 1,
+      "S2R": 1,
+      "LDC.64": 4,
+      "LDCU.64": 2,
+      "SHF.L.U32": 1,
+      "IMAD.WIDE.U32": 3,
+      "LDG.E": 16,
+      "LDCU": 1,
+      "MOV": 1,
+      "UMOV": 1,
+      "CS2UR": 1,
+      "FFMA": 16,
+      "UIADD3": 1,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 2,
+      "BRA": 2,
+      "CS2R": 1,
+      "STG.E": 16,
+      "IADD.64": 1,
+      "EXIT": 2,
+      "SHF.R.U32.HI": 1,
+      "STG.E.64": 1,
+      "NOP": 12
+    },
+    "between_clocks_histogram": {
+      "LDC.64": 1,
+      "LDCU.64": 1,
+      "FFMA": 16,
+      "UIADD3": 1,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 1,
+      "BRA": 1
+    },
+    "loop_histogram": {
+      "FFMA": 16,
+      "UIADD3": 1,
+      "ISETP.LE.U32.AND": 1,
+      "LOP3.LUT": 1,
+      "BRA": 1
+    },
+    "clock_reads": [
+      "Instr(addr='01b0', opcode='CS2UR', operands='UR8, SR_CLOCKLO')",
+      "Instr(addr='0320', opcode='CS2R', operands='R4, SR_CLOCKLO')"
+    ],
+    "spills": 0,
+    "empty_loop_eliminated": false
+  },
+  "_Z7chain_0PKfPfPyijff": {
+    "all_static_instructions": 64,
+    "all_histogram": {
+      "LDC": 1,
+      "S2R": 1,
+      "LDC.64": 3,
+      "LDCU.64": 1,
+      "SHF.L.U32": 1,
+      "IMAD.WIDE.U32": 3,
+      "LDG.E": 16,
+      "CS2UR": 1,
+      "CS2R": 1,
+      "LOP3.LUT": 1,
+      "STG.E": 16,
+      "IADD.64": 1,
+      "EXIT": 2,
+      "SHF.R.U32.HI": 1,
+      "STG.E.64": 1,
+      "BRA": 1,
+      "NOP": 13
+    },
+    "between_clocks_histogram": {},
+    "loop_histogram": {},
+    "clock_reads": [
+      "Instr(addr='0180', opcode='CS2UR', operands='UR6, SR_CLOCKLO')",
+      "Instr(addr='0190', opcode='CS2R', operands='R4, SR_CLOCKLO')"
+    ],
+    "spills": 0,
+    "empty_loop_eliminated": true
+  }
+}

@@ -1,0 +1,24 @@
+ELF file    1: warp_shuffle.sm_120.cubin
+0fae4202bcc25541b7c8428a9dfb9ca7cc74d271007a3f2f21068d5cd28fa7c8  /ssd1/zhennanc/pro6000-validation-004-20261124T101800Z/warp_shuffle.cu
+1e510e97ec531db2ad4ae66b8cca2ef402a95989fcbbe9f05636c47bee57ed57  /ssd1/zhennanc/pro6000-validation-004-20261124T101800Z/run_warp_shuffle.py
+f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228  /ssd1/zhennanc/pro6000-validation-004-20261124T101800Z/builder/leaderboard.py
+cb39707b3867203114a7b6468697482e866ee32337f4934d32723d65a280749a  /ssd1/zhennanc/pro6000-validation-004-20261124T101800Z/build/fk_kernel_a2d7ae36b6e4/fk_kernel_a2d7ae36b6e4.so
+index, uuid, utilization.gpu [%], memory.used [MiB]
+0, GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 0 %, 75467 MiB
+1, GPU-1a6702e5-1e81-a946-e8f4-601b191e6ca6, 0 %, 75467 MiB
+2, GPU-f83df9f6-e043-6987-2a51-5420b3bdcc4e, 0 %, 75467 MiB
+3, GPU-3475e507-d8a7-0466-d884-fcec6e5a9cc6, 0 %, 75467 MiB
+4, GPU-af226471-f157-b883-3561-9f0f12f4e861, 0 %, 75467 MiB
+5, GPU-f1484bfa-887d-b1d0-269f-7e876ccb33b8, 0 %, 75467 MiB
+6, GPU-dc16a776-508c-f8f4-229a-b06387518092, 0 %, 75467 MiB
+7, GPU-1b0acb9e-3a8c-8a69-11d1-3507424a3fd0, 0 %, 75467 MiB
+    PID COMMAND
+      1 sglang
+   9639 sgl_diffusion::
+   9640 sgl_diffusion::
+   9641 sgl_diffusion::
+   9642 sgl_diffusion::
+   9643 sgl_diffusion::
+   9644 sgl_diffusion::
+   9645 sgl_diffusion::
+   9646 sgl_diffusion::

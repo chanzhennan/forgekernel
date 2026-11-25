@@ -1,0 +1,26 @@
+ELF file    1: gmem_256bit.sm_120.cubin
+d5dff4509182b387cbcab2f4e1529921e56c0a9bdcc7b513c6fb33a09281f40f  /ssd1/zhennanc/pro6000-validation-013-20261125T112800Z/gmem_256bit.cu
+518ff7f90a24e7a0133575f74aef4d6a3db9b225a9d03477a0b35c892038eb22  /ssd1/zhennanc/pro6000-validation-013-20261125T112800Z/run_gmem_256bit.py
+f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228  /ssd1/zhennanc/pro6000-validation-013-20261125T112800Z/builder/leaderboard.py
+7496d5996f0c5cdb5a4afc2fe8e33a61f4d101df5ad4c2d82ed71cc9e56bd4a5  /ssd1/zhennanc/pro6000-validation-013-20261125T112800Z/builder/timing.py
+bbf8b377fbd0cf4d13ab7d697b24d778db857df452bedf6f25d0b968a8868cbd  /ssd1/zhennanc/pro6000-validation-013-20261125T112800Z/build/fk_kernel_9ee488f55b78/fk_kernel_9ee488f55b78.so
+uuid, utilization.gpu [%], memory.used [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz]
+GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 0 %, 75467 MiB, 2295 MHz, 12481 MHz
+gpu_uuid, pid, process_name, used_gpu_memory [MiB]
+GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 9639, sgl_diffusion::scheduler_U0, 75444 MiB
+GPU-1a6702e5-1e81-a946-e8f4-601b191e6ca6, 9640, sgl_diffusion::scheduler_U1, 75444 MiB
+GPU-f83df9f6-e043-6987-2a51-5420b3bdcc4e, 9641, sgl_diffusion::scheduler_U2, 75444 MiB
+GPU-3475e507-d8a7-0466-d884-fcec6e5a9cc6, 9642, sgl_diffusion::scheduler_U3, 75444 MiB
+GPU-af226471-f157-b883-3561-9f0f12f4e861, 9643, sgl_diffusion::scheduler_U4, 75444 MiB
+GPU-f1484bfa-887d-b1d0-269f-7e876ccb33b8, 9644, sgl_diffusion::scheduler_U5, 75444 MiB
+GPU-dc16a776-508c-f8f4-229a-b06387518092, 9645, sgl_diffusion::scheduler_U6, 75444 MiB
+GPU-1b0acb9e-3a8c-8a69-11d1-3507424a3fd0, 9646, sgl_diffusion::scheduler_U7, 75444 MiB
+UID          PID    PPID  C STIME TTY          TIME CMD
+root        9639       1 99 Nov24 ?        1-03:51:41 sgl_diffusion::scheduler_U0
+root        9640       1 99 Nov24 ?        1-00:34:08 sgl_diffusion::scheduler_U1
+root        9641       1 83 Nov24 ?        19:04:06 sgl_diffusion::scheduler_U2
+root        9642       1 84 Nov24 ?        19:12:03 sgl_diffusion::scheduler_U3
+root        9643       1 70 Nov24 ?        16:05:58 sgl_diffusion::scheduler_U4
+root        9644       1 70 Nov24 ?        15:56:05 sgl_diffusion::scheduler_U5
+root        9645       1 68 Nov24 ?        15:41:48 sgl_diffusion::scheduler_U6
+root        9646       1 69 Nov24 ?        15:44:48 sgl_diffusion::scheduler_U7

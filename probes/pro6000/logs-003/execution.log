@@ -1,0 +1,15 @@
+[[BEGIN]]compile
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]compile=PASS {'module': 'fk_kernel_1b3a690656fe', 'binary': '/ssd1/zhennanc/pro6000-validation-003-20261124T101000Z/build/fk_kernel_1b3a690656fe/fk_kernel_1b3a690656fe.so', 'source_sha256': '74c58a8adbacf936ed088494fa6fb35ddd93b12bf1f845ce992f1a3388351f1c'}
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]padded=0 mode=0 sizes=22 max_diff=0 guards=PASS finite=PASS
+[[N]]padded=0 mode=1 sizes=22 max_diff=0 guards=PASS finite=PASS
+[[N]]padded=0 mode=2 sizes=22 max_diff=0 guards=PASS finite=PASS
+[[N]]padded=1 mode=0 sizes=22 max_diff=0 guards=PASS finite=PASS
+[[N]]padded=1 mode=1 sizes=22 max_diff=0 guards=PASS finite=PASS
+[[N]]padded=1 mode=2 sizes=22 max_diff=0 guards=PASS finite=PASS
+PROBE PASS max_diff=0.0 # shared-exchange samples=132 elements=100878
+DIGEST [{"stage": "compile", "exit": 0, "wall_seconds": 10.626, "pass": true}, {"stage": "run", "exit": 0, "wall_seconds": 1.766, "pass": true}]
+REMOTE_EXIT=0
+KUBECTL_EXIT=0

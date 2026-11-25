@@ -1,0 +1,24 @@
+index, uuid, utilization.gpu [%], memory.used [MiB]
+0, GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 0 %, 75467 MiB
+1, GPU-1a6702e5-1e81-a946-e8f4-601b191e6ca6, 0 %, 75467 MiB
+2, GPU-f83df9f6-e043-6987-2a51-5420b3bdcc4e, 0 %, 75467 MiB
+3, GPU-3475e507-d8a7-0466-d884-fcec6e5a9cc6, 0 %, 75467 MiB
+4, GPU-af226471-f157-b883-3561-9f0f12f4e861, 0 %, 75467 MiB
+5, GPU-f1484bfa-887d-b1d0-269f-7e876ccb33b8, 0 %, 75467 MiB
+6, GPU-dc16a776-508c-f8f4-229a-b06387518092, 0 %, 75467 MiB
+7, GPU-1b0acb9e-3a8c-8a69-11d1-3507424a3fd0, 0 %, 75467 MiB
+    PID COMMAND
+      1 sglang
+   9639 sgl_diffusion::
+   9640 sgl_diffusion::
+   9641 sgl_diffusion::
+   9642 sgl_diffusion::
+   9643 sgl_diffusion::
+   9644 sgl_diffusion::
+   9645 sgl_diffusion::
+   9646 sgl_diffusion::
+ELF file    1: cp_async_copy.sm_120.cubin
+69e41eda800dd5efa5de51ca2c28701498a81fc22f3f1b3e0d5f3b277114c5fb  /ssd1/zhennanc/pro6000-validation-005-20261124T102800Z/cp_async_copy.cu
+a649ccf7f3233376ba2c6a725fd35660a8f87d77c9ddf03399f32b7e780d4e3b  /ssd1/zhennanc/pro6000-validation-005-20261124T102800Z/run_cp_async_copy.py
+f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228  /ssd1/zhennanc/pro6000-validation-005-20261124T102800Z/builder/leaderboard.py
+6dc9dc92c13be89551d0c30632def03cb4c5cdd91c83b8737eb17c76dd31a702  /ssd1/zhennanc/pro6000-validation-005-20261124T102800Z/build/fk_kernel_3f0abbd65ec3/fk_kernel_3f0abbd65ec3.so

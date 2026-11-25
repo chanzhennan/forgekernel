@@ -1,0 +1,15 @@
+{
+ "task": "sm120_copy",
+ "task_source": "/ssd1/zhennanc/pro6000-target-fix-010-20261124-r2/generated/tasks/sm120_copy",
+ "id": "261124-114207-8aa5",
+ "created": "2026-11-24T11:42:07+0000",
+ "updated": "2026-11-24T11:42:07+0000",
+ "snapshot_sha256": "0435ffbbda9a92555da7010a9fa8295ffc724a7c9c2062bb56114746c0609d8c",
+ "forgekernel_commit": null,
+ "machine": {
+  "delivery": "local",
+  "gpu": "0",
+  "host": null
+ },
+ "status": "created"
+}

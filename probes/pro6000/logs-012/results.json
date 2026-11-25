@@ -1,0 +1,5410 @@
+{
+  "summary": [
+    {
+      "mode_id": 0,
+      "name": "mufu_issue",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 156.296875,
+      "per_op_or_hop_cycles": 9.7685546875,
+      "min_cycles_per_iter": 156.2802734375,
+      "max_cycles_per_iter": 156.3037109375,
+      "max_numeric_diff": 5.960464477539063e-08
+    },
+    {
+      "mode_id": 1,
+      "name": "mufu_lat",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 385.296875,
+      "per_op_or_hop_cycles": 24.0810546875,
+      "min_cycles_per_iter": 385.2392578125,
+      "max_cycles_per_iter": 385.36279296875,
+      "max_numeric_diff": 5.960464477539063e-08
+    },
+    {
+      "mode_id": 2,
+      "name": "f2fp_issue",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 43.3115234375,
+      "per_op_or_hop_cycles": 2.70697021484375,
+      "min_cycles_per_iter": 43.265625,
+      "max_cycles_per_iter": 43.31640625,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 3,
+      "name": "f2fp_lat",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 72.3193359375,
+      "per_op_or_hop_cycles": 4.51995849609375,
+      "min_cycles_per_iter": 72.2724609375,
+      "max_cycles_per_iter": 72.32421875,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 4,
+      "name": "bf16x2_issue",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 42.0419921875,
+      "per_op_or_hop_cycles": 2.62762451171875,
+      "min_cycles_per_iter": 42.0419921875,
+      "max_cycles_per_iter": 42.05908203125,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 5,
+      "name": "bf16x2_lat",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 71.0419921875,
+      "per_op_or_hop_cycles": 4.44012451171875,
+      "min_cycles_per_iter": 71.0419921875,
+      "max_cycles_per_iter": 71.0712890625,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 6,
+      "name": "f32x2_issue",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 53.0439453125,
+      "per_op_or_hop_cycles": 3.31524658203125,
+      "min_cycles_per_iter": 53.04345703125,
+      "max_cycles_per_iter": 53.07275390625,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 7,
+      "name": "f32x2_lat",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 81.0419921875,
+      "per_op_or_hop_cycles": 5.06512451171875,
+      "min_cycles_per_iter": 81.04150390625,
+      "max_cycles_per_iter": 81.05712890625,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 8,
+      "name": "mix_mufu_f2fp",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 156.353515625,
+      "per_op_or_hop_cycles": 9.7720947265625,
+      "min_cycles_per_iter": 156.306640625,
+      "max_cycles_per_iter": 156.35791015625,
+      "max_numeric_diff": 5.960464477539063e-08
+    },
+    {
+      "mode_id": 9,
+      "name": "mix_mufu_bf16x2",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 165.029296875,
+      "per_op_or_hop_cycles": 10.3143310546875,
+      "min_cycles_per_iter": 165.029296875,
+      "max_cycles_per_iter": 165.0673828125,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 10,
+      "name": "mix_f2fp_bf16x2",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 53.0419921875,
+      "per_op_or_hop_cycles": 3.31512451171875,
+      "min_cycles_per_iter": 53.0419921875,
+      "max_cycles_per_iter": 53.111328125,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 11,
+      "name": "mix_mufu_f32x2",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 159.03076171875,
+      "per_op_or_hop_cycles": 9.939422607421875,
+      "min_cycles_per_iter": 159.03076171875,
+      "max_cycles_per_iter": 159.0615234375,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 12,
+      "name": "mix_f2fp_f32x2",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 100.04833984375,
+      "per_op_or_hop_cycles": 6.253021240234375,
+      "min_cycles_per_iter": 100.046875,
+      "max_cycles_per_iter": 100.06201171875,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 13,
+      "name": "seg_211_bf16x2",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 158.3466796875,
+      "per_op_or_hop_cycles": 9.89666748046875,
+      "min_cycles_per_iter": 158.3310546875,
+      "max_cycles_per_iter": 158.3701171875,
+      "max_numeric_diff": 5.960464477539063e-08
+    },
+    {
+      "mode_id": 14,
+      "name": "seg_211_f32x2",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 156.3876953125,
+      "per_op_or_hop_cycles": 9.77423095703125,
+      "min_cycles_per_iter": 156.341796875,
+      "max_cycles_per_iter": 156.44287109375,
+      "max_numeric_diff": 5.960464477539063e-08
+    },
+    {
+      "mode_id": 0,
+      "name": "mufu_issue",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 281.13330078125,
+      "per_op_or_hop_cycles": 17.570831298828125,
+      "min_cycles_per_iter": 281.07958984375,
+      "max_cycles_per_iter": 281.1591796875,
+      "max_numeric_diff": 5.960464477539063e-08
+    },
+    {
+      "mode_id": 1,
+      "name": "mufu_lat",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 385.966796875,
+      "per_op_or_hop_cycles": 24.1229248046875,
+      "min_cycles_per_iter": 385.9541015625,
+      "max_cycles_per_iter": 385.984375,
+      "max_numeric_diff": 5.960464477539063e-08
+    },
+    {
+      "mode_id": 2,
+      "name": "f2fp_issue",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 65.96044921875,
+      "per_op_or_hop_cycles": 4.122528076171875,
+      "min_cycles_per_iter": 65.8466796875,
+      "max_cycles_per_iter": 65.9951171875,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 3,
+      "name": "f2fp_lat",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 73.98974609375,
+      "per_op_or_hop_cycles": 4.624359130859375,
+      "min_cycles_per_iter": 73.97998046875,
+      "max_cycles_per_iter": 73.99609375,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 4,
+      "name": "bf16x2_issue",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 70.01611328125,
+      "per_op_or_hop_cycles": 4.376007080078125,
+      "min_cycles_per_iter": 70.0068359375,
+      "max_cycles_per_iter": 70.04638671875,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 5,
+      "name": "bf16x2_lat",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 72.05615234375,
+      "per_op_or_hop_cycles": 4.503509521484375,
+      "min_cycles_per_iter": 72.0546875,
+      "max_cycles_per_iter": 72.05712890625,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 6,
+      "name": "f32x2_issue",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 88.0234375,
+      "per_op_or_hop_cycles": 5.50146484375,
+      "min_cycles_per_iter": 87.96044921875,
+      "max_cycles_per_iter": 88.05517578125,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 7,
+      "name": "f32x2_lat",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 87.0615234375,
+      "per_op_or_hop_cycles": 5.44134521484375,
+      "min_cycles_per_iter": 85.57763671875,
+      "max_cycles_per_iter": 87.583984375,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 8,
+      "name": "mix_mufu_f2fp",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 279.0146484375,
+      "per_op_or_hop_cycles": 17.43841552734375,
+      "min_cycles_per_iter": 277.98095703125,
+      "max_cycles_per_iter": 279.99169921875,
+      "max_numeric_diff": 5.960464477539063e-08
+    },
+    {
+      "mode_id": 9,
+      "name": "mix_mufu_bf16x2",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 279.95263671875,
+      "per_op_or_hop_cycles": 17.497039794921875,
+      "min_cycles_per_iter": 279.9482421875,
+      "max_cycles_per_iter": 279.99560546875,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 10,
+      "name": "mix_f2fp_bf16x2",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 85.02734375,
+      "per_op_or_hop_cycles": 5.314208984375,
+      "min_cycles_per_iter": 85.0224609375,
+      "max_cycles_per_iter": 85.0556640625,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 11,
+      "name": "mix_mufu_f32x2",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 288.4697265625,
+      "per_op_or_hop_cycles": 18.02935791015625,
+      "min_cycles_per_iter": 288.0166015625,
+      "max_cycles_per_iter": 289.00341796875,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 12,
+      "name": "mix_f2fp_f32x2",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 176.04150390625,
+      "per_op_or_hop_cycles": 11.002593994140625,
+      "min_cycles_per_iter": 176.025390625,
+      "max_cycles_per_iter": 176.072265625,
+      "max_numeric_diff": 0.0
+    },
+    {
+      "mode_id": 13,
+      "name": "seg_211_bf16x2",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 279.79052734375,
+      "per_op_or_hop_cycles": 17.486907958984375,
+      "min_cycles_per_iter": 279.763671875,
+      "max_cycles_per_iter": 279.82275390625,
+      "max_numeric_diff": 5.960464477539063e-08
+    },
+    {
+      "mode_id": 14,
+      "name": "seg_211_f32x2",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "iters": 1024,
+      "launches": 7,
+      "median_cycles_per_iter": 281.75927734375,
+      "per_op_or_hop_cycles": 17.609954833984375,
+      "min_cycles_per_iter": 279.76904296875,
+      "max_cycles_per_iter": 281.80224609375,
+      "max_numeric_diff": 5.960464477539063e-08
+    }
+  ],
+  "overlaps": [
+    {
+      "mix": "mix_mufu_f2fp",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "t_a": 156.296875,
+      "t_b": 43.3115234375,
+      "t_sum": 199.6083984375,
+      "t_max": 156.296875,
+      "t_ab": 156.353515625,
+      "overlap": 0.9986922504565849
+    },
+    {
+      "mix": "mix_mufu_bf16x2",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "t_a": 156.296875,
+      "t_b": 42.0419921875,
+      "t_sum": 198.3388671875,
+      "t_max": 156.296875,
+      "t_ab": 165.029296875,
+      "overlap": 0.7922928619544262
+    },
+    {
+      "mix": "mix_f2fp_bf16x2",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "t_a": 43.3115234375,
+      "t_b": 42.0419921875,
+      "t_sum": 85.353515625,
+      "t_max": 43.3115234375,
+      "t_ab": 53.0419921875,
+      "overlap": 0.7685535759912662
+    },
+    {
+      "mix": "mix_mufu_f32x2",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "t_a": 156.296875,
+      "t_b": 53.0439453125,
+      "t_sum": 209.3408203125,
+      "t_max": 156.296875,
+      "t_ab": 159.03076171875,
+      "overlap": 0.9484599664929948
+    },
+    {
+      "mix": "mix_f2fp_f32x2",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "t_a": 43.3115234375,
+      "t_b": 53.0439453125,
+      "t_sum": 96.35546875,
+      "t_max": 53.0439453125,
+      "t_ab": 100.04833984375,
+      "overlap": -0.08526301549006787
+    },
+    {
+      "mix": "mix_mufu_f2fp",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "t_a": 281.13330078125,
+      "t_b": 65.96044921875,
+      "t_sum": 347.09375,
+      "t_max": 281.13330078125,
+      "t_ab": 279.0146484375,
+      "overlap": 1.0321200411586606
+    },
+    {
+      "mix": "mix_mufu_bf16x2",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "t_a": 281.13330078125,
+      "t_b": 70.01611328125,
+      "t_sum": 351.1494140625,
+      "t_max": 281.13330078125,
+      "t_ab": 279.95263671875,
+      "overlap": 1.0168627478328789
+    },
+    {
+      "mix": "mix_f2fp_bf16x2",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "t_a": 65.96044921875,
+      "t_b": 70.01611328125,
+      "t_sum": 135.9765625,
+      "t_max": 70.01611328125,
+      "t_ab": 85.02734375,
+      "overlap": 0.7724207362662581
+    },
+    {
+      "mix": "mix_mufu_f32x2",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "t_a": 281.13330078125,
+      "t_b": 88.0234375,
+      "t_sum": 369.15673828125,
+      "t_max": 281.13330078125,
+      "t_ab": 288.4697265625,
+      "overlap": 0.9166537232626254
+    },
+    {
+      "mix": "mix_f2fp_f32x2",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "t_a": 65.96044921875,
+      "t_b": 88.0234375,
+      "t_sum": 153.98388671875,
+      "t_max": 88.0234375,
+      "t_ab": 176.04150390625,
+      "overlap": -0.33440671567212243
+    }
+  ],
+  "segments": [
+    {
+      "segment": "seg_211_bf16x2",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "measured": 158.3466796875,
+      "mufu_only": 156.296875,
+      "alone_sum": 198.9736328125,
+      "delta_vs_mufu": 2.0498046875
+    },
+    {
+      "segment": "seg_211_f32x2",
+      "threads": 128,
+      "warps_per_smsp": 1,
+      "measured": 156.3876953125,
+      "mufu_only": 156.296875,
+      "alone_sum": 204.474609375,
+      "delta_vs_mufu": 0.0908203125
+    },
+    {
+      "segment": "seg_211_bf16x2",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "measured": 279.79052734375,
+      "mufu_only": 281.13330078125,
+      "alone_sum": 349.12158203125,
+      "delta_vs_mufu": -1.3427734375
+    },
+    {
+      "segment": "seg_211_f32x2",
+      "threads": 256,
+      "warps_per_smsp": 2,
+      "measured": 281.75927734375,
+      "mufu_only": 281.13330078125,
+      "alone_sum": 358.125244140625,
+      "delta_vs_mufu": 0.6259765625
+    }
+  ],
+  "max_diff_by_mode": {
+    "mufu_issue": 5.960464477539063e-08,
+    "mufu_lat": 5.960464477539063e-08,
+    "f2fp_issue": 0.0,
+    "f2fp_lat": 0.0,
+    "bf16x2_issue": 0.0,
+    "bf16x2_lat": 0.0,
+    "f32x2_issue": 0.0,
+    "f32x2_lat": 0.0,
+    "mix_mufu_f2fp": 5.960464477539063e-08,
+    "mix_mufu_bf16x2": 0.0,
+    "mix_f2fp_bf16x2": 0.0,
+    "mix_mufu_f32x2": 0.0,
+    "mix_f2fp_f32x2": 0.0,
+    "seg_211_bf16x2": 5.960464477539063e-08,
+    "seg_211_f32x2": 5.960464477539063e-08
+  },
+  "overall_max_diff": 5.960464477539063e-08,
+  "pack_bitwise_cases": 8,
+  "pack_bitwise_mismatch": 0,
+  "samples_including_warmup": 240,
+  "output_elements": 737280,
+  "clocks_during_run": [
+    {
+      "monotonic": 3956054.630555389,
+      "exit": 0,
+      "reading": "GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 2295, 12481, 0"
+    },
+    {
+      "monotonic": 3956054.867872096,
+      "exit": 0,
+      "reading": "GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 2302, 12481, 7"
+    }
+  ],
+  "rows": [
+    {
+      "mode_id": 14,
+      "name": "seg_211_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        160165,
+        160182,
+        160213,
+        160277
+      ],
+      "cycles_per_iter": [
+        156.4111328125,
+        156.427734375,
+        156.4580078125,
+        156.5205078125
+      ]
+    },
+    {
+      "mode_id": 13,
+      "name": "seg_211_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        162396,
+        162139,
+        162123,
+        162107
+      ],
+      "cycles_per_iter": [
+        158.58984375,
+        158.3388671875,
+        158.3232421875,
+        158.3076171875
+      ]
+    },
+    {
+      "mode_id": 12,
+      "name": "mix_f2fp_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        102511,
+        102452,
+        102446,
+        102447
+      ],
+      "cycles_per_iter": [
+        100.1083984375,
+        100.05078125,
+        100.044921875,
+        100.0458984375
+      ]
+    },
+    {
+      "mode_id": 11,
+      "name": "mix_mufu_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        162910,
+        162894,
+        162864,
+        162850
+      ],
+      "cycles_per_iter": [
+        159.091796875,
+        159.076171875,
+        159.046875,
+        159.033203125
+      ]
+    },
+    {
+      "mode_id": 10,
+      "name": "mix_f2fp_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        54426,
+        54360,
+        54350,
+        54412
+      ],
+      "cycles_per_iter": [
+        53.150390625,
+        53.0859375,
+        53.076171875,
+        53.13671875
+      ]
+    },
+    {
+      "mode_id": 9,
+      "name": "mix_mufu_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        169066,
+        168992,
+        168990,
+        169100
+      ],
+      "cycles_per_iter": [
+        165.103515625,
+        165.03125,
+        165.029296875,
+        165.13671875
+      ]
+    },
+    {
+      "mode_id": 8,
+      "name": "mix_mufu_f2fp",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        159976,
+        160121,
+        160080,
+        160124
+      ],
+      "cycles_per_iter": [
+        156.2265625,
+        156.3681640625,
+        156.328125,
+        156.37109375
+      ]
+    },
+    {
+      "mode_id": 7,
+      "name": "f32x2_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        83054,
+        82989,
+        82985,
+        82985
+      ],
+      "cycles_per_iter": [
+        81.107421875,
+        81.0439453125,
+        81.0400390625,
+        81.0400390625
+      ]
+    },
+    {
+      "mode_id": 6,
+      "name": "f32x2_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        54382,
+        54320,
+        54316,
+        54373
+      ],
+      "cycles_per_iter": [
+        53.107421875,
+        53.046875,
+        53.04296875,
+        53.0986328125
+      ]
+    },
+    {
+      "mode_id": 5,
+      "name": "bf16x2_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        72807,
+        72747,
+        72747,
+        72841
+      ],
+      "cycles_per_iter": [
+        71.1005859375,
+        71.0419921875,
+        71.0419921875,
+        71.1337890625
+      ]
+    },
+    {
+      "mode_id": 4,
+      "name": "bf16x2_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        43156,
+        43062,
+        43051,
+        43074
+      ],
+      "cycles_per_iter": [
+        42.14453125,
+        42.052734375,
+        42.0419921875,
+        42.064453125
+      ]
+    },
+    {
+      "mode_id": 3,
+      "name": "f2fp_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        73969,
+        74050,
+        74058,
+        74067
+      ],
+      "cycles_per_iter": [
+        72.2353515625,
+        72.314453125,
+        72.322265625,
+        72.3310546875
+      ]
+    },
+    {
+      "mode_id": 2,
+      "name": "f2fp_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        44318,
+        44365,
+        44380,
+        44346
+      ],
+      "cycles_per_iter": [
+        43.279296875,
+        43.3251953125,
+        43.33984375,
+        43.306640625
+      ]
+    },
+    {
+      "mode_id": 1,
+      "name": "mufu_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        394407,
+        394555,
+        394563,
+        394415
+      ],
+      "cycles_per_iter": [
+        385.1630859375,
+        385.3076171875,
+        385.3154296875,
+        385.1708984375
+      ]
+    },
+    {
+      "mode_id": 0,
+      "name": "mufu_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        159882,
+        160075,
+        160035,
+        160079
+      ],
+      "cycles_per_iter": [
+        156.134765625,
+        156.3232421875,
+        156.2841796875,
+        156.3271484375
+      ]
+    },
+    {
+      "mode_id": 0,
+      "name": "mufu_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        159960,
+        160044,
+        160052,
+        160064
+      ],
+      "cycles_per_iter": [
+        156.2109375,
+        156.29296875,
+        156.30078125,
+        156.3125
+      ]
+    },
+    {
+      "mode_id": 1,
+      "name": "mufu_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        394394,
+        394613,
+        394610,
+        394622
+      ],
+      "cycles_per_iter": [
+        385.150390625,
+        385.3642578125,
+        385.361328125,
+        385.373046875
+      ]
+    },
+    {
+      "mode_id": 2,
+      "name": "f2fp_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        44006,
+        44366,
+        44378,
+        44338
+      ],
+      "cycles_per_iter": [
+        42.974609375,
+        43.326171875,
+        43.337890625,
+        43.298828125
+      ]
+    },
+    {
+      "mode_id": 3,
+      "name": "f2fp_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        73811,
+        74075,
+        74039,
+        74079
+      ],
+      "cycles_per_iter": [
+        72.0810546875,
+        72.3388671875,
+        72.3037109375,
+        72.3427734375
+      ]
+    },
+    {
+      "mode_id": 4,
+      "name": "bf16x2_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        43086,
+        43118,
+        43051,
+        43051
+      ],
+      "cycles_per_iter": [
+        42.076171875,
+        42.107421875,
+        42.0419921875,
+        42.0419921875
+      ]
+    },
+    {
+      "mode_id": 5,
+      "name": "bf16x2_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        72814,
+        72747,
+        72747,
+        72747
+      ],
+      "cycles_per_iter": [
+        71.107421875,
+        71.0419921875,
+        71.0419921875,
+        71.0419921875
+      ]
+    },
+    {
+      "mode_id": 6,
+      "name": "f32x2_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        54382,
+        54316,
+        54315,
+        54318
+      ],
+      "cycles_per_iter": [
+        53.107421875,
+        53.04296875,
+        53.0419921875,
+        53.044921875
+      ]
+    },
+    {
+      "mode_id": 7,
+      "name": "f32x2_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        83052,
+        82988,
+        82985,
+        82985
+      ],
+      "cycles_per_iter": [
+        81.10546875,
+        81.04296875,
+        81.0400390625,
+        81.0400390625
+      ]
+    },
+    {
+      "mode_id": 8,
+      "name": "mix_mufu_f2fp",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        160000,
+        159960,
+        160116,
+        160124
+      ],
+      "cycles_per_iter": [
+        156.25,
+        156.2109375,
+        156.36328125,
+        156.37109375
+      ]
+    },
+    {
+      "mode_id": 9,
+      "name": "mix_mufu_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        169057,
+        168990,
+        168990,
+        168990
+      ],
+      "cycles_per_iter": [
+        165.0947265625,
+        165.029296875,
+        165.029296875,
+        165.029296875
+      ]
+    },
+    {
+      "mode_id": 10,
+      "name": "mix_f2fp_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        54382,
+        54315,
+        54315,
+        54315
+      ],
+      "cycles_per_iter": [
+        53.107421875,
+        53.0419921875,
+        53.0419921875,
+        53.0419921875
+      ]
+    },
+    {
+      "mode_id": 11,
+      "name": "mix_mufu_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        162913,
+        162850,
+        162845,
+        162845
+      ],
+      "cycles_per_iter": [
+        159.0947265625,
+        159.033203125,
+        159.0283203125,
+        159.0283203125
+      ]
+    },
+    {
+      "mode_id": 12,
+      "name": "mix_f2fp_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        102482,
+        102512,
+        102445,
+        102445
+      ],
+      "cycles_per_iter": [
+        100.080078125,
+        100.109375,
+        100.0439453125,
+        100.0439453125
+      ]
+    },
+    {
+      "mode_id": 13,
+      "name": "seg_211_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        162139,
+        162139,
+        162156,
+        162395
+      ],
+      "cycles_per_iter": [
+        158.3388671875,
+        158.3388671875,
+        158.35546875,
+        158.5888671875
+      ]
+    },
+    {
+      "mode_id": 14,
+      "name": "seg_211_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        160310,
+        160150,
+        160150,
+        160103
+      ],
+      "cycles_per_iter": [
+        156.552734375,
+        156.396484375,
+        156.396484375,
+        156.3505859375
+      ]
+    },
+    {
+      "mode_id": 14,
+      "name": "seg_211_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        160357,
+        160149,
+        160101,
+        160133
+      ],
+      "cycles_per_iter": [
+        156.5986328125,
+        156.3955078125,
+        156.3486328125,
+        156.3798828125
+      ]
+    },
+    {
+      "mode_id": 13,
+      "name": "seg_211_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        162507,
+        162139,
+        162155,
+        162139
+      ],
+      "cycles_per_iter": [
+        158.6982421875,
+        158.3388671875,
+        158.3544921875,
+        158.3388671875
+      ]
+    },
+    {
+      "mode_id": 12,
+      "name": "mix_f2fp_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        102512,
+        102445,
+        102446,
+        102451
+      ],
+      "cycles_per_iter": [
+        100.109375,
+        100.0439453125,
+        100.044921875,
+        100.0498046875
+      ]
+    },
+    {
+      "mode_id": 11,
+      "name": "mix_mufu_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        162911,
+        162846,
+        162845,
+        162849
+      ],
+      "cycles_per_iter": [
+        159.0927734375,
+        159.029296875,
+        159.0283203125,
+        159.0322265625
+      ]
+    },
+    {
+      "mode_id": 10,
+      "name": "mix_f2fp_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        54382,
+        54315,
+        54315,
+        54315
+      ],
+      "cycles_per_iter": [
+        53.107421875,
+        53.0419921875,
+        53.0419921875,
+        53.0419921875
+      ]
+    },
+    {
+      "mode_id": 9,
+      "name": "mix_mufu_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        169057,
+        169025,
+        168990,
+        168990
+      ],
+      "cycles_per_iter": [
+        165.0947265625,
+        165.0634765625,
+        165.029296875,
+        165.029296875
+      ]
+    },
+    {
+      "mode_id": 8,
+      "name": "mix_mufu_f2fp",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        159856,
+        160124,
+        160132,
+        160088
+      ],
+      "cycles_per_iter": [
+        156.109375,
+        156.37109375,
+        156.37890625,
+        156.3359375
+      ]
+    },
+    {
+      "mode_id": 7,
+      "name": "f32x2_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        83052,
+        82985,
+        82985,
+        82989
+      ],
+      "cycles_per_iter": [
+        81.10546875,
+        81.0400390625,
+        81.0400390625,
+        81.0439453125
+      ]
+    },
+    {
+      "mode_id": 6,
+      "name": "f32x2_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        54382,
+        54318,
+        54315,
+        54315
+      ],
+      "cycles_per_iter": [
+        53.107421875,
+        53.044921875,
+        53.0419921875,
+        53.0419921875
+      ]
+    },
+    {
+      "mode_id": 5,
+      "name": "bf16x2_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        72782,
+        72814,
+        72747,
+        72747
+      ],
+      "cycles_per_iter": [
+        71.076171875,
+        71.107421875,
+        71.0419921875,
+        71.0419921875
+      ]
+    },
+    {
+      "mode_id": 4,
+      "name": "bf16x2_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        43117,
+        43051,
+        43051,
+        43051
+      ],
+      "cycles_per_iter": [
+        42.1064453125,
+        42.0419921875,
+        42.0419921875,
+        42.0419921875
+      ]
+    },
+    {
+      "mode_id": 3,
+      "name": "f2fp_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        73709,
+        74069,
+        74081,
+        74041
+      ],
+      "cycles_per_iter": [
+        71.9814453125,
+        72.3330078125,
+        72.3447265625,
+        72.3056640625
+      ]
+    },
+    {
+      "mode_id": 2,
+      "name": "f2fp_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        44145,
+        44361,
+        44325,
+        44365
+      ],
+      "cycles_per_iter": [
+        43.1103515625,
+        43.3212890625,
+        43.2861328125,
+        43.3251953125
+      ]
+    },
+    {
+      "mode_id": 1,
+      "name": "mufu_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        394445,
+        394405,
+        394561,
+        394569
+      ],
+      "cycles_per_iter": [
+        385.2001953125,
+        385.1611328125,
+        385.3134765625,
+        385.3212890625
+      ]
+    },
+    {
+      "mode_id": 0,
+      "name": "mufu_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        159820,
+        160037,
+        160078,
+        160065
+      ],
+      "cycles_per_iter": [
+        156.07421875,
+        156.2861328125,
+        156.326171875,
+        156.3134765625
+      ]
+    },
+    {
+      "mode_id": 0,
+      "name": "mufu_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        160005,
+        160057,
+        160065,
+        159949
+      ],
+      "cycles_per_iter": [
+        156.2548828125,
+        156.3056640625,
+        156.3134765625,
+        156.2001953125
+      ]
+    },
+    {
+      "mode_id": 1,
+      "name": "mufu_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        394304,
+        394564,
+        394524,
+        394568
+      ],
+      "cycles_per_iter": [
+        385.0625,
+        385.31640625,
+        385.27734375,
+        385.3203125
+      ]
+    },
+    {
+      "mode_id": 2,
+      "name": "f2fp_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        44246,
+        44206,
+        44362,
+        44370
+      ],
+      "cycles_per_iter": [
+        43.208984375,
+        43.169921875,
+        43.322265625,
+        43.330078125
+      ]
+    },
+    {
+      "mode_id": 3,
+      "name": "f2fp_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        73842,
+        74046,
+        74087,
+        74074
+      ],
+      "cycles_per_iter": [
+        72.111328125,
+        72.310546875,
+        72.3505859375,
+        72.337890625
+      ]
+    },
+    {
+      "mode_id": 4,
+      "name": "bf16x2_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        43118,
+        43051,
+        43051,
+        43051
+      ],
+      "cycles_per_iter": [
+        42.107421875,
+        42.0419921875,
+        42.0419921875,
+        42.0419921875
+      ]
+    },
+    {
+      "mode_id": 5,
+      "name": "bf16x2_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        72814,
+        72747,
+        72747,
+        72747
+      ],
+      "cycles_per_iter": [
+        71.107421875,
+        71.0419921875,
+        71.0419921875,
+        71.0419921875
+      ]
+    },
+    {
+      "mode_id": 6,
+      "name": "f32x2_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        54352,
+        54382,
+        54316,
+        54315
+      ],
+      "cycles_per_iter": [
+        53.078125,
+        53.107421875,
+        53.04296875,
+        53.0419921875
+      ]
+    },
+    {
+      "mode_id": 7,
+      "name": "f32x2_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        83052,
+        82988,
+        82985,
+        82985
+      ],
+      "cycles_per_iter": [
+        81.10546875,
+        81.04296875,
+        81.0400390625,
+        81.0400390625
+      ]
+    },
+    {
+      "mode_id": 8,
+      "name": "mix_mufu_f2fp",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        159764,
+        160124,
+        160137,
+        160097
+      ],
+      "cycles_per_iter": [
+        156.01953125,
+        156.37109375,
+        156.3837890625,
+        156.3447265625
+      ]
+    },
+    {
+      "mode_id": 9,
+      "name": "mix_mufu_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        169057,
+        168990,
+        168990,
+        168990
+      ],
+      "cycles_per_iter": [
+        165.0947265625,
+        165.029296875,
+        165.029296875,
+        165.029296875
+      ]
+    },
+    {
+      "mode_id": 10,
+      "name": "mix_f2fp_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        54334,
+        54382,
+        54315,
+        54315
+      ],
+      "cycles_per_iter": [
+        53.060546875,
+        53.107421875,
+        53.0419921875,
+        53.0419921875
+      ]
+    },
+    {
+      "mode_id": 11,
+      "name": "mix_mufu_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        162911,
+        162853,
+        162844,
+        162849
+      ],
+      "cycles_per_iter": [
+        159.0927734375,
+        159.0361328125,
+        159.02734375,
+        159.0322265625
+      ]
+    },
+    {
+      "mode_id": 12,
+      "name": "mix_f2fp_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        102512,
+        102448,
+        102445,
+        102454
+      ],
+      "cycles_per_iter": [
+        100.109375,
+        100.046875,
+        100.0439453125,
+        100.052734375
+      ]
+    },
+    {
+      "mode_id": 13,
+      "name": "seg_211_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        162316,
+        162171,
+        162155,
+        162155
+      ],
+      "cycles_per_iter": [
+        158.51171875,
+        158.3701171875,
+        158.3544921875,
+        158.3544921875
+      ]
+    },
+    {
+      "mode_id": 14,
+      "name": "seg_211_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        160454,
+        160086,
+        160102,
+        160086
+      ],
+      "cycles_per_iter": [
+        156.693359375,
+        156.333984375,
+        156.349609375,
+        156.333984375
+      ]
+    },
+    {
+      "mode_id": 14,
+      "name": "seg_211_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        160165,
+        160182,
+        160213,
+        160277
+      ],
+      "cycles_per_iter": [
+        156.4111328125,
+        156.427734375,
+        156.4580078125,
+        156.5205078125
+      ]
+    },
+    {
+      "mode_id": 13,
+      "name": "seg_211_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        162267,
+        162171,
+        162171,
+        162123
+      ],
+      "cycles_per_iter": [
+        158.4638671875,
+        158.3701171875,
+        158.3701171875,
+        158.3232421875
+      ]
+    },
+    {
+      "mode_id": 12,
+      "name": "mix_f2fp_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        102512,
+        102450,
+        102446,
+        102445
+      ],
+      "cycles_per_iter": [
+        100.109375,
+        100.048828125,
+        100.044921875,
+        100.0439453125
+      ]
+    },
+    {
+      "mode_id": 11,
+      "name": "mix_mufu_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        162870,
+        162916,
+        162844,
+        162844
+      ],
+      "cycles_per_iter": [
+        159.052734375,
+        159.09765625,
+        159.02734375,
+        159.02734375
+      ]
+    },
+    {
+      "mode_id": 10,
+      "name": "mix_f2fp_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        54382,
+        54315,
+        54315,
+        54315
+      ],
+      "cycles_per_iter": [
+        53.107421875,
+        53.0419921875,
+        53.0419921875,
+        53.0419921875
+      ]
+    },
+    {
+      "mode_id": 9,
+      "name": "mix_mufu_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        169057,
+        168990,
+        168990,
+        168990
+      ],
+      "cycles_per_iter": [
+        165.0947265625,
+        165.029296875,
+        165.029296875,
+        165.029296875
+      ]
+    },
+    {
+      "mode_id": 8,
+      "name": "mix_mufu_f2fp",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        159864,
+        160129,
+        160092,
+        160132
+      ],
+      "cycles_per_iter": [
+        156.1171875,
+        156.3759765625,
+        156.33984375,
+        156.37890625
+      ]
+    },
+    {
+      "mode_id": 7,
+      "name": "f32x2_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        83020,
+        83052,
+        82985,
+        82985
+      ],
+      "cycles_per_iter": [
+        81.07421875,
+        81.10546875,
+        81.0400390625,
+        81.0400390625
+      ]
+    },
+    {
+      "mode_id": 6,
+      "name": "f32x2_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        54382,
+        54318,
+        54315,
+        54315
+      ],
+      "cycles_per_iter": [
+        53.107421875,
+        53.044921875,
+        53.0419921875,
+        53.0419921875
+      ]
+    },
+    {
+      "mode_id": 5,
+      "name": "bf16x2_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        72814,
+        72747,
+        72747,
+        72747
+      ],
+      "cycles_per_iter": [
+        71.107421875,
+        71.0419921875,
+        71.0419921875,
+        71.0419921875
+      ]
+    },
+    {
+      "mode_id": 4,
+      "name": "bf16x2_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        43118,
+        43051,
+        43051,
+        43051
+      ],
+      "cycles_per_iter": [
+        42.107421875,
+        42.0419921875,
+        42.0419921875,
+        42.0419921875
+      ]
+    },
+    {
+      "mode_id": 3,
+      "name": "f2fp_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        73957,
+        73917,
+        74057,
+        74065
+      ],
+      "cycles_per_iter": [
+        72.2236328125,
+        72.1845703125,
+        72.3212890625,
+        72.3291015625
+      ]
+    },
+    {
+      "mode_id": 2,
+      "name": "f2fp_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        44106,
+        44342,
+        44383,
+        44370
+      ],
+      "cycles_per_iter": [
+        43.072265625,
+        43.302734375,
+        43.3427734375,
+        43.330078125
+      ]
+    },
+    {
+      "mode_id": 1,
+      "name": "mufu_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        394209,
+        394569,
+        394581,
+        394541
+      ],
+      "cycles_per_iter": [
+        384.9697265625,
+        385.3212890625,
+        385.3330078125,
+        385.2939453125
+      ]
+    },
+    {
+      "mode_id": 0,
+      "name": "mufu_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        159876,
+        160073,
+        160037,
+        160077
+      ],
+      "cycles_per_iter": [
+        156.12890625,
+        156.3212890625,
+        156.2861328125,
+        156.3251953125
+      ]
+    },
+    {
+      "mode_id": 0,
+      "name": "mufu_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        159992,
+        160044,
+        160052,
+        160064
+      ],
+      "cycles_per_iter": [
+        156.2421875,
+        156.29296875,
+        156.30078125,
+        156.3125
+      ]
+    },
+    {
+      "mode_id": 1,
+      "name": "mufu_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        394594,
+        394622,
+        394586,
+        394598
+      ],
+      "cycles_per_iter": [
+        385.345703125,
+        385.373046875,
+        385.337890625,
+        385.349609375
+      ]
+    },
+    {
+      "mode_id": 2,
+      "name": "f2fp_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        44101,
+        44365,
+        44377,
+        44337
+      ],
+      "cycles_per_iter": [
+        43.0673828125,
+        43.3251953125,
+        43.3369140625,
+        43.2978515625
+      ]
+    },
+    {
+      "mode_id": 3,
+      "name": "f2fp_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        73793,
+        74057,
+        74021,
+        74061
+      ],
+      "cycles_per_iter": [
+        72.0634765625,
+        72.3212890625,
+        72.2861328125,
+        72.3251953125
+      ]
+    },
+    {
+      "mode_id": 4,
+      "name": "bf16x2_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        43069,
+        43117,
+        43051,
+        43051
+      ],
+      "cycles_per_iter": [
+        42.0595703125,
+        42.1064453125,
+        42.0419921875,
+        42.0419921875
+      ]
+    },
+    {
+      "mode_id": 5,
+      "name": "bf16x2_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        72814,
+        72747,
+        72747,
+        72747
+      ],
+      "cycles_per_iter": [
+        71.107421875,
+        71.0419921875,
+        71.0419921875,
+        71.0419921875
+      ]
+    },
+    {
+      "mode_id": 6,
+      "name": "f32x2_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        54382,
+        54316,
+        54315,
+        54318
+      ],
+      "cycles_per_iter": [
+        53.107421875,
+        53.04296875,
+        53.0419921875,
+        53.044921875
+      ]
+    },
+    {
+      "mode_id": 7,
+      "name": "f32x2_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        83052,
+        82988,
+        82985,
+        82985
+      ],
+      "cycles_per_iter": [
+        81.10546875,
+        81.04296875,
+        81.0400390625,
+        81.0400390625
+      ]
+    },
+    {
+      "mode_id": 8,
+      "name": "mix_mufu_f2fp",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        159986,
+        160010,
+        160118,
+        160126
+      ],
+      "cycles_per_iter": [
+        156.236328125,
+        156.259765625,
+        156.365234375,
+        156.373046875
+      ]
+    },
+    {
+      "mode_id": 9,
+      "name": "mix_mufu_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        169057,
+        168990,
+        168990,
+        168990
+      ],
+      "cycles_per_iter": [
+        165.0947265625,
+        165.029296875,
+        165.029296875,
+        165.029296875
+      ]
+    },
+    {
+      "mode_id": 10,
+      "name": "mix_f2fp_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        54382,
+        54315,
+        54315,
+        54315
+      ],
+      "cycles_per_iter": [
+        53.107421875,
+        53.0419921875,
+        53.0419921875,
+        53.0419921875
+      ]
+    },
+    {
+      "mode_id": 11,
+      "name": "mix_mufu_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        162911,
+        162848,
+        162846,
+        162847
+      ],
+      "cycles_per_iter": [
+        159.0927734375,
+        159.03125,
+        159.029296875,
+        159.0302734375
+      ]
+    },
+    {
+      "mode_id": 12,
+      "name": "mix_f2fp_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        102466,
+        102512,
+        102445,
+        102445
+      ],
+      "cycles_per_iter": [
+        100.064453125,
+        100.109375,
+        100.0439453125,
+        100.0439453125
+      ]
+    },
+    {
+      "mode_id": 13,
+      "name": "seg_211_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        162139,
+        162155,
+        162139,
+        162443
+      ],
+      "cycles_per_iter": [
+        158.3388671875,
+        158.3544921875,
+        158.3388671875,
+        158.6357421875
+      ]
+    },
+    {
+      "mode_id": 14,
+      "name": "seg_211_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        160246,
+        160134,
+        160134,
+        160087
+      ],
+      "cycles_per_iter": [
+        156.490234375,
+        156.380859375,
+        156.380859375,
+        156.3349609375
+      ]
+    },
+    {
+      "mode_id": 14,
+      "name": "seg_211_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        160358,
+        160149,
+        160101,
+        160133
+      ],
+      "cycles_per_iter": [
+        156.599609375,
+        156.3955078125,
+        156.3486328125,
+        156.3798828125
+      ]
+    },
+    {
+      "mode_id": 13,
+      "name": "seg_211_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        162475,
+        162139,
+        162155,
+        162139
+      ],
+      "cycles_per_iter": [
+        158.6669921875,
+        158.3388671875,
+        158.3544921875,
+        158.3388671875
+      ]
+    },
+    {
+      "mode_id": 12,
+      "name": "mix_f2fp_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        102512,
+        102448,
+        102445,
+        102451
+      ],
+      "cycles_per_iter": [
+        100.109375,
+        100.046875,
+        100.0439453125,
+        100.0498046875
+      ]
+    },
+    {
+      "mode_id": 11,
+      "name": "mix_mufu_f32x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        162911,
+        162846,
+        162845,
+        162849
+      ],
+      "cycles_per_iter": [
+        159.0927734375,
+        159.029296875,
+        159.0283203125,
+        159.0322265625
+      ]
+    },
+    {
+      "mode_id": 10,
+      "name": "mix_f2fp_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        54382,
+        54315,
+        54315,
+        54315
+      ],
+      "cycles_per_iter": [
+        53.107421875,
+        53.0419921875,
+        53.0419921875,
+        53.0419921875
+      ]
+    },
+    {
+      "mode_id": 9,
+      "name": "mix_mufu_bf16x2",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        169025,
+        169057,
+        168990,
+        168990
+      ],
+      "cycles_per_iter": [
+        165.0634765625,
+        165.0947265625,
+        165.029296875,
+        165.029296875
+      ]
+    },
+    {
+      "mode_id": 8,
+      "name": "mix_mufu_f2fp",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        159908,
+        160128,
+        160136,
+        160092
+      ],
+      "cycles_per_iter": [
+        156.16015625,
+        156.375,
+        156.3828125,
+        156.33984375
+      ]
+    },
+    {
+      "mode_id": 7,
+      "name": "f32x2_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        83052,
+        82985,
+        82985,
+        82989
+      ],
+      "cycles_per_iter": [
+        81.10546875,
+        81.0400390625,
+        81.0400390625,
+        81.0439453125
+      ]
+    },
+    {
+      "mode_id": 6,
+      "name": "f32x2_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        54382,
+        54318,
+        54315,
+        54315
+      ],
+      "cycles_per_iter": [
+        53.107421875,
+        53.044921875,
+        53.0419921875,
+        53.0419921875
+      ]
+    },
+    {
+      "mode_id": 5,
+      "name": "bf16x2_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        72782,
+        72814,
+        72747,
+        72747
+      ],
+      "cycles_per_iter": [
+        71.076171875,
+        71.107421875,
+        71.0419921875,
+        71.0419921875
+      ]
+    },
+    {
+      "mode_id": 4,
+      "name": "bf16x2_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        43117,
+        43051,
+        43051,
+        43051
+      ],
+      "cycles_per_iter": [
+        42.1064453125,
+        42.0419921875,
+        42.0419921875,
+        42.0419921875
+      ]
+    },
+    {
+      "mode_id": 3,
+      "name": "f2fp_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        73714,
+        74074,
+        74086,
+        74046
+      ],
+      "cycles_per_iter": [
+        71.986328125,
+        72.337890625,
+        72.349609375,
+        72.310546875
+      ]
+    },
+    {
+      "mode_id": 2,
+      "name": "f2fp_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        44142,
+        44358,
+        44322,
+        44362
+      ],
+      "cycles_per_iter": [
+        43.107421875,
+        43.318359375,
+        43.283203125,
+        43.322265625
+      ]
+    },
+    {
+      "mode_id": 1,
+      "name": "mufu_lat",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        394459,
+        394419,
+        394559,
+        394567
+      ],
+      "cycles_per_iter": [
+        385.2138671875,
+        385.1748046875,
+        385.3115234375,
+        385.3193359375
+      ]
+    },
+    {
+      "mode_id": 0,
+      "name": "mufu_issue",
+      "threads": 128,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        159865,
+        160066,
+        160074,
+        160030
+      ],
+      "cycles_per_iter": [
+        156.1181640625,
+        156.314453125,
+        156.322265625,
+        156.279296875
+      ]
+    },
+    {
+      "mode_id": 14,
+      "name": "seg_211_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        285083,
+        288639,
+        288586,
+        288603,
+        284410,
+        288563,
+        288529,
+        288546
+      ],
+      "cycles_per_iter": [
+        278.4013671875,
+        281.8740234375,
+        281.822265625,
+        281.8388671875,
+        277.744140625,
+        281.7998046875,
+        281.7666015625,
+        281.783203125
+      ]
+    },
+    {
+      "mode_id": 13,
+      "name": "seg_211_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        303124,
+        286561,
+        286530,
+        286482,
+        302713,
+        286509,
+        286478,
+        286430
+      ],
+      "cycles_per_iter": [
+        296.01953125,
+        279.8447265625,
+        279.814453125,
+        279.767578125,
+        295.6181640625,
+        279.7939453125,
+        279.763671875,
+        279.716796875
+      ]
+    },
+    {
+      "mode_id": 12,
+      "name": "mix_f2fp_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        180406,
+        180275,
+        180256,
+        180316,
+        180234,
+        180258,
+        180320,
+        180246
+      ],
+      "cycles_per_iter": [
+        176.177734375,
+        176.0498046875,
+        176.03125,
+        176.08984375,
+        176.009765625,
+        176.033203125,
+        176.09375,
+        176.021484375
+      ]
+    },
+    {
+      "mode_id": 11,
+      "name": "mix_mufu_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        295951,
+        294914,
+        295986,
+        294971,
+        296075,
+        294972,
+        295814,
+        294881
+      ],
+      "cycles_per_iter": [
+        289.0146484375,
+        288.001953125,
+        289.048828125,
+        288.0576171875,
+        289.1357421875,
+        288.05859375,
+        288.880859375,
+        287.9697265625
+      ]
+    },
+    {
+      "mode_id": 10,
+      "name": "mix_f2fp_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        86985,
+        87068,
+        87117,
+        87077,
+        86955,
+        87117,
+        87068,
+        87033
+      ],
+      "cycles_per_iter": [
+        84.9462890625,
+        85.02734375,
+        85.0751953125,
+        85.0361328125,
+        84.9169921875,
+        85.0751953125,
+        85.02734375,
+        84.9931640625
+      ]
+    },
+    {
+      "mode_id": 9,
+      "name": "mix_mufu_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        286505,
+        286760,
+        286698,
+        286761,
+        286549,
+        286667,
+        286665,
+        286667
+      ],
+      "cycles_per_iter": [
+        279.7900390625,
+        280.0390625,
+        279.978515625,
+        280.0400390625,
+        279.8330078125,
+        279.9482421875,
+        279.9462890625,
+        279.9482421875
+      ]
+    },
+    {
+      "mode_id": 8,
+      "name": "mix_mufu_f2fp",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        284474,
+        286757,
+        284606,
+        286815,
+        284622,
+        286681,
+        284729,
+        286739
+      ],
+      "cycles_per_iter": [
+        277.806640625,
+        280.0361328125,
+        277.935546875,
+        280.0927734375,
+        277.951171875,
+        279.9619140625,
+        278.0556640625,
+        280.0185546875
+      ]
+    },
+    {
+      "mode_id": 7,
+      "name": "f32x2_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        87083,
+        89174,
+        90184,
+        89151,
+        87165,
+        89151,
+        90165,
+        89142
+      ],
+      "cycles_per_iter": [
+        85.0419921875,
+        87.083984375,
+        88.0703125,
+        87.0615234375,
+        85.1220703125,
+        87.0615234375,
+        88.0517578125,
+        87.052734375
+      ]
+    },
+    {
+      "mode_id": 6,
+      "name": "f32x2_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        89943,
+        90135,
+        90172,
+        90159,
+        90012,
+        90170,
+        90137,
+        90058
+      ],
+      "cycles_per_iter": [
+        87.8349609375,
+        88.0224609375,
+        88.05859375,
+        88.0458984375,
+        87.90234375,
+        88.056640625,
+        88.0244140625,
+        87.947265625
+      ]
+    },
+    {
+      "mode_id": 5,
+      "name": "bf16x2_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        73843,
+        73786,
+        73784,
+        73785,
+        73789,
+        73773,
+        73790,
+        73770
+      ],
+      "cycles_per_iter": [
+        72.1123046875,
+        72.056640625,
+        72.0546875,
+        72.0556640625,
+        72.0595703125,
+        72.0439453125,
+        72.060546875,
+        72.041015625
+      ]
+    },
+    {
+      "mode_id": 4,
+      "name": "bf16x2_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        71777,
+        71689,
+        71694,
+        71732,
+        71749,
+        71696,
+        71726,
+        71684
+      ],
+      "cycles_per_iter": [
+        70.0947265625,
+        70.0087890625,
+        70.013671875,
+        70.05078125,
+        70.0673828125,
+        70.015625,
+        70.044921875,
+        70.00390625
+      ]
+    },
+    {
+      "mode_id": 3,
+      "name": "f2fp_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        75718,
+        75644,
+        75826,
+        75835,
+        75676,
+        75759,
+        75776,
+        75816
+      ],
+      "cycles_per_iter": [
+        73.943359375,
+        73.87109375,
+        74.048828125,
+        74.0576171875,
+        73.90234375,
+        73.9833984375,
+        74.0,
+        74.0390625
+      ]
+    },
+    {
+      "mode_id": 2,
+      "name": "f2fp_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        70207,
+        67467,
+        70792,
+        67578,
+        65240,
+        67535,
+        65407,
+        67574
+      ],
+      "cycles_per_iter": [
+        68.5615234375,
+        65.8857421875,
+        69.1328125,
+        65.994140625,
+        63.7109375,
+        65.9521484375,
+        63.8740234375,
+        65.990234375
+      ]
+    },
+    {
+      "mode_id": 1,
+      "name": "mufu_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        394789,
+        395271,
+        395275,
+        395285,
+        395161,
+        395205,
+        395257,
+        395225
+      ],
+      "cycles_per_iter": [
+        385.5361328125,
+        386.0068359375,
+        386.0107421875,
+        386.0205078125,
+        385.8994140625,
+        385.9423828125,
+        385.9931640625,
+        385.9619140625
+      ]
+    },
+    {
+      "mode_id": 0,
+      "name": "mufu_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 1,
+      "warp_ticks": [
+        287716,
+        287907,
+        287780,
+        287969,
+        287850,
+        287829,
+        287928,
+        287891
+      ],
+      "cycles_per_iter": [
+        280.97265625,
+        281.1591796875,
+        281.03515625,
+        281.2197265625,
+        281.103515625,
+        281.0830078125,
+        281.1796875,
+        281.1435546875
+      ]
+    },
+    {
+      "mode_id": 0,
+      "name": "mufu_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        287999,
+        288009,
+        287893,
+        287672,
+        287921,
+        287925,
+        287824,
+        287577
+      ],
+      "cycles_per_iter": [
+        281.2490234375,
+        281.2587890625,
+        281.1455078125,
+        280.9296875,
+        281.1728515625,
+        281.1767578125,
+        281.078125,
+        280.8369140625
+      ]
+    },
+    {
+      "mode_id": 1,
+      "name": "mufu_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        394844,
+        395234,
+        395280,
+        395290,
+        395142,
+        395216,
+        395220,
+        395248
+      ],
+      "cycles_per_iter": [
+        385.58984375,
+        385.970703125,
+        386.015625,
+        386.025390625,
+        385.880859375,
+        385.953125,
+        385.95703125,
+        385.984375
+      ]
+    },
+    {
+      "mode_id": 2,
+      "name": "f2fp_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        66954,
+        70737,
+        70785,
+        67578,
+        67329,
+        65342,
+        65387,
+        67529
+      ],
+      "cycles_per_iter": [
+        65.384765625,
+        69.0791015625,
+        69.1259765625,
+        65.994140625,
+        65.7509765625,
+        63.810546875,
+        63.8544921875,
+        65.9462890625
+      ]
+    },
+    {
+      "mode_id": 3,
+      "name": "f2fp_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        75566,
+        75795,
+        75690,
+        75813,
+        75688,
+        75733,
+        75788,
+        75794
+      ],
+      "cycles_per_iter": [
+        73.794921875,
+        74.0185546875,
+        73.916015625,
+        74.0361328125,
+        73.9140625,
+        73.9580078125,
+        74.01171875,
+        74.017578125
+      ]
+    },
+    {
+      "mode_id": 4,
+      "name": "bf16x2_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        71749,
+        71751,
+        71699,
+        71732,
+        71777,
+        71723,
+        71690,
+        71684
+      ],
+      "cycles_per_iter": [
+        70.0673828125,
+        70.0693359375,
+        70.0185546875,
+        70.05078125,
+        70.0947265625,
+        70.0419921875,
+        70.009765625,
+        70.00390625
+      ]
+    },
+    {
+      "mode_id": 5,
+      "name": "bf16x2_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        73836,
+        73777,
+        73784,
+        73786,
+        73793,
+        73784,
+        73778,
+        73783
+      ],
+      "cycles_per_iter": [
+        72.10546875,
+        72.0478515625,
+        72.0546875,
+        72.056640625,
+        72.0634765625,
+        72.0546875,
+        72.048828125,
+        72.0537109375
+      ]
+    },
+    {
+      "mode_id": 6,
+      "name": "f32x2_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        89908,
+        90172,
+        90159,
+        90170,
+        89977,
+        90135,
+        90058,
+        90135
+      ],
+      "cycles_per_iter": [
+        87.80078125,
+        88.05859375,
+        88.0458984375,
+        88.056640625,
+        87.8681640625,
+        88.0224609375,
+        87.947265625,
+        88.0224609375
+      ]
+    },
+    {
+      "mode_id": 7,
+      "name": "f32x2_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        88180,
+        88136,
+        90183,
+        90183,
+        88137,
+        88116,
+        90158,
+        90159
+      ],
+      "cycles_per_iter": [
+        86.11328125,
+        86.0703125,
+        88.0693359375,
+        88.0693359375,
+        86.0712890625,
+        86.05078125,
+        88.044921875,
+        88.0458984375
+      ]
+    },
+    {
+      "mode_id": 8,
+      "name": "mix_mufu_f2fp",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        286681,
+        284535,
+        286789,
+        286820,
+        286613,
+        284675,
+        286713,
+        286744
+      ],
+      "cycles_per_iter": [
+        279.9619140625,
+        277.8662109375,
+        280.0673828125,
+        280.09765625,
+        279.8955078125,
+        278.0029296875,
+        279.9931640625,
+        280.0234375
+      ]
+    },
+    {
+      "mode_id": 9,
+      "name": "mix_mufu_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        286648,
+        286674,
+        286760,
+        286698,
+        286553,
+        286762,
+        286667,
+        286665
+      ],
+      "cycles_per_iter": [
+        279.9296875,
+        279.955078125,
+        280.0390625,
+        279.978515625,
+        279.8369140625,
+        280.041015625,
+        279.9482421875,
+        279.9462890625
+      ]
+    },
+    {
+      "mode_id": 10,
+      "name": "mix_f2fp_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        87017,
+        87073,
+        87111,
+        87075,
+        86987,
+        87053,
+        87080,
+        87040
+      ],
+      "cycles_per_iter": [
+        84.9775390625,
+        85.0322265625,
+        85.0693359375,
+        85.0341796875,
+        84.9482421875,
+        85.0126953125,
+        85.0390625,
+        85.0
+      ]
+    },
+    {
+      "mode_id": 11,
+      "name": "mix_mufu_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        296072,
+        294926,
+        296033,
+        295936,
+        295943,
+        294897,
+        295920,
+        296029
+      ],
+      "cycles_per_iter": [
+        289.1328125,
+        288.013671875,
+        289.0947265625,
+        289.0,
+        289.0068359375,
+        287.9853515625,
+        288.984375,
+        289.0908203125
+      ]
+    },
+    {
+      "mode_id": 12,
+      "name": "mix_f2fp_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        180344,
+        180278,
+        180300,
+        180326,
+        180296,
+        180326,
+        180252,
+        180246
+      ],
+      "cycles_per_iter": [
+        176.1171875,
+        176.052734375,
+        176.07421875,
+        176.099609375,
+        176.0703125,
+        176.099609375,
+        176.02734375,
+        176.021484375
+      ]
+    },
+    {
+      "mode_id": 13,
+      "name": "seg_211_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        286589,
+        286417,
+        286528,
+        286479,
+        286272,
+        286597,
+        286477,
+        286427
+      ],
+      "cycles_per_iter": [
+        279.8720703125,
+        279.7041015625,
+        279.8125,
+        279.7646484375,
+        279.5625,
+        279.8798828125,
+        279.7626953125,
+        279.7138671875
+      ]
+    },
+    {
+      "mode_id": 14,
+      "name": "seg_211_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 2,
+      "warp_ticks": [
+        292908,
+        284514,
+        288564,
+        288521,
+        292496,
+        284439,
+        288522,
+        288466
+      ],
+      "cycles_per_iter": [
+        286.04296875,
+        277.845703125,
+        281.80078125,
+        281.7587890625,
+        285.640625,
+        277.7724609375,
+        281.759765625,
+        281.705078125
+      ]
+    },
+    {
+      "mode_id": 14,
+      "name": "seg_211_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        285388,
+        284537,
+        288430,
+        288620,
+        284425,
+        284425,
+        288621,
+        288563
+      ],
+      "cycles_per_iter": [
+        278.69921875,
+        277.8681640625,
+        281.669921875,
+        281.85546875,
+        277.7587890625,
+        277.7587890625,
+        281.8564453125,
+        281.7998046875
+      ]
+    },
+    {
+      "mode_id": 13,
+      "name": "seg_211_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        287363,
+        286476,
+        286511,
+        286529,
+        286510,
+        286560,
+        286459,
+        286477
+      ],
+      "cycles_per_iter": [
+        280.6279296875,
+        279.76171875,
+        279.7958984375,
+        279.8134765625,
+        279.794921875,
+        279.84375,
+        279.7451171875,
+        279.7626953125
+      ]
+    },
+    {
+      "mode_id": 12,
+      "name": "mix_f2fp_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        180102,
+        180248,
+        180317,
+        180300,
+        180135,
+        180328,
+        180246,
+        180252
+      ],
+      "cycles_per_iter": [
+        175.880859375,
+        176.0234375,
+        176.0908203125,
+        176.07421875,
+        175.9130859375,
+        176.1015625,
+        176.021484375,
+        176.02734375
+      ]
+    },
+    {
+      "mode_id": 11,
+      "name": "mix_mufu_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        294824,
+        295966,
+        294964,
+        295969,
+        294723,
+        295828,
+        294890,
+        295827
+      ],
+      "cycles_per_iter": [
+        287.9140625,
+        289.029296875,
+        288.05078125,
+        289.0322265625,
+        287.8154296875,
+        288.89453125,
+        287.978515625,
+        288.8935546875
+      ]
+    },
+    {
+      "mode_id": 10,
+      "name": "mix_f2fp_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        87150,
+        87083,
+        87080,
+        87116,
+        87118,
+        87040,
+        87111,
+        87069
+      ],
+      "cycles_per_iter": [
+        85.107421875,
+        85.0419921875,
+        85.0390625,
+        85.07421875,
+        85.076171875,
+        85.0,
+        85.0693359375,
+        85.0283203125
+      ]
+    },
+    {
+      "mode_id": 9,
+      "name": "mix_mufu_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        286678,
+        286712,
+        286698,
+        286760,
+        286869,
+        286769,
+        286665,
+        286667
+      ],
+      "cycles_per_iter": [
+        279.958984375,
+        279.9921875,
+        279.978515625,
+        280.0390625,
+        280.1455078125,
+        280.0478515625,
+        279.9462890625,
+        279.9482421875
+      ]
+    },
+    {
+      "mode_id": 8,
+      "name": "mix_mufu_f2fp",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        283879,
+        284584,
+        286806,
+        286791,
+        284321,
+        284707,
+        286730,
+        286715
+      ],
+      "cycles_per_iter": [
+        277.2255859375,
+        277.9140625,
+        280.083984375,
+        280.0693359375,
+        277.6572265625,
+        278.0341796875,
+        280.009765625,
+        279.9951171875
+      ]
+    },
+    {
+      "mode_id": 7,
+      "name": "f32x2_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        87147,
+        87104,
+        90183,
+        88136,
+        87111,
+        87089,
+        90158,
+        88116
+      ],
+      "cycles_per_iter": [
+        85.1044921875,
+        85.0625,
+        88.0693359375,
+        86.0703125,
+        85.0693359375,
+        85.0478515625,
+        88.044921875,
+        86.05078125
+      ]
+    },
+    {
+      "mode_id": 6,
+      "name": "f32x2_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        90048,
+        90158,
+        90128,
+        90162,
+        90117,
+        90058,
+        90147,
+        90128
+      ],
+      "cycles_per_iter": [
+        87.9375,
+        88.044921875,
+        88.015625,
+        88.048828125,
+        88.0048828125,
+        87.947265625,
+        88.0341796875,
+        88.015625
+      ]
+    },
+    {
+      "mode_id": 5,
+      "name": "bf16x2_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        73786,
+        73841,
+        73786,
+        73784,
+        73790,
+        73787,
+        73783,
+        73778
+      ],
+      "cycles_per_iter": [
+        72.056640625,
+        72.1103515625,
+        72.056640625,
+        72.0546875,
+        72.060546875,
+        72.0576171875,
+        72.0537109375,
+        72.048828125
+      ]
+    },
+    {
+      "mode_id": 4,
+      "name": "bf16x2_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        71587,
+        71718,
+        71732,
+        71699,
+        71554,
+        71721,
+        71684,
+        71690
+      ],
+      "cycles_per_iter": [
+        69.9091796875,
+        70.037109375,
+        70.05078125,
+        70.0185546875,
+        69.876953125,
+        70.0400390625,
+        70.00390625,
+        70.009765625
+      ]
+    },
+    {
+      "mode_id": 3,
+      "name": "f2fp_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        75421,
+        75782,
+        75815,
+        75797,
+        75608,
+        75669,
+        75753,
+        75778
+      ],
+      "cycles_per_iter": [
+        73.6533203125,
+        74.005859375,
+        74.0380859375,
+        74.0205078125,
+        73.8359375,
+        73.8955078125,
+        73.9775390625,
+        74.001953125
+      ]
+    },
+    {
+      "mode_id": 2,
+      "name": "f2fp_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        70595,
+        67568,
+        67477,
+        70804,
+        65292,
+        67519,
+        67590,
+        65419
+      ],
+      "cycles_per_iter": [
+        68.9404296875,
+        65.984375,
+        65.8955078125,
+        69.14453125,
+        63.76171875,
+        65.9365234375,
+        66.005859375,
+        63.8857421875
+      ]
+    },
+    {
+      "mode_id": 1,
+      "name": "mufu_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        395167,
+        395101,
+        395275,
+        395287,
+        395133,
+        395207,
+        395233,
+        395273
+      ],
+      "cycles_per_iter": [
+        385.9052734375,
+        385.8408203125,
+        386.0107421875,
+        386.0224609375,
+        385.8720703125,
+        385.9443359375,
+        385.9697265625,
+        386.0087890625
+      ]
+    },
+    {
+      "mode_id": 0,
+      "name": "mufu_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 3,
+      "warp_ticks": [
+        287253,
+        287778,
+        287958,
+        287932,
+        287550,
+        287904,
+        287880,
+        287863
+      ],
+      "cycles_per_iter": [
+        280.5205078125,
+        281.033203125,
+        281.208984375,
+        281.18359375,
+        280.810546875,
+        281.15625,
+        281.1328125,
+        281.1162109375
+      ]
+    },
+    {
+      "mode_id": 0,
+      "name": "mufu_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        287491,
+        288053,
+        287700,
+        287918,
+        287794,
+        288000,
+        287606,
+        287857
+      ],
+      "cycles_per_iter": [
+        280.7529296875,
+        281.3017578125,
+        280.95703125,
+        281.169921875,
+        281.048828125,
+        281.25,
+        280.865234375,
+        281.1103515625
+      ]
+    },
+    {
+      "mode_id": 1,
+      "name": "mufu_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        395216,
+        395276,
+        395150,
+        395285,
+        395174,
+        395186,
+        395256,
+        395267
+      ],
+      "cycles_per_iter": [
+        385.953125,
+        386.01171875,
+        385.888671875,
+        386.0205078125,
+        385.912109375,
+        385.923828125,
+        385.9921875,
+        386.0029296875
+      ]
+    },
+    {
+      "mode_id": 2,
+      "name": "f2fp_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        70683,
+        70580,
+        67581,
+        70812,
+        65296,
+        65351,
+        67577,
+        65426
+      ],
+      "cycles_per_iter": [
+        69.0263671875,
+        68.92578125,
+        65.9970703125,
+        69.15234375,
+        63.765625,
+        63.8193359375,
+        65.9931640625,
+        63.892578125
+      ]
+    },
+    {
+      "mode_id": 3,
+      "name": "f2fp_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        75191,
+        75668,
+        75803,
+        75810,
+        75619,
+        75751,
+        75784,
+        75760
+      ],
+      "cycles_per_iter": [
+        73.4287109375,
+        73.89453125,
+        74.0263671875,
+        74.033203125,
+        73.8466796875,
+        73.9755859375,
+        74.0078125,
+        73.984375
+      ]
+    },
+    {
+      "mode_id": 4,
+      "name": "bf16x2_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        71562,
+        71732,
+        71699,
+        71732,
+        71522,
+        71684,
+        71690,
+        71684
+      ],
+      "cycles_per_iter": [
+        69.884765625,
+        70.05078125,
+        70.0185546875,
+        70.05078125,
+        69.845703125,
+        70.00390625,
+        70.009765625,
+        70.00390625
+      ]
+    },
+    {
+      "mode_id": 5,
+      "name": "bf16x2_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        73841,
+        73787,
+        73790,
+        73784,
+        73789,
+        73770,
+        73786,
+        73778
+      ],
+      "cycles_per_iter": [
+        72.1103515625,
+        72.0576171875,
+        72.060546875,
+        72.0546875,
+        72.0595703125,
+        72.041015625,
+        72.056640625,
+        72.048828125
+      ]
+    },
+    {
+      "mode_id": 6,
+      "name": "f32x2_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        90183,
+        90167,
+        90159,
+        90170,
+        90180,
+        90170,
+        90058,
+        90135
+      ],
+      "cycles_per_iter": [
+        88.0693359375,
+        88.0537109375,
+        88.0458984375,
+        88.056640625,
+        88.06640625,
+        88.056640625,
+        87.947265625,
+        88.0224609375
+      ]
+    },
+    {
+      "mode_id": 7,
+      "name": "f32x2_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        90209,
+        89142,
+        89151,
+        90185,
+        90163,
+        89151,
+        89142,
+        90166
+      ],
+      "cycles_per_iter": [
+        88.0947265625,
+        87.052734375,
+        87.0615234375,
+        88.0712890625,
+        88.0498046875,
+        87.0615234375,
+        87.052734375,
+        88.052734375
+      ]
+    },
+    {
+      "mode_id": 8,
+      "name": "mix_mufu_f2fp",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        285873,
+        286719,
+        286780,
+        286811,
+        286331,
+        286643,
+        286704,
+        286735
+      ],
+      "cycles_per_iter": [
+        279.1728515625,
+        279.9990234375,
+        280.05859375,
+        280.0888671875,
+        279.6201171875,
+        279.9248046875,
+        279.984375,
+        280.0146484375
+      ]
+    },
+    {
+      "mode_id": 9,
+      "name": "mix_mufu_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        286742,
+        286689,
+        286678,
+        286760,
+        286805,
+        286665,
+        286757,
+        286667
+      ],
+      "cycles_per_iter": [
+        280.021484375,
+        279.9697265625,
+        279.958984375,
+        280.0390625,
+        280.0830078125,
+        279.9462890625,
+        280.0361328125,
+        279.9482421875
+      ]
+    },
+    {
+      "mode_id": 10,
+      "name": "mix_f2fp_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        87111,
+        87107,
+        87075,
+        87117,
+        87080,
+        87078,
+        87033,
+        87068
+      ],
+      "cycles_per_iter": [
+        85.0693359375,
+        85.0654296875,
+        85.0341796875,
+        85.0751953125,
+        85.0390625,
+        85.037109375,
+        84.9931640625,
+        85.02734375
+      ]
+    },
+    {
+      "mode_id": 11,
+      "name": "mix_mufu_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        294824,
+        294886,
+        294972,
+        295996,
+        294723,
+        294976,
+        294882,
+        295822
+      ],
+      "cycles_per_iter": [
+        287.9140625,
+        287.974609375,
+        288.05859375,
+        289.05859375,
+        287.8154296875,
+        288.0625,
+        287.970703125,
+        288.888671875
+      ]
+    },
+    {
+      "mode_id": 12,
+      "name": "mix_f2fp_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        180170,
+        180275,
+        180318,
+        180275,
+        180153,
+        180259,
+        180254,
+        180258
+      ],
+      "cycles_per_iter": [
+        175.947265625,
+        176.0498046875,
+        176.091796875,
+        176.0498046875,
+        175.9306640625,
+        176.0341796875,
+        176.029296875,
+        176.033203125
+      ]
+    },
+    {
+      "mode_id": 13,
+      "name": "seg_211_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        287200,
+        286562,
+        286446,
+        286629,
+        286547,
+        286510,
+        286530,
+        286453
+      ],
+      "cycles_per_iter": [
+        280.46875,
+        279.845703125,
+        279.732421875,
+        279.9111328125,
+        279.8310546875,
+        279.794921875,
+        279.814453125,
+        279.7392578125
+      ]
+    },
+    {
+      "mode_id": 14,
+      "name": "seg_211_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 4,
+      "warp_ticks": [
+        289409,
+        284466,
+        288533,
+        284455,
+        288549,
+        284450,
+        288491,
+        284476
+      ],
+      "cycles_per_iter": [
+        282.6259765625,
+        277.798828125,
+        281.7705078125,
+        277.7880859375,
+        281.7861328125,
+        277.783203125,
+        281.7294921875,
+        277.80859375
+      ]
+    },
+    {
+      "mode_id": 14,
+      "name": "seg_211_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        284830,
+        288613,
+        288570,
+        288587,
+        284316,
+        288569,
+        288513,
+        288530
+      ],
+      "cycles_per_iter": [
+        278.154296875,
+        281.8486328125,
+        281.806640625,
+        281.8232421875,
+        277.65234375,
+        281.8056640625,
+        281.7509765625,
+        281.767578125
+      ]
+    },
+    {
+      "mode_id": 13,
+      "name": "seg_211_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        287168,
+        286756,
+        286530,
+        286486,
+        286515,
+        286496,
+        286478,
+        286430
+      ],
+      "cycles_per_iter": [
+        280.4375,
+        280.03515625,
+        279.814453125,
+        279.771484375,
+        279.7998046875,
+        279.78125,
+        279.763671875,
+        279.716796875
+      ]
+    },
+    {
+      "mode_id": 12,
+      "name": "mix_f2fp_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        180406,
+        180275,
+        180256,
+        180316,
+        180234,
+        180258,
+        180320,
+        180246
+      ],
+      "cycles_per_iter": [
+        176.177734375,
+        176.0498046875,
+        176.03125,
+        176.08984375,
+        176.009765625,
+        176.033203125,
+        176.09375,
+        176.021484375
+      ]
+    },
+    {
+      "mode_id": 11,
+      "name": "mix_mufu_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        294971,
+        295894,
+        294946,
+        294972,
+        294897,
+        295959,
+        294888,
+        294880
+      ],
+      "cycles_per_iter": [
+        288.0576171875,
+        288.958984375,
+        288.033203125,
+        288.05859375,
+        287.9853515625,
+        289.0224609375,
+        287.9765625,
+        287.96875
+      ]
+    },
+    {
+      "mode_id": 10,
+      "name": "mix_f2fp_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        86985,
+        87068,
+        87117,
+        87077,
+        86955,
+        87117,
+        87068,
+        87033
+      ],
+      "cycles_per_iter": [
+        84.9462890625,
+        85.02734375,
+        85.0751953125,
+        85.0361328125,
+        84.9169921875,
+        85.0751953125,
+        85.02734375,
+        84.9931640625
+      ]
+    },
+    {
+      "mode_id": 9,
+      "name": "mix_mufu_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        286617,
+        286682,
+        286757,
+        286689,
+        286577,
+        286661,
+        286678,
+        286665
+      ],
+      "cycles_per_iter": [
+        279.8994140625,
+        279.962890625,
+        280.0361328125,
+        279.9697265625,
+        279.8603515625,
+        279.9423828125,
+        279.958984375,
+        279.9462890625
+      ]
+    },
+    {
+      "mode_id": 8,
+      "name": "mix_mufu_f2fp",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        284243,
+        286773,
+        284492,
+        284789,
+        284546,
+        286697,
+        284632,
+        284673
+      ],
+      "cycles_per_iter": [
+        277.5810546875,
+        280.0517578125,
+        277.82421875,
+        278.1142578125,
+        277.876953125,
+        279.9775390625,
+        277.9609375,
+        278.0009765625
+      ]
+    },
+    {
+      "mode_id": 7,
+      "name": "f32x2_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        90176,
+        89207,
+        90184,
+        89151,
+        90170,
+        89162,
+        90165,
+        89142
+      ],
+      "cycles_per_iter": [
+        88.0625,
+        87.1162109375,
+        88.0703125,
+        87.0615234375,
+        88.056640625,
+        87.072265625,
+        88.0517578125,
+        87.052734375
+      ]
+    },
+    {
+      "mode_id": 6,
+      "name": "f32x2_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        89945,
+        90135,
+        90172,
+        90159,
+        90012,
+        90170,
+        90137,
+        90058
+      ],
+      "cycles_per_iter": [
+        87.8369140625,
+        88.0224609375,
+        88.05859375,
+        88.0458984375,
+        87.90234375,
+        88.056640625,
+        88.0244140625,
+        87.947265625
+      ]
+    },
+    {
+      "mode_id": 5,
+      "name": "bf16x2_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        73843,
+        73786,
+        73784,
+        73785,
+        73789,
+        73773,
+        73790,
+        73770
+      ],
+      "cycles_per_iter": [
+        72.1123046875,
+        72.056640625,
+        72.0546875,
+        72.0556640625,
+        72.0595703125,
+        72.0439453125,
+        72.060546875,
+        72.041015625
+      ]
+    },
+    {
+      "mode_id": 4,
+      "name": "bf16x2_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        71777,
+        71689,
+        71694,
+        71732,
+        71749,
+        71696,
+        71726,
+        71684
+      ],
+      "cycles_per_iter": [
+        70.0947265625,
+        70.0087890625,
+        70.013671875,
+        70.05078125,
+        70.0673828125,
+        70.015625,
+        70.044921875,
+        70.00390625
+      ]
+    },
+    {
+      "mode_id": 3,
+      "name": "f2fp_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        75735,
+        75790,
+        75794,
+        75818,
+        75643,
+        75691,
+        75760,
+        75784
+      ],
+      "cycles_per_iter": [
+        73.9599609375,
+        74.013671875,
+        74.017578125,
+        74.041015625,
+        73.8701171875,
+        73.9169921875,
+        73.984375,
+        74.0078125
+      ]
+    },
+    {
+      "mode_id": 2,
+      "name": "f2fp_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        70213,
+        67473,
+        70798,
+        67584,
+        65246,
+        67541,
+        65413,
+        67580
+      ],
+      "cycles_per_iter": [
+        68.5673828125,
+        65.8916015625,
+        69.138671875,
+        66.0,
+        63.716796875,
+        65.9580078125,
+        63.8798828125,
+        65.99609375
+      ]
+    },
+    {
+      "mode_id": 1,
+      "name": "mufu_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        394796,
+        395278,
+        395282,
+        395292,
+        395168,
+        395212,
+        395264,
+        395232
+      ],
+      "cycles_per_iter": [
+        385.54296875,
+        386.013671875,
+        386.017578125,
+        386.02734375,
+        385.90625,
+        385.94921875,
+        386.0,
+        385.96875
+      ]
+    },
+    {
+      "mode_id": 0,
+      "name": "mufu_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 5,
+      "warp_ticks": [
+        287730,
+        287921,
+        287794,
+        287983,
+        287864,
+        287843,
+        287942,
+        287905
+      ],
+      "cycles_per_iter": [
+        280.986328125,
+        281.1728515625,
+        281.048828125,
+        281.2333984375,
+        281.1171875,
+        281.0966796875,
+        281.193359375,
+        281.1572265625
+      ]
+    },
+    {
+      "mode_id": 0,
+      "name": "mufu_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        287890,
+        288031,
+        287912,
+        287691,
+        288015,
+        287953,
+        287843,
+        287596
+      ],
+      "cycles_per_iter": [
+        281.142578125,
+        281.2802734375,
+        281.1640625,
+        280.9482421875,
+        281.2646484375,
+        281.2041015625,
+        281.0966796875,
+        280.85546875
+      ]
+    },
+    {
+      "mode_id": 1,
+      "name": "mufu_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        394847,
+        395237,
+        395283,
+        395293,
+        395145,
+        395219,
+        395223,
+        395251
+      ],
+      "cycles_per_iter": [
+        385.5927734375,
+        385.9736328125,
+        386.0185546875,
+        386.0283203125,
+        385.8837890625,
+        385.9560546875,
+        385.9599609375,
+        385.9873046875
+      ]
+    },
+    {
+      "mode_id": 2,
+      "name": "f2fp_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        66952,
+        70735,
+        70783,
+        67576,
+        67327,
+        65340,
+        65385,
+        67527
+      ],
+      "cycles_per_iter": [
+        65.3828125,
+        69.0771484375,
+        69.1240234375,
+        65.9921875,
+        65.7490234375,
+        63.80859375,
+        63.8525390625,
+        65.9443359375
+      ]
+    },
+    {
+      "mode_id": 3,
+      "name": "f2fp_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        75577,
+        75806,
+        75701,
+        75824,
+        75699,
+        75744,
+        75799,
+        75805
+      ],
+      "cycles_per_iter": [
+        73.8056640625,
+        74.029296875,
+        73.9267578125,
+        74.046875,
+        73.9248046875,
+        73.96875,
+        74.0224609375,
+        74.0283203125
+      ]
+    },
+    {
+      "mode_id": 4,
+      "name": "bf16x2_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        71726,
+        71763,
+        71699,
+        71732,
+        71694,
+        71689,
+        71690,
+        71684
+      ],
+      "cycles_per_iter": [
+        70.044921875,
+        70.0810546875,
+        70.0185546875,
+        70.05078125,
+        70.013671875,
+        70.0087890625,
+        70.009765625,
+        70.00390625
+      ]
+    },
+    {
+      "mode_id": 5,
+      "name": "bf16x2_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        73837,
+        73777,
+        73784,
+        73786,
+        73788,
+        73784,
+        73778,
+        73783
+      ],
+      "cycles_per_iter": [
+        72.1064453125,
+        72.0478515625,
+        72.0546875,
+        72.056640625,
+        72.05859375,
+        72.0546875,
+        72.048828125,
+        72.0537109375
+      ]
+    },
+    {
+      "mode_id": 6,
+      "name": "f32x2_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        89978,
+        90147,
+        90166,
+        90158,
+        90047,
+        90016,
+        90085,
+        90058
+      ],
+      "cycles_per_iter": [
+        87.869140625,
+        88.0341796875,
+        88.052734375,
+        88.044921875,
+        87.9365234375,
+        87.90625,
+        87.9736328125,
+        87.947265625
+      ]
+    },
+    {
+      "mode_id": 7,
+      "name": "f32x2_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        87148,
+        88138,
+        90158,
+        90180,
+        87102,
+        88116,
+        90183,
+        90159
+      ],
+      "cycles_per_iter": [
+        85.10546875,
+        86.072265625,
+        88.044921875,
+        88.06640625,
+        85.060546875,
+        86.05078125,
+        88.0693359375,
+        88.0458984375
+      ]
+    },
+    {
+      "mode_id": 8,
+      "name": "mix_mufu_f2fp",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        286681,
+        284535,
+        286789,
+        286820,
+        286613,
+        284675,
+        286713,
+        286744
+      ],
+      "cycles_per_iter": [
+        279.9619140625,
+        277.8662109375,
+        280.0673828125,
+        280.09765625,
+        279.8955078125,
+        278.0029296875,
+        279.9931640625,
+        280.0234375
+      ]
+    },
+    {
+      "mode_id": 9,
+      "name": "mix_mufu_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        286621,
+        286674,
+        286760,
+        286698,
+        286542,
+        286762,
+        286667,
+        286665
+      ],
+      "cycles_per_iter": [
+        279.9033203125,
+        279.955078125,
+        280.0390625,
+        279.978515625,
+        279.826171875,
+        280.041015625,
+        279.9482421875,
+        279.9462890625
+      ]
+    },
+    {
+      "mode_id": 10,
+      "name": "mix_f2fp_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        87017,
+        87073,
+        87111,
+        87075,
+        86987,
+        87053,
+        87080,
+        87040
+      ],
+      "cycles_per_iter": [
+        84.9775390625,
+        85.0322265625,
+        85.0693359375,
+        85.0341796875,
+        84.9482421875,
+        85.0126953125,
+        85.0390625,
+        85.0
+      ]
+    },
+    {
+      "mode_id": 11,
+      "name": "mix_mufu_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        295895,
+        295961,
+        294965,
+        294964,
+        295932,
+        295819,
+        294891,
+        294891
+      ],
+      "cycles_per_iter": [
+        288.9599609375,
+        289.0244140625,
+        288.0517578125,
+        288.05078125,
+        288.99609375,
+        288.8857421875,
+        287.9794921875,
+        287.9794921875
+      ]
+    },
+    {
+      "mode_id": 12,
+      "name": "mix_f2fp_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        180344,
+        180278,
+        180300,
+        180326,
+        180296,
+        180326,
+        180252,
+        180246
+      ],
+      "cycles_per_iter": [
+        176.1171875,
+        176.052734375,
+        176.07421875,
+        176.099609375,
+        176.0703125,
+        176.099609375,
+        176.02734375,
+        176.021484375
+      ]
+    },
+    {
+      "mode_id": 13,
+      "name": "seg_211_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        286573,
+        286417,
+        286528,
+        286479,
+        286272,
+        286597,
+        286477,
+        286427
+      ],
+      "cycles_per_iter": [
+        279.8564453125,
+        279.7041015625,
+        279.8125,
+        279.7646484375,
+        279.5625,
+        279.8798828125,
+        279.7626953125,
+        279.7138671875
+      ]
+    },
+    {
+      "mode_id": 14,
+      "name": "seg_211_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 6,
+      "warp_ticks": [
+        292891,
+        284514,
+        288564,
+        288521,
+        292496,
+        284439,
+        288522,
+        288466
+      ],
+      "cycles_per_iter": [
+        286.0263671875,
+        277.845703125,
+        281.80078125,
+        281.7587890625,
+        285.640625,
+        277.7724609375,
+        281.759765625,
+        281.705078125
+      ]
+    },
+    {
+      "mode_id": 14,
+      "name": "seg_211_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        289486,
+        284530,
+        288529,
+        288613,
+        288562,
+        284453,
+        288621,
+        288569
+      ],
+      "cycles_per_iter": [
+        282.701171875,
+        277.861328125,
+        281.7666015625,
+        281.8486328125,
+        281.798828125,
+        277.7861328125,
+        281.8564453125,
+        281.8056640625
+      ]
+    },
+    {
+      "mode_id": 13,
+      "name": "seg_211_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        287378,
+        286532,
+        286495,
+        286513,
+        286510,
+        286488,
+        286443,
+        286461
+      ],
+      "cycles_per_iter": [
+        280.642578125,
+        279.81640625,
+        279.7802734375,
+        279.7978515625,
+        279.794921875,
+        279.7734375,
+        279.7294921875,
+        279.7470703125
+      ]
+    },
+    {
+      "mode_id": 12,
+      "name": "mix_f2fp_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        180102,
+        180248,
+        180317,
+        180300,
+        180135,
+        180328,
+        180246,
+        180252
+      ],
+      "cycles_per_iter": [
+        175.880859375,
+        176.0234375,
+        176.0908203125,
+        176.07421875,
+        175.9130859375,
+        176.1015625,
+        176.021484375,
+        176.02734375
+      ]
+    },
+    {
+      "mode_id": 11,
+      "name": "mix_mufu_f32x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        295886,
+        295910,
+        295960,
+        294972,
+        295982,
+        295821,
+        295821,
+        294880
+      ],
+      "cycles_per_iter": [
+        288.951171875,
+        288.974609375,
+        289.0234375,
+        288.05859375,
+        289.044921875,
+        288.8876953125,
+        288.8876953125,
+        287.96875
+      ]
+    },
+    {
+      "mode_id": 10,
+      "name": "mix_f2fp_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        87075,
+        87075,
+        87014,
+        87109,
+        87052,
+        87040,
+        87046,
+        87084
+      ],
+      "cycles_per_iter": [
+        85.0341796875,
+        85.0341796875,
+        84.974609375,
+        85.0673828125,
+        85.01171875,
+        85.0,
+        85.005859375,
+        85.04296875
+      ]
+    },
+    {
+      "mode_id": 9,
+      "name": "mix_mufu_bf16x2",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        286755,
+        286732,
+        286699,
+        286760,
+        286678,
+        286689,
+        286665,
+        286667
+      ],
+      "cycles_per_iter": [
+        280.0341796875,
+        280.01171875,
+        279.9794921875,
+        280.0390625,
+        279.958984375,
+        279.9697265625,
+        279.9462890625,
+        279.9482421875
+      ]
+    },
+    {
+      "mode_id": 8,
+      "name": "mix_mufu_f2fp",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        283879,
+        284584,
+        286806,
+        286791,
+        284321,
+        284707,
+        286730,
+        286715
+      ],
+      "cycles_per_iter": [
+        277.2255859375,
+        277.9140625,
+        280.083984375,
+        280.0693359375,
+        277.6572265625,
+        278.0341796875,
+        280.009765625,
+        279.9951171875
+      ]
+    },
+    {
+      "mode_id": 7,
+      "name": "f32x2_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        87147,
+        87104,
+        90183,
+        88136,
+        87111,
+        87089,
+        90158,
+        88116
+      ],
+      "cycles_per_iter": [
+        85.1044921875,
+        85.0625,
+        88.0693359375,
+        86.0703125,
+        85.0693359375,
+        85.0478515625,
+        88.044921875,
+        86.05078125
+      ]
+    },
+    {
+      "mode_id": 6,
+      "name": "f32x2_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        90247,
+        90159,
+        90128,
+        90162,
+        90116,
+        90058,
+        90147,
+        90128
+      ],
+      "cycles_per_iter": [
+        88.1318359375,
+        88.0458984375,
+        88.015625,
+        88.048828125,
+        88.00390625,
+        87.947265625,
+        88.0341796875,
+        88.015625
+      ]
+    },
+    {
+      "mode_id": 5,
+      "name": "bf16x2_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        73786,
+        73838,
+        73786,
+        73784,
+        73790,
+        73782,
+        73783,
+        73778
+      ],
+      "cycles_per_iter": [
+        72.056640625,
+        72.107421875,
+        72.056640625,
+        72.0546875,
+        72.060546875,
+        72.052734375,
+        72.0537109375,
+        72.048828125
+      ]
+    },
+    {
+      "mode_id": 4,
+      "name": "bf16x2_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        71591,
+        71718,
+        71732,
+        71699,
+        71541,
+        71721,
+        71684,
+        71690
+      ],
+      "cycles_per_iter": [
+        69.9130859375,
+        70.037109375,
+        70.05078125,
+        70.0185546875,
+        69.8642578125,
+        70.0400390625,
+        70.00390625,
+        70.009765625
+      ]
+    },
+    {
+      "mode_id": 3,
+      "name": "f2fp_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        75311,
+        75804,
+        75809,
+        75812,
+        75693,
+        75722,
+        75775,
+        75750
+      ],
+      "cycles_per_iter": [
+        73.5458984375,
+        74.02734375,
+        74.0322265625,
+        74.03515625,
+        73.9189453125,
+        73.947265625,
+        73.9990234375,
+        73.974609375
+      ]
+    },
+    {
+      "mode_id": 2,
+      "name": "f2fp_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        70595,
+        67568,
+        67477,
+        70804,
+        65292,
+        67519,
+        67590,
+        65419
+      ],
+      "cycles_per_iter": [
+        68.9404296875,
+        65.984375,
+        65.8955078125,
+        69.14453125,
+        63.76171875,
+        65.9365234375,
+        66.005859375,
+        63.8857421875
+      ]
+    },
+    {
+      "mode_id": 1,
+      "name": "mufu_lat",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        395164,
+        395026,
+        395272,
+        395284,
+        395154,
+        395204,
+        395230,
+        395270
+      ],
+      "cycles_per_iter": [
+        385.90234375,
+        385.767578125,
+        386.0078125,
+        386.01953125,
+        385.892578125,
+        385.94140625,
+        385.966796875,
+        386.005859375
+      ]
+    },
+    {
+      "mode_id": 0,
+      "name": "mufu_issue",
+      "threads": 256,
+      "iters": 1024,
+      "repeat": 7,
+      "warp_ticks": [
+        287262,
+        287787,
+        287967,
+        287941,
+        287559,
+        287913,
+        287889,
+        287872
+      ],
+      "cycles_per_iter": [
+        280.529296875,
+        281.0419921875,
+        281.2177734375,
+        281.1923828125,
+        280.8193359375,
+        281.1650390625,
+        281.1416015625,
+        281.125
+      ]
+    }
+  ]
+}

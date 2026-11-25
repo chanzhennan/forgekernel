@@ -1,0 +1,2 @@
+ProbeVerdict(passed=True, max_diff=0.0, numeric=True, found=True, reason='', contracts=(ProbeContract(index=1, verdict='PASS', raw='0.0', note='shared-exchange samples=132 elements=100878'),), reading=None)
+PARSER_AUDIT_EXIT=0

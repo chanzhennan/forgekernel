@@ -1,0 +1,4 @@
+[[BEGIN]]compile
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]artifact={'module': 'fk_kernel_0ac3626f2033', 'binary': '/ssd1/zhennanc/pro6000-validation-001-20261124T090000Z-r2/build/fk_kernel_0ac3626f2033/fk_kernel_0ac3626f2033.so', 'source_sha256': '6c0a1f713fb49610ff198a7d29ca3884392e146ac3e4c7558d40d33c4c153d30'}
+[[N]]compile=PASS builder=load_cuda_entry

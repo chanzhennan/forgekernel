@@ -1,0 +1,11 @@
+[[BEGIN]]compile
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]compile=PASS {'module': 'fk_kernel_a2d7ae36b6e4', 'binary': '/ssd1/zhennanc/pro6000-validation-004-20261124T101800Z/build/fk_kernel_a2d7ae36b6e4/fk_kernel_a2d7ae36b6e4.so', 'source_sha256': '0fae4202bcc25541b7c8428a9dfb9ca7cc74d271007a3f2f21068d5cd28fa7c8'}
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]mode=0 sizes=22 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=1 sizes=22 max_abs=0 max_rel=0 guards=PASS finite=PASS
+[[N]]mode=2 sizes=22 max_abs=0 max_rel=0 guards=PASS finite=PASS
+PROBE PASS max_diff=0.0 # warp-shuffle samples=66 input_elements=50439 output_elements=34161
+DIGEST [{"stage": "compile", "exit": 0, "wall_seconds": 10.576, "pass": true}, {"stage": "run", "exit": 0, "wall_seconds": 1.716, "pass": true}]
+REMOTE_EXIT=0

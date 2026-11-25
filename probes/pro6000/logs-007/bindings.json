@@ -1,0 +1,102 @@
+[
+  {
+    "id": "002",
+    "paths": {
+      "source": "/ssd1/zhennanc/pro6000-validation-002-20261124T100000Z/vector_copy.cu",
+      "driver": "/ssd1/zhennanc/pro6000-validation-002-20261124T100000Z/run_vector_copy.py",
+      "builder": "/ssd1/zhennanc/pro6000-validation-002-20261124T100000Z/builder/leaderboard.py",
+      "binary": "/ssd1/zhennanc/pro6000-validation-002-20261124T100000Z/build/fk_kernel_c72467e4e024/fk_kernel_c72467e4e024.so"
+    },
+    "hashes": {
+      "source": "ebd0b6b9f5c243c0b5e2519ee55c264ff50a22fb62cc1fa4a4b4cfa7b041b21a",
+      "driver": "7d167da4a43c054fd0c301f5e42e68b0725d36c4eddbb30bcfbbd9a42b88a095",
+      "builder": "f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228",
+      "binary": "20ef31c38ca0efafb2148ba768edfa3709ef595c6cab847644f74d026ab1be44"
+    },
+    "manifest": {
+      "module": "fk_kernel_c72467e4e024",
+      "binary": "/ssd1/zhennanc/pro6000-validation-002-20261124T100000Z/build/fk_kernel_c72467e4e024/fk_kernel_c72467e4e024.so",
+      "source_sha256": "ebd0b6b9f5c243c0b5e2519ee55c264ff50a22fb62cc1fa4a4b4cfa7b041b21a"
+    }
+  },
+  {
+    "id": "003",
+    "paths": {
+      "source": "/ssd1/zhennanc/pro6000-validation-003-20261124T101000Z/shared_exchange.cu",
+      "driver": "/ssd1/zhennanc/pro6000-validation-003-20261124T101000Z/run_shared_exchange.py",
+      "builder": "/ssd1/zhennanc/pro6000-validation-003-20261124T101000Z/builder/leaderboard.py",
+      "binary": "/ssd1/zhennanc/pro6000-validation-003-20261124T101000Z/build/fk_kernel_1b3a690656fe/fk_kernel_1b3a690656fe.so"
+    },
+    "hashes": {
+      "source": "74c58a8adbacf936ed088494fa6fb35ddd93b12bf1f845ce992f1a3388351f1c",
+      "driver": "8dac9fcd4947a62d50095bc3f988278c9e420c18aa2b745ee49a4159b20e9040",
+      "builder": "f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228",
+      "binary": "35ec7d4d24f93fbda6ca03170246054414e234867087e45b07de62e4cb23f8f7"
+    },
+    "manifest": {
+      "module": "fk_kernel_1b3a690656fe",
+      "binary": "/ssd1/zhennanc/pro6000-validation-003-20261124T101000Z/build/fk_kernel_1b3a690656fe/fk_kernel_1b3a690656fe.so",
+      "source_sha256": "74c58a8adbacf936ed088494fa6fb35ddd93b12bf1f845ce992f1a3388351f1c"
+    }
+  },
+  {
+    "id": "004",
+    "paths": {
+      "source": "/ssd1/zhennanc/pro6000-validation-004-20261124T101800Z/warp_shuffle.cu",
+      "driver": "/ssd1/zhennanc/pro6000-validation-004-20261124T101800Z/run_warp_shuffle.py",
+      "builder": "/ssd1/zhennanc/pro6000-validation-004-20261124T101800Z/builder/leaderboard.py",
+      "binary": "/ssd1/zhennanc/pro6000-validation-004-20261124T101800Z/build/fk_kernel_a2d7ae36b6e4/fk_kernel_a2d7ae36b6e4.so"
+    },
+    "hashes": {
+      "source": "0fae4202bcc25541b7c8428a9dfb9ca7cc74d271007a3f2f21068d5cd28fa7c8",
+      "driver": "1e510e97ec531db2ad4ae66b8cca2ef402a95989fcbbe9f05636c47bee57ed57",
+      "builder": "f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228",
+      "binary": "cb39707b3867203114a7b6468697482e866ee32337f4934d32723d65a280749a"
+    },
+    "manifest": {
+      "module": "fk_kernel_a2d7ae36b6e4",
+      "binary": "/ssd1/zhennanc/pro6000-validation-004-20261124T101800Z/build/fk_kernel_a2d7ae36b6e4/fk_kernel_a2d7ae36b6e4.so",
+      "source_sha256": "0fae4202bcc25541b7c8428a9dfb9ca7cc74d271007a3f2f21068d5cd28fa7c8"
+    }
+  },
+  {
+    "id": "005",
+    "paths": {
+      "source": "/ssd1/zhennanc/pro6000-validation-005-20261124T102800Z/cp_async_copy.cu",
+      "driver": "/ssd1/zhennanc/pro6000-validation-005-20261124T102800Z/run_cp_async_copy.py",
+      "builder": "/ssd1/zhennanc/pro6000-validation-005-20261124T102800Z/builder/leaderboard.py",
+      "binary": "/ssd1/zhennanc/pro6000-validation-005-20261124T102800Z/build/fk_kernel_3f0abbd65ec3/fk_kernel_3f0abbd65ec3.so"
+    },
+    "hashes": {
+      "source": "69e41eda800dd5efa5de51ca2c28701498a81fc22f3f1b3e0d5f3b277114c5fb",
+      "driver": "a649ccf7f3233376ba2c6a725fd35660a8f87d77c9ddf03399f32b7e780d4e3b",
+      "builder": "f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228",
+      "binary": "6dc9dc92c13be89551d0c30632def03cb4c5cdd91c83b8737eb17c76dd31a702"
+    },
+    "manifest": {
+      "module": "fk_kernel_3f0abbd65ec3",
+      "binary": "/ssd1/zhennanc/pro6000-validation-005-20261124T102800Z/build/fk_kernel_3f0abbd65ec3/fk_kernel_3f0abbd65ec3.so",
+      "source_sha256": "69e41eda800dd5efa5de51ca2c28701498a81fc22f3f1b3e0d5f3b277114c5fb"
+    }
+  },
+  {
+    "id": "006",
+    "paths": {
+      "source": "/ssd1/zhennanc/pro6000-validation-006-20261124T104000Z/wmma_fp16.cu",
+      "driver": "/ssd1/zhennanc/pro6000-validation-006-20261124T104000Z/run_wmma_fp16.py",
+      "builder": "/ssd1/zhennanc/pro6000-validation-006-20261124T104000Z/builder/leaderboard.py",
+      "binary": "/ssd1/zhennanc/pro6000-validation-006-20261124T104000Z/build/fk_kernel_89878bf0f7f1/fk_kernel_89878bf0f7f1.so"
+    },
+    "hashes": {
+      "source": "9a99871cdea56d0d50245ed0ebf03b9ed7a7901646e880e7aaefcc85496c534a",
+      "driver": "7dc4370238eed0427335395024db6ab6c9c3cab699f0b3b244cc1b70b56b87b3",
+      "builder": "f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228",
+      "binary": "99bdc7cde761047adde37c1e68d7a83d4d563afa346cbbe5cc6c80bcfe6a43e9"
+    },
+    "manifest": {
+      "module": "fk_kernel_89878bf0f7f1",
+      "binary": "/ssd1/zhennanc/pro6000-validation-006-20261124T104000Z/build/fk_kernel_89878bf0f7f1/fk_kernel_89878bf0f7f1.so",
+      "source_sha256": "9a99871cdea56d0d50245ed0ebf03b9ed7a7901646e880e7aaefcc85496c534a"
+    }
+  }
+]

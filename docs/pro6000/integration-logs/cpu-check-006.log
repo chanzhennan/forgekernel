@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/ssd1/zhennanc/pro6000-kb-integration-006-20261124/probes/pro6000/check_kb_integration.py", line 27, in <module>
+    assert issues == [], issues
+           ^^^^^^^^^^^^
+AssertionError: ['sm120/wmma_fp16_fp32.md:66: line-number citation without a whitelisted source (official docs / public infra / probe) on the line or its block head']
+command terminated with exit code 1
