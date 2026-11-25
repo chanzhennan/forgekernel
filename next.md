@@ -21,11 +21,13 @@
 - 已完成：015实测SM120/120a编译边界（证实`tcgen05`/TMEM不被支持，`elect.sync`/`mbarrier`/`cp.async.bulk`/`CLC`原生支持）及运行期`elect.sync`、`mbarrier`等待编码周期与`cp.async.bulk` `.shared::cta` vs `.shared::cluster` SASS差异；已限定收录SM120 KB，原loader/lint通过。
 - 已完成：016实测Shared Memory矩阵原子(`stmatrix.x4[.trans]`/`ldmatrix.x4[.trans]` -> `STSM.16.M[T]88.4`/`LDSM.16.M[T]88.4`) 24组双射与C-frag->stsm->ldsm.trans->mma链路(误差0)，以及SW128(4.56x/7.99x)、merge-face `LDS.128`(5.51x/7.22x)、SW64 `v4`写宽(3.41x/3.73x)周期与SASS统计；容器NCU硬件计数器探测确认为`ERR_NVGPUCTRPERM`；已限定收录SM120 KB，原loader/lint通过。
 - 已完成：017实测编译器lowering三项事实：动态shared `uintptr_t`往返退化为9条`LD.E`而指针偏移/`__align__(1024)`恢复为0 `LD.E`+10 `LDS`(含`LDS.128`)且单跳快4.4cyc；LDG prologue钳位消除52个零写(首HMMA #59->#42)但越界M=64下因额外访存变慢(961->1434.5cyc)；条件选择掩码PTX `selp`最快(66.6/110.6cyc)，C++三元无分支生成16条`FSEL`(83.4/146.3cyc)，float乘加引入+20条FMA管道指令最慢(91.4/155.3cyc)；已限定收录SM120 KB，原loader/lint通过。
+- 已完成：018实测四项机制（PDL `PREEXIT`/`ACQBULK`、Softmax交接段ILP/max/16B flags、RMEM运行期下标栈帧spill、BF16瞬态拓宽），以及方法学2条目（`gpu_probe_ladder`/`smem_traffic_triage`），均已收录SM120 KB并通过原loader/lint复验（精确25文件，lint 0）。
+- 已完成：019实测TMA 2D/3D（`UTMALDG.2D`/`UTMASTG.2D`/`UTMALDG.3D`，box上限256确认；`.shared::cta` 0 CALL/STACK=0/915.6cyc vs `.shared::cluster` 1 CALL/STACK=8/1048.1cyc）、`mbarrier` Ring 4种形态（`S=3` running counter 消 `IMAD.HI`；`S=4` 较 `S=3` 快约20%–22%）与CLC动态队列（188 CTA启动并动态认领1860项，2048项精确1次，误差0）；待主代理审核入库。
 - 未完成：实际模型生成验收；本次配置通过不等于生成成功。
 - 当前分支 `feat/pro6000-sm120`；已配置远端 `origin -> https://github.com/chanzhennan/forgekernel.git`（原上游保留为 `upstream`）；既有服务保留。
 
 ## 下一项
-013–017已收录，19文件精确集合原loader/lint通过（017首轮表头lint误判已留档修正）；下一项为实际模型生成验收，尚未执行。
+主代理审核019（TMA 2D/3D、mbarrier Ring展开与CLC动态队列）并交KB代理收录至SM120 KB；随后进入020代表性高性能算子（Fused RMSNorm / Tensor Core GEMM）端到端验收。
 用户已确认服务 sleep、允许测试；绝不 kill/restart/修改服务。008单卡计时阶段限90秒、显式buffers≤128MiB，实际48MiB；编译限180秒。
 已查到 probe 结构示例、CUDA builder 和计时工具；builder 默认 SM100a，SM120 须显式指定目标。
 官方网页获取失败，硬件能力原文核验待完成。
@@ -52,6 +54,8 @@
 | [015](docs/pro6000/benchmarks/015-arch-boundary-sync.md) | SM120/120a指令边界(`tcgen05`拒绝、`elect`/`mbarrier`/`cp.async.bulk`/`CLC`支持)与等待周期 | PASS (`tcgen05` exit 255) | PASS：elect 5契约+parity+12组bulk gather(92160元素)，误差0 | ping-pong等待：无hint `try_wait` 119.6cyc vs `test_wait` 150.6cyc vs hint1000 168.2cyc；bulk `.shared::cta` 336条指令(0 CALL) vs `.shared::cluster` 736条 |
 | [016](docs/pro6000/benchmarks/016-smem-atoms-swizzle.md) | `stmatrix.x4[.trans]`+`ldmatrix.x4[.trans]`双射、SW128/SW64与merge-face `LDS.128`周期及NCU探测 | PASS (NCU `ERR_NVGPUCTRPERM`) | PASS：24组双射+4组C-frag->stsm->ldsm.trans->mma(1024元素)+merge/SW64位级一致，误差0 | 128T/256T：STSM+LDSM SW128 224.7/256.3 vs 无swizzle 1024.3/2048.1(4.56x/7.99x)；merge `LDS.128` P=68(202.0/290.6) & chunkmap(185.9/283.5) vs P=64(1024.2/2047.6,5.51x/7.22x)；SW64 `v4` 70.3/128.7 vs `u32` 240.1/480.3(3.41x/3.73x) |
 | [017](docs/pro6000/benchmarks/017-codegen-lowering-opts.md) | 动态shared `uintptr_t`退化`LD.E`修复、LDG prologue钳位vs零写、条件选择掩码4种形式 | PASS | PASS：23组测试，误差0 | 动态shared指针偏移/对齐消除全部9条`LD.E`(追逐38.01→33.61cyc/hop)；LDG钳位消除52个零写但越界M=64因额外访存变慢(961→1434.5cyc)；选择掩码PTX `selp` 66.6/110.6 vs C++三元83.4/146.3 vs float乘加91.4/155.3 |
+| [018](docs/pro6000/benchmarks/018-pdl-ilp-rmem.md) | PDL(`PREEXIT`/`ACQBULK`)、Softmax交接段ILP/max/flags、RMEM运行期下标栈帧spill、BF16瞬态拓宽 | PASS | PASS：20项契约，overall_max_diff=3.24e-5 | PDL早触发B提前-129.9μs，16MiB paired快1.5%–1.8%；`fmaxf`(`FMNMX`)较三元快1.30x(324→249cyc)，16B flags `LDS.128`快15.0x(176.4→11.7cyc)；运行期表`STACK=48`(1638cyc)→游标/展开`STACK=0`(1301/1429cyc)；BF16上限溢出`STACK=184`(慢1.35x) |
+| [019](docs/pro6000/benchmarks/019-tma-mbarrier-clc.md) | TMA 2D/3D(`UTMALDG`/`UTMASTG`/box上限256)、`mbarrier` Ring 4形态(`S=3/4`)与CLC动态队列(`2048`项) | PASS | PASS：28项契约，max_diff=0.0（首轮r1主上下文201失败已留档） | TMA 2D `.shared::cta` 0 CALL/STACK=0(915.6cyc) vs `.shared::cluster` 1 CALL/STACK=8(1048.1cyc, 慢1.145x)；Ring `S=3` running counter 消`IMAD.HI`，`S=4`快~20%–22%；CLC 188 CTA动态认领1860项无重无漏 |
 
 ## 配置集成（非 microbenchmark）
 - [009](docs/pro6000/009-task-pipeline.md)：历史CPU配置验收 **FAIL**，证据保留。

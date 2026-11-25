@@ -1,0 +1,1 @@
+ProbeVerdict(passed=True, max_diff=3.236466e-05, numeric=True, found=True, reason='', contracts=(ProbeContract(index=1, verdict='PASS', raw='3.236466e-05', note='pdl-ilp-rmem cases=20'),), reading=None)

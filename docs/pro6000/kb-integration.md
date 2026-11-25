@@ -239,4 +239,34 @@ kubectl --kubeconfig /ssd3/zhennanc/pro6000.yaml exec \
 
 set -euo pipefail组合命令exit0；[r2日志](integration-logs/cpu-check-017-r2.log)原路径/精确19文件/SM100隔离/DSL缺失拒绝/lint0全部通过。首轮/复验两job均收集。旧证据保留，CPU-only无GPU/服务/安装删除commit/push。
 
+## 架构中立方法学入口补齐
+
+新增[gpu_probe_ladder](../../hw_kb/cuda/sm120/gpu_probe_ladder.md)与[smem_traffic_triage](../../hw_kb/cuda/sm120/smem_traffic_triage.md)。前者保留原CUDA SM100完整章节与Certification source，补SM120显式首行flag、预算/compile超时/数值verdict与hash绑定；后者保留原四象限方法与来源说明，链接SM120三shared条目和016 NCU权限证据。方法学转录不冒称新GPU机制认证，索引最前两症状入口指向二者。
+
+检查脚本精确21文件。初次快照目录日期误写20251125，检查仍exit0，原日志保留；随后在要求的 `/ssd1/zhennanc/pro6000-kb-integration-methodology-20261125` 全新快照验证最终索引与内容：
+
+```sh
+R=/ssd1/zhennanc/pro6000-kb-integration-methodology-20261125
+kubectl --kubeconfig /ssd3/zhennanc/pro6000.yaml exec \
+  dongxinyu03-h3-test-5cc8846fff-84jnx -c h3 --request-timeout=20s -- \
+  env CUDA_VISIBLE_DEVICES= python "$R/probes/pro6000/check_kb_integration.py" "$R"
+```
+
+set -euo pipefail组合命令exit0，原loader/精确21文件/SM100隔离/缺失DSL拒绝/lint0均通过。[指定日志](integration-logs/cpu-check-methodology.log)保留初检并追加最终要求路径结果，[最终独立日志](integration-logs/cpu-check-methodology-final.log)。两job已收集；CPU-only无GPU/服务/安装删除提交push。next与validation未改避免018冲突。
+
+## 018 PDL/ILP/local frame/拓宽四条目
+
+完整源码/results/SASS/resource及本地hash已核对；本地核对脚本初次缩进错误exit1无修改，纠正后exit0。四条目保留PDL时间戳与四个paired分母；named barrier SASS同构、max/flag读数、T/K/U与不同任务P、BF16拓宽资源与负面cap证据。新增审核边界：early repeat1 plain115.39712μs；ILP abs.0529785/rel3.236466e-5；widen指标包含IMAD（split112含15IMAD），最终packed相等不保证中间逐值相等。未sanitizer/NCU动态归因。
+
+精确25文件，新独立 `/ssd1/zhennanc/pro6000-kb-integration-018-20261125` 先test不存在后同步原代码/KB：
+
+```sh
+R=/ssd1/zhennanc/pro6000-kb-integration-018-20261125
+kubectl --kubeconfig /ssd3/zhennanc/pro6000.yaml exec \
+  dongxinyu03-h3-test-5cc8846fff-84jnx -c h3 --request-timeout=20s -- \
+  env CUDA_VISIBLE_DEVICES= python "$R/probes/pro6000/check_kb_integration.py" "$R"
+```
+
+set -euo pipefail组合命令exit0；[日志](integration-logs/cpu-check-018.log)原loader/25文件/SM100隔离/缺失DSL拒绝/lint0全部通过。job已收集，CPU-only无GPU/服务/安装删除提交push；next/validation未改避免019冲突。
+
 下一唯一项：先规划实际模型生成验收；本次未启动新GPU任务。

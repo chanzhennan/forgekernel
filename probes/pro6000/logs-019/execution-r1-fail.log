@@ -1,0 +1,16 @@
+[[BEGIN]]compile
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+[[N]]compile=PASS {"module": "fk_kernel_3bf91c79a87e", "binary": "/ssd1/zhennanc/pro6000-validation-019-20261125T152000Z/build/fk_kernel_3bf91c79a87e/fk_kernel_3bf91c79a87e.so", "binary_sha256": "30b242186a6b88b5253d2a7ca0bf941fd3f8228a782478615a3bf9eb6ce87308", "source_sha256": "23a22917a2b4aadcb404587b67cb8e5cc5bdc12766f5c2916fa7d00f9b8db8eb"}
+[[BEGIN]]run
+[[N]]flags=['-O3', '--use_fast_math', '-arch=sm_120', '-lineinfo']
+Traceback (most recent call last):
+  File "/ssd1/zhennanc/pro6000-validation-019-20261125T152000Z/run_tma_mbarrier_clc.py", line 269, in main
+    stage(sys.argv[1])
+  File "/ssd1/zhennanc/pro6000-validation-019-20261125T152000Z/run_tma_mbarrier_clc.py", line 68, in stage
+    assert box_codes[0] == 0, f"expected valid {256,8} to return 0, got {box_codes}"
+           ^^^^^^^^^^^^^^^^^
+AssertionError: expected valid (256, 8) to return 0, got [201, 201, 201, 201]
+PROBE FAIL max_diff=nan # run
+PROBE FAIL max_diff=nan # stage incomplete
+DIGEST [{"stage": "compile", "exit": 0, "wall_seconds": 42.662, "pass": true}, {"stage": "run", "exit": 1, "wall_seconds": 1.566, "pass": false}]
+REMOTE_EXIT=1

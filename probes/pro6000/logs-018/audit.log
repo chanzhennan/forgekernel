@@ -1,0 +1,23 @@
+OVERALL_MAX_DIFF 3.236466000089422e-05
+PARSER_VERDICT ProbeVerdict(passed=True, max_diff=3.236466e-05, numeric=True, found=True, reason='', contracts=(ProbeContract(index=1, verdict='PASS', raw='3.236466e-05', note='pdl-ilp-rmem cases=20'),), reading=None)
+FUNC _Z13softmax_ilp_kILi0EEvPKfPfPmij static= 336 REG=35 STACK=0 LDL=0 STL=0 ilp_metrics={'FMNMX': 3, 'FMNMX3': 0, 'FSETP': 45, 'FSEL': 45, 'MUFU': 51, 'FADD': 105}
+FUNC _Z13softmax_ilp_kILi1EEvPKfPfPmij static= 288 REG=35 STACK=0 LDL=0 STL=0 ilp_metrics={'FMNMX': 48, 'FMNMX3': 0, 'FSETP': 0, 'FSEL': 0, 'MUFU': 51, 'FADD': 105}
+FUNC _Z13softmax_ilp_kILi2EEvPKfPfPmij static= 288 REG=42 STACK=0 LDL=0 STL=0 ilp_metrics={'FMNMX': 48, 'FMNMX3': 0, 'FSETP': 0, 'FSEL': 0, 'MUFU': 51, 'FADD': 96}
+FUNC _Z14pdl_consumer_kILi0EEvPKfPfPmi static= 136 REG=24 STACK=0 LDL=0 STL=0 pdl_metrics={'PREEXIT': 0, 'ACQBULK': 0, 'LDG_CG': 0}
+FUNC _Z14pdl_consumer_kILi1EEvPKfPfPmi static= 144 REG=24 STACK=0 LDL=0 STL=0 pdl_metrics={'PREEXIT': 0, 'ACQBULK': 1, 'LDG_CG': 0}
+FUNC _Z14pdl_producer_kILi0EEvPKfPfPmii static= 376 REG=39 STACK=0 LDL=0 STL=0 pdl_metrics={'PREEXIT': 0, 'ACQBULK': 0, 'LDG_CG': 0}
+FUNC _Z14pdl_producer_kILi1EEvPKfPfPmii static= 376 REG=39 STACK=0 LDL=0 STL=0 pdl_metrics={'PREEXIT': 1, 'ACQBULK': 0, 'LDG_CG': 0}
+FUNC _Z14pdl_producer_kILi2EEvPKfPfPmii static= 376 REG=39 STACK=0 LDL=0 STL=0 pdl_metrics={'PREEXIT': 1, 'ACQBULK': 0, 'LDG_CG': 0}
+FUNC _Z17rmem_bf16_widen_kILi0EEvPKjS1_PjPmi static= 328 REG=95 STACK=0 LDL=0 STL=0 widen_metrics={'widen_ops_total': 80, 'PRMT': 0, 'SHF': 45, 'LOP3': 35, 'F2FP': 16}
+FUNC _Z17rmem_bf16_widen_kILi1EEvPKjS1_PjPmi static= 328 REG=71 STACK=0 LDL=0 STL=0 widen_metrics={'widen_ops_total': 80, 'PRMT': 0, 'SHF': 45, 'LOP3': 35, 'F2FP': 16}
+FUNC _Z17rmem_bf16_widen_kILi2EEvPKjS1_PjPmi static= 360 REG=80 STACK=0 LDL=0 STL=0 widen_metrics={'widen_ops_total': 112, 'PRMT': 32, 'SHF': 30, 'LOP3': 35, 'F2FP': 16}
+FUNC _Z17rmem_bf16_widen_kILi3EEvPKjS1_PjPmi static= 424 REG=40 STACK=184 LDL=46 STL=46 widen_metrics={'widen_ops_total': 83, 'PRMT': 0, 'SHF': 47, 'LOP3': 36, 'F2FP': 16}
+FUNC _Z17softmax_handoff_kILi0EEvPKfS1_S1_PfS2_Pm static= 160 REG=48 STACK=0 LDL=0 STL=0 handoff_metrics={'bar_instruction_index': 60, 'bar_opcode': 'BAR.ARV', 'fmul_before_bar': 1, 'mufu_before_bar': 1, 'total_fmul': 32, 'total_mufu': 1}
+FUNC _Z17softmax_handoff_kILi1EEvPKfS1_S1_PfS2_Pm static= 160 REG=48 STACK=0 LDL=0 STL=0 handoff_metrics={'bar_instruction_index': 60, 'bar_opcode': 'BAR.ARV', 'fmul_before_bar': 1, 'mufu_before_bar': 1, 'total_fmul': 32, 'total_mufu': 1}
+FUNC _Z18rmem_local_frame_kILi0EEvPKiPiPmii static= 112 REG=21 STACK=48 LDL=6 STL=3
+FUNC _Z18rmem_local_frame_kILi1EEvPKiPiPmii static= 64 REG=18 STACK=0 LDL=0 STL=0
+FUNC _Z18rmem_local_frame_kILi2EEvPKiPiPmii static= 664 REG=78 STACK=0 LDL=0 STL=0
+FUNC _Z18rmem_local_frame_kILi3EEvPKiPiPmii static= 480 REG=34 STACK=0 LDL=0 STL=0
+FUNC _Z20softmax_byte_flags_kILi0EEvPKhPjPmii static= 336 REG=33 STACK=0 LDL=0 STL=0 byte_flags_metrics={'LDS_U8': 80, 'LDS_128': 0, 'PRMT': 78, 'SHF': 1}
+FUNC _Z20softmax_byte_flags_kILi1EEvPKhPjPmii static= 152 REG=18 STACK=0 LDL=0 STL=0 byte_flags_metrics={'LDS_U8': 0, 'LDS_128': 3, 'PRMT': 21, 'SHF': 1}
+FUNC _Z20softmax_byte_flags_kILi2EEvPKhPjPmii static= 224 REG=27 STACK=0 LDL=0 STL=0 byte_flags_metrics={'LDS_U8': 0, 'LDS_128': 1, 'PRMT': 0, 'SHF': 37}

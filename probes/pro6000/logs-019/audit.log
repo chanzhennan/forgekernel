@@ -1,0 +1,15 @@
+OVERALL_MAX_DIFF 0.0
+PARSER_VERDICT ProbeVerdict(passed=True, max_diff=0.0, numeric=True, found=True, reason='', contracts=(ProbeContract(index=1, verdict='PASS', raw='0.0', note='tma-mbarrier-clc cases=28'),), reading=None)
+FUNC _Z16clc_work_queue_kPKiPiS1_S1_S1_Pmi static= 120 REG=18 STACK=0 clc_metrics={'UGETNEXTWORKID': 1, 'LDS_128': 1, 'PHASECHK': 2, 'ARRIVE': 1}
+FUNC _Z18tma_2d_roundtrip_kILi0EEv14CUtensorMap_stS0_PKS0_PtPmii static= 176 REG=32 STACK=0 tma_metrics={'UTMALDG_2D': 1, 'UTMALDG_3D': 0, 'UTMASTG_2D': 1, 'UTMACCTL_PF': 2, 'UTMACCTL_IV': 0, 'UTMACMDFLUSH': 1, 'CALL_ABS_NOINC': 0, 'MOV': 1}
+FUNC _Z18tma_2d_roundtrip_kILi1EEv14CUtensorMap_stS0_PKS0_PtPmii static= 208 REG=25 STACK=8 tma_metrics={'UTMALDG_2D': 1, 'UTMALDG_3D': 0, 'UTMASTG_2D': 1, 'UTMACCTL_PF': 2, 'UTMACCTL_IV': 0, 'UTMACMDFLUSH': 1, 'CALL_ABS_NOINC': 1, 'MOV': 11}
+FUNC _Z18tma_2d_roundtrip_kILi2EEv14CUtensorMap_stS0_PKS0_PtPmii static= 176 REG=32 STACK=0 tma_metrics={'UTMALDG_2D': 1, 'UTMALDG_3D': 0, 'UTMASTG_2D': 1, 'UTMACCTL_PF': 1, 'UTMACCTL_IV': 1, 'UTMACMDFLUSH': 1, 'CALL_ABS_NOINC': 0, 'MOV': 1}
+FUNC _Z21mbarrier_ring_shape_kILi3ELi0EEvPKiPxPmi static= 184 REG=27 STACK=0 ring_metrics={'UBLKCP': 1, 'IMAD_HI': 1, 'PHASECHK': 4, 'PHASECHK_with_imm_offset': 0, 'ARRIVE': 2}
+FUNC _Z21mbarrier_ring_shape_kILi3ELi1EEvPKiPxPmi static= 184 REG=27 STACK=0 ring_metrics={'UBLKCP': 1, 'IMAD_HI': 0, 'PHASECHK': 4, 'PHASECHK_with_imm_offset': 0, 'ARRIVE': 2}
+FUNC _Z21mbarrier_ring_shape_kILi3ELi2EEvPKiPxPmi static= 296 REG=27 STACK=0 ring_metrics={'UBLKCP': 5, 'IMAD_HI': 1, 'PHASECHK': 12, 'PHASECHK_with_imm_offset': 6, 'ARRIVE': 6}
+FUNC _Z21mbarrier_ring_shape_kILi3ELi3EEvPKiPxPmi static= 600 REG=27 STACK=0 ring_metrics={'UBLKCP': 24, 'IMAD_HI': 0, 'PHASECHK': 50, 'PHASECHK_with_imm_offset': 32, 'ARRIVE': 25}
+FUNC _Z21mbarrier_ring_shape_kILi4ELi0EEvPKiPxPmi static= 184 REG=27 STACK=0 ring_metrics={'UBLKCP': 1, 'IMAD_HI': 0, 'PHASECHK': 4, 'PHASECHK_with_imm_offset': 0, 'ARRIVE': 2}
+FUNC _Z21mbarrier_ring_shape_kILi4ELi1EEvPKiPxPmi static= 184 REG=27 STACK=0 ring_metrics={'UBLKCP': 1, 'IMAD_HI': 0, 'PHASECHK': 4, 'PHASECHK_with_imm_offset': 0, 'ARRIVE': 2}
+FUNC _Z21mbarrier_ring_shape_kILi4ELi2EEvPKiPxPmi static= 344 REG=27 STACK=0 ring_metrics={'UBLKCP': 7, 'IMAD_HI': 0, 'PHASECHK': 16, 'PHASECHK_with_imm_offset': 10, 'ARRIVE': 8}
+FUNC _Z21mbarrier_ring_shape_kILi4ELi3EEvPKiPxPmi static= 600 REG=27 STACK=0 ring_metrics={'UBLKCP': 24, 'IMAD_HI': 0, 'PHASECHK': 50, 'PHASECHK_with_imm_offset': 36, 'ARRIVE': 25}
+FUNC _Z21tma_3d_flat_restage_k14CUtensorMap_stPtii static= 64 REG=10 STACK=0 tma_metrics={'UTMALDG_2D': 0, 'UTMALDG_3D': 1, 'UTMASTG_2D': 0, 'UTMACCTL_PF': 0, 'UTMACCTL_IV': 0, 'UTMACMDFLUSH': 0, 'CALL_ABS_NOINC': 0, 'MOV': 1}

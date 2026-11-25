@@ -1,0 +1,14 @@
+Python 3.12.15
+CUDA root / config resolution / original kb_read_dir: PASS /ssd1/zhennanc/pro6000-kb-integration-methodology-20251125/hw_kb/cuda/sm120
+Selected files: ['branch_free_select_mask.md', 'cp_async_bulk_1d_mbarrier_gather.md', 'cp_async_full_tile.md', 'elect_one.md', 'gmem_256bit_ldg_stg.md', 'gpu_probe_ladder.md', 'index.md', 'ldg_prologue_mov_cctl.md', 'mbarrier_wait_encoding.md', 'merge_face_lds128_read_map.md', 'mma_sync_hmma_run_register_feed.md', 'mufu_f2fp_ffma2_issue_overlap.md', 'reg_chain_latency_vs_issue.md', 'shared_exchange_barrier.md', 'smem_exchange_face_matrix_atoms_ldsm_mt_stsm_sw128.md', 'smem_shared_window_lds_addressing.md', 'smem_sw64_row_face_store_width.md', 'smem_traffic_triage.md', 'vectorized_global_copy.md', 'warp_shuffle_full_mask.md', 'wmma_fp16_fp32.md']
+SM100 recipe absent from selected tree; CuTe DSL SM120 missing-tree gate: PASS
+Original lint_kb_dir: PASS, issues=0
+CPU_ONLY: no GPU kernel, no agent generation, no full loop execution
+
+FINAL CHECK — requested 20261125 snapshot, exit 0:
+Python 3.12.15
+CUDA root / config resolution / original kb_read_dir: PASS /ssd1/zhennanc/pro6000-kb-integration-methodology-20261125/hw_kb/cuda/sm120
+Selected files: ['branch_free_select_mask.md', 'cp_async_bulk_1d_mbarrier_gather.md', 'cp_async_full_tile.md', 'elect_one.md', 'gmem_256bit_ldg_stg.md', 'gpu_probe_ladder.md', 'index.md', 'ldg_prologue_mov_cctl.md', 'mbarrier_wait_encoding.md', 'merge_face_lds128_read_map.md', 'mma_sync_hmma_run_register_feed.md', 'mufu_f2fp_ffma2_issue_overlap.md', 'reg_chain_latency_vs_issue.md', 'shared_exchange_barrier.md', 'smem_exchange_face_matrix_atoms_ldsm_mt_stsm_sw128.md', 'smem_shared_window_lds_addressing.md', 'smem_sw64_row_face_store_width.md', 'smem_traffic_triage.md', 'vectorized_global_copy.md', 'warp_shuffle_full_mask.md', 'wmma_fp16_fp32.md']
+SM100 recipe absent from selected tree; CuTe DSL SM120 missing-tree gate: PASS
+Original lint_kb_dir: PASS, issues=0
+CPU_ONLY: no GPU kernel, no agent generation, no full loop execution

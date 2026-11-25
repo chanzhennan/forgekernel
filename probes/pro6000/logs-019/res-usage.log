@@ -1,0 +1,48 @@
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = /ssd1/zhennanc/pro6000-validation-019-20261125T154500Z-r2/build/fk_kernel_ab8fc6393789/tma_mbarrier_clc.cu
+
+Resource usage:
+ Common:
+  GLOBAL:28 CONSTANT[4]:232
+ Function _Z21mbarrier_ring_shape_kILi4ELi3EEvPKiPxPmi:
+  REG:27 STACK:0 SHARED:5184 LOCAL:0 CONSTANT[0]:924 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z21mbarrier_ring_shape_kILi4ELi2EEvPKiPxPmi:
+  REG:27 STACK:0 SHARED:5184 LOCAL:0 CONSTANT[0]:924 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z21mbarrier_ring_shape_kILi4ELi1EEvPKiPxPmi:
+  REG:27 STACK:0 SHARED:5184 LOCAL:0 CONSTANT[0]:924 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z21mbarrier_ring_shape_kILi4ELi0EEvPKiPxPmi:
+  REG:27 STACK:0 SHARED:5184 LOCAL:0 CONSTANT[0]:924 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z21mbarrier_ring_shape_kILi3ELi3EEvPKiPxPmi:
+  REG:27 STACK:0 SHARED:4144 LOCAL:0 CONSTANT[0]:924 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z21mbarrier_ring_shape_kILi3ELi2EEvPKiPxPmi:
+  REG:27 STACK:0 SHARED:4144 LOCAL:0 CONSTANT[0]:924 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z21mbarrier_ring_shape_kILi3ELi1EEvPKiPxPmi:
+  REG:27 STACK:0 SHARED:4144 LOCAL:0 CONSTANT[0]:924 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z21mbarrier_ring_shape_kILi3ELi0EEvPKiPxPmi:
+  REG:27 STACK:0 SHARED:4144 LOCAL:0 CONSTANT[0]:924 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z18tma_2d_roundtrip_kILi2EEv14CUtensorMap_stS0_PKS0_PtPmii:
+  REG:32 STACK:0 SHARED:3080 LOCAL:0 CONSTANT[0]:1184 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z18tma_2d_roundtrip_kILi1EEv14CUtensorMap_stS0_PKS0_PtPmii:
+  REG:25 STACK:8 SHARED:3080 LOCAL:0 CONSTANT[0]:1184 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z18tma_2d_roundtrip_kILi0EEv14CUtensorMap_stS0_PKS0_PtPmii:
+  REG:32 STACK:0 SHARED:3080 LOCAL:0 CONSTANT[0]:1184 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z16clc_work_queue_kPKiPiS1_S1_S1_Pmi:
+  REG:18 STACK:0 SHARED:1048 LOCAL:0 CONSTANT[0]:948 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z21tma_3d_flat_restage_k14CUtensorMap_stPtii:
+  REG:10 STACK:0 SHARED:5128 LOCAL:0 CONSTANT[0]:1040 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin ptx code:
+================
+arch = sm_120
+code version = [9,0]
+host = linux
+compile_size = 64bit
+compressed
+identifier = /ssd1/zhennanc/pro6000-validation-019-20261125T154500Z-r2/build/fk_kernel_ab8fc6393789/tma_mbarrier_clc.cu
+ptxasOptions =  --generate-line-info 

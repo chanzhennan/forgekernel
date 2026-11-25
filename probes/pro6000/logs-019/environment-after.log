@@ -1,0 +1,27 @@
+=== nvidia-smi ===
+index, uuid, utilization.gpu [%], memory.used [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz]
+0, GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 0 %, 75467 MiB, 2302 MHz, 12481 MHz
+1, GPU-1a6702e5-1e81-a946-e8f4-601b191e6ca6, 0 %, 75467 MiB, 2302 MHz, 12481 MHz
+2, GPU-f83df9f6-e043-6987-2a51-5420b3bdcc4e, 0 %, 75467 MiB, 2317 MHz, 12481 MHz
+3, GPU-3475e507-d8a7-0466-d884-fcec6e5a9cc6, 0 %, 75467 MiB, 2347 MHz, 12481 MHz
+4, GPU-af226471-f157-b883-3561-9f0f12f4e861, 0 %, 75467 MiB, 2302 MHz, 12481 MHz
+5, GPU-f1484bfa-887d-b1d0-269f-7e876ccb33b8, 0 %, 75467 MiB, 2317 MHz, 12481 MHz
+6, GPU-dc16a776-508c-f8f4-229a-b06387518092, 0 %, 75467 MiB, 2340 MHz, 12481 MHz
+7, GPU-1b0acb9e-3a8c-8a69-11d1-3507424a3fd0, 0 %, 75467 MiB, 2325 MHz, 12481 MHz
+=== compute-apps ===
+gpu_uuid, pid, process_name, used_gpu_memory [MiB]
+GPU-2e3954e8-8587-ad4e-279d-cd821ac37375, 9639, sgl_diffusion::scheduler_U0, 75444 MiB
+GPU-1a6702e5-1e81-a946-e8f4-601b191e6ca6, 9640, sgl_diffusion::scheduler_U1, 75444 MiB
+GPU-f83df9f6-e043-6987-2a51-5420b3bdcc4e, 9641, sgl_diffusion::scheduler_U2, 75444 MiB
+GPU-3475e507-d8a7-0466-d884-fcec6e5a9cc6, 9642, sgl_diffusion::scheduler_U3, 75444 MiB
+GPU-af226471-f157-b883-3561-9f0f12f4e861, 9643, sgl_diffusion::scheduler_U4, 75444 MiB
+GPU-f1484bfa-887d-b1d0-269f-7e876ccb33b8, 9644, sgl_diffusion::scheduler_U5, 75444 MiB
+GPU-dc16a776-508c-f8f4-229a-b06387518092, 9645, sgl_diffusion::scheduler_U6, 75444 MiB
+GPU-1b0acb9e-3a8c-8a69-11d1-3507424a3fd0, 9646, sgl_diffusion::scheduler_U7, 75444 MiB
+=== cubin ===
+ELF file    1: tma_mbarrier_clc.sm_120.cubin
+=== remote sha256 ===
+547fbc788a36e16edd42324e3bfc2a7bc271373736bc383b9522329ca2c38a54  /ssd1/zhennanc/pro6000-validation-019-20261125T154500Z-r2/tma_mbarrier_clc.cu
+28b31aa48ddba1b3e6e8e7be659069833234d16d95b837b51f82c93f9f982c8d  /ssd1/zhennanc/pro6000-validation-019-20261125T154500Z-r2/run_tma_mbarrier_clc.py
+f4ba6921a1568f8af7dacc6980802a5ff8760ade9575beb8cfd775943598d228  /ssd1/zhennanc/pro6000-validation-019-20261125T154500Z-r2/builder/leaderboard.py
+91f4bb54154500feed9f92b62df2041a0b93b8d6ce51f1e0daf232986f003281  /ssd1/zhennanc/pro6000-validation-019-20261125T154500Z-r2/build/fk_kernel_ab8fc6393789/fk_kernel_ab8fc6393789.so
