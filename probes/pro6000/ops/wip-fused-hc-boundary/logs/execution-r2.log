@@ -1,0 +1,30 @@
+0, GPU-2c5d213e-219e-a207-4cba-39179b84b601, 0 %, 0 MiB
+GPU: CF-NG-RPBZZZ6-P (12, 0)
+deep_gemm available: True
+jit_sinkhorn available: True
+
+=== SWEEP CONFIGS (SM120 Split-D + JIT Sinkhorn, us) ===
+T=  64 best=(20, 16, 64, 4, 3) (92.75 us) | sd=10,bm=16,bd=64,w=4,s=3:95.7us  sd=16,bm=16,bd=64,w=4,s=3:94.2us  sd=20,bm=16,bd=64,w=4,s=3:92.8us  sd=40,bm=16,bd=64,w=4,s=3:93.9us  sd=20,bm=16,bd=64,w=4,s=2:94.0us  sd=20,bm=16,bd=64,w=8,s=2:94.8us  sd=40,bm=16,bd=64,w=4,s=2:94.3us  sd=20,bm=16,bd=128,w=4,s=2:96.3us
+T= 384 best=(10, 16, 64, 4, 3) (92.13 us) | sd=4,bm=16,bd=64,w=4,s=3:94.9us  sd=8,bm=16,bd=64,w=4,s=3:95.6us  sd=10,bm=16,bd=64,w=4,s=3:92.1us  sd=16,bm=16,bd=64,w=4,s=3:94.5us  sd=8,bm=16,bd=64,w=4,s=2:94.5us  sd=8,bm=16,bd=128,w=4,s=2:360.9us
+T=1024 best=(8, 16, 64, 4, 3) (105.46 us) | sd=2,bm=16,bd=64,w=4,s=3:125.7us  sd=4,bm=16,bd=64,w=4,s=3:128.2us  sd=5,bm=16,bd=64,w=4,s=3:110.4us  sd=8,bm=16,bd=64,w=4,s=3:105.5us  sd=4,bm=16,bd=64,w=4,s=2:141.2us  sd=4,bm=32,bd=64,w=4,s=2:1171.1us
+T=4096 best=(2, 16, 64, 4, 3) (387.68 us) | sd=1,bm=16,bd=64,w=4,s=3:538.4us  sd=2,bm=16,bd=64,w=4,s=3:387.7us  sd=4,bm=16,bd=64,w=4,s=3:391.4us  sd=1,bm=16,bd=64,w=4,s=2:553.3us  sd=2,bm=16,bd=64,w=4,s=2:562.4us  sd=1,bm=32,bd=64,w=4,s=2:2254.4us
+T=8192 best=(2, 16, 64, 4, 3) (800.52 us) | sd=1,bm=16,bd=64,w=4,s=3:818.6us  sd=2,bm=16,bd=64,w=4,s=3:800.5us  sd=1,bm=16,bd=64,w=4,s=2:1148.0us  sd=1,bm=32,bd=64,w=4,s=2:4932.6us
+
+=== ACCURACY (SM120 Split-D + JIT Sinkhorn vs Unfused 4-step) ===
+T=   1 cfg=(20, 16, 64, 4, 3) | h_abs=0.0e+00 y=(0.00e+00,0.00e+00) pre=2.98e-07 post=1.97e-06 comb=1.16e-06
+T=  17 cfg=(20, 16, 64, 4, 3) | h_abs=0.0e+00 y=(7.81e-03,5.49e-03) pre=8.34e-07 post=1.67e-06 comb=1.85e-06
+T=  64 cfg=(20, 16, 64, 4, 3) | h_abs=0.0e+00 y=(0.00e+00,0.00e+00) pre=1.19e-06 post=3.58e-06 comb=1.97e-06
+T= 384 cfg=(10, 16, 64, 4, 3) | h_abs=0.0e+00 y=(7.81e-03,7.09e-03) pre=1.55e-06 post=2.74e-06 comb=2.62e-06
+T=1024 cfg=(8, 16, 64, 4, 3) | h_abs=0.0e+00 y=(7.81e-03,7.25e-03) pre=1.70e-06 post=2.86e-06 comb=2.41e-06
+T=4096 cfg=(2, 16, 64, 4, 3) | h_abs=0.0e+00 y=(1.56e-02,7.75e-03) pre=2.53e-06 post=3.58e-06 comb=3.46e-06
+T=8192 cfg=(2, 16, 64, 4, 3) | h_abs=0.0e+00 y=(1.56e-02,7.81e-03) pre=2.15e-06 post=3.64e-06 comb=3.28e-06
+
+=== ABBA PAIRED TIMING (us, H=5120, hc=4, MIX=24, iters=20) ===
+    T |  unfused |   orig_f |  sm120_f | vs_unfus |  vs_orig | cfg
+   64 |   152.80 |   227.44 |    91.35 |    1.67x |    2.49x | (20, 16, 64, 4, 3)
+  384 |   151.27 |   228.47 |    91.46 |    1.65x |    2.50x | (10, 16, 64, 4, 3)
+ 1024 |   151.22 |   230.28 |   104.14 |    1.45x |    2.21x | (8, 16, 64, 4, 3)
+ 4096 |   519.06 |   531.31 |   386.53 |    1.34x |    1.37x | (2, 16, 64, 4, 3)
+ 8192 |  1114.21 |   812.22 |   798.50 |    1.40x |    1.02x | (2, 16, 64, 4, 3)
+PROBE PASS max_diff=0.0 # op02c-fused-hc-splitd T_count=7
+0, GPU-2c5d213e-219e-a207-4cba-39179b84b601, 3 %, 0 MiB

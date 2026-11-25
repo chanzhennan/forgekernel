@@ -31,11 +31,12 @@
 - 已完成：Op-01B-TopK（`topk_ragged_kernel` + 升序 Bitonic Sort + `k_slots` 查表 + `raw_indices` 单 CTA 融合）已提交到 `aiak_sglang` 分支 `ds-dev-community-v41-pro6000`（commit `afacdf4f33`）：保留原 `topk_transform_ragged_v2` 不变，新增 `topk_transform_ragged_fused_v2` 与 `plain_prefill_topk_fused`（`SGLANG_DSV4_FUSED_TOPK_POSTPROCESS=0` 回退）；新单测 61 passed、原 `test_topk_v2.py` 288 passed，ABBA 实测 `K=2048` 覆盖 `B=64..2048, L=4096..65536` 加速 `1.50x–7.46x`（单次节省 `52.9–116.2 μs`）。
 - 已完成：Op-02A（SM120 CUDA JIT 寄存器常驻 `_hc_mix_reduce_sinkhorn`）已完成 PRO 6000 镜像实测，与 Op-01A / Op-01B-FP4 / Op-01B-TopK 共 4 个算子已压为 `aiak_sglang` 唯一线性 commit `73aac70f16`（`ahead 1`）；108 passed（84 新 + 24 既有 `test_mhc_kernels`），`REG=40, STACK=0, SHARED=0`，ABBA 实测 `M=1..8192, iters=20` 加速 `1.95x–2.97x`（`14.5 → 4.9–7.3 μs`）。
 - 已完成：Op-02B（SM120 256-bit 零共享内存 `mhc_post` CUDA JIT，暂存于 `probes/pro6000/ops/wip-mhc-post/`，保持 `aiak_sglang` `ahead 1` 不变）在 `yanghanshuo-dev` 隔离副本完成全量验收：`test_mhc_post_jit.py` + `test_mhc_kernels.py` 共 **60 passed**（与 `mhc_post_tilelang` 逐 bit 相等），`REG=72, STACK=0, SHARED=0, LDG.256=5, STG.256=4, F2FP=32`；冷 DRAM 轮换 ABBA 实测 `H=5120, hc=4`：`N=64` `20.94 → 5.70 μs`（**3.67x**），`N=384..8192` 达 `1465–1490 GB/s`（`81.8%–83.1%` 物理峰值，较 `mhc_post_tilelang` 快 `1.004x–1.053x`）。
-- 未完成：Op-02B 待 `aiak_sglang` 当前 CR 合入后提交；Op-03（MoE PrefixSum + `expandInputRows` + `computeStridesTma` 5-kernel 融合）。
+- 已完成：Op-02C（SM120 Split-D `fused_hc_boundary` + JIT `hc_mix_reduce_sinkhorn`，暂存于 `probes/pro6000/ops/wip-fused-hc-boundary/`，未改动 `aiak_sglang`）在 `yanghanshuo-dev` 完成精度与 ABBA 实测（`H=5120, hc=4, MIX=24, iters=20`）：`T=1..8192` 的 `h` 误差 `0.0`、`y` <=1 BF16 ULP、`pre/post/comb <= 3.64e-6`；全 `T` 区间加速显著：`T=64` `152.80→91.35 μs`（**1.67x** vs 分离 / **2.49x** vs 原版 fused）、`T=384` `151.27→91.46 μs`（**1.65x**）、`T=1024` `151.22→104.14 μs`（**1.45x**）、`T=4096` `519.06→386.53 μs`（**1.34x**）、`T=8192` `1114.21→798.50 μs`（**1.40x**）。
+- 未完成：待 `aiak_sglang` 当前 CR `f11c012539` 合入后落地 Op-02B / Op-02C。
 - 当前分支 `feat/pro6000-sm120`；已配置远端 `origin -> https://github.com/chanzhennan/forgekernel.git`（原上游保留为 `upstream`）；当前授权测试 Pod 为 `yanghanshuo-dev`（目录 `/ssd1/zhennanc`）。
 
 ## 下一项
-待 `aiak_sglang` CR `73aac70f16` 推送合入后落地 Op-02B，同时推进 Op-03（MoE PrefixSum 5-kernel 融合）。
+待 `aiak_sglang` CR `f11c012539` 推送合入后，落地 Op-02C（SM120 Split-D `fused_hc_boundary` + JIT Sinkhorn）与 Op-02B（`mhc_post_jit`）。
 用户已确认服务 sleep、允许测试；绝不 kill/restart/修改服务。008单卡计时阶段限90秒、显式buffers≤128MiB，实际48MiB；编译限180秒。
 已查到 probe 结构示例、CUDA builder 和计时工具；builder 默认 SM100a，SM120 须显式指定目标。
 官方网页获取失败，硬件能力原文核验待完成。

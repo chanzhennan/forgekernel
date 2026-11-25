@@ -1,0 +1,37 @@
+0, GPU-2c5d213e-219e-a207-4cba-39179b84b601, 0 %, 0 MiB
+GPU: CF-NG-RPBZZZ6-P (12, 0)
+deep_gemm available: True
+jit_sinkhorn available: True
+
+=== SWEEP CONFIGS (SM120 Split-D + JIT Sinkhorn, us) ===
+Traceback (most recent call last):
+  File "/ssd1/zhennanc/pro6000-op02c-fused-hc-splitd/work/bench_fused_hc_sm120.py", line 301, in <module>
+    main()
+  File "/ssd1/zhennanc/pro6000-op02c-fused-hc-splitd/work/bench_fused_hc_sm120.py", line 184, in main
+    dt = time_fn(
+         ^^^^^^^^
+  File "/ssd1/zhennanc/pro6000-op02c-fused-hc-splitd/work/bench_fused_hc_sm120.py", line 55, in time_fn
+    fn()
+  File "/ssd1/zhennanc/pro6000-op02c-fused-hc-splitd/work/bench_fused_hc_sm120.py", line 185, in <lambda>
+    lambda: run_sm120_fused(
+            ^^^^^^^^^^^^^^^^
+  File "/ssd1/zhennanc/pro6000-op02c-fused-hc-splitd/work/bench_fused_hc_sm120.py", line 118, in run_sm120_fused
+    return fused_hc_boundary_sm120(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ssd1/zhennanc/pro6000-op02c-fused-hc-splitd/work/fused_hc_boundary_sm120.py", line 379, in fused_hc_boundary_sm120
+    _fused_hc_boundary_split_d_kernel[(triton.cdiv(t, bm), sd)](
+  File "/opt/sglang/lib/python3.12/site-packages/triton/runtime/jit.py", line 370, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/triton/runtime/jit.py", line 760, in run
+    launch_metadata = kernel.launch_metadata(grid, stream, *bound_args.values())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/triton/compiler/compiler.py", line 485, in launch_metadata
+    self._init_handles()
+  File "/opt/sglang/lib/python3.12/site-packages/triton/compiler/compiler.py", line 459, in _init_handles
+    raise_(OutOfResources(self.metadata.shared, max_shared, "shared memory"))
+  File "/opt/sglang/lib/python3.12/site-packages/triton/compiler/compiler.py", line 451, in raise_
+    raise err
+triton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 172032, Hardware limit: 101376. Reducing block sizes or `num_stages` may help.
+0, GPU-2c5d213e-219e-a207-4cba-39179b84b601, 0 %, 0 MiB
+command terminated with exit code 1

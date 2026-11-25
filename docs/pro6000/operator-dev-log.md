@@ -158,8 +158,31 @@
 | 8192 | 1511.3 MB (2 槽) | 517.65 / 1459.7 | **515.73 / 1465.2 (81.8%)** | **1.004x** | TL `[517.47,517.71]` vs JIT `[514.91,515.86]` |
 
    - 观察：小 batch（`N=64`）因 2D Grid 铺满 188 SM 且消除 smem staging，加速达 **`3.67x`**（`20.94 → 5.70 μs`）；大 batch（`N >= 512`）两者均已贴近 GDDR7 有效带宽上限，SM120 JIT 稳定达 **`1465–1490 GB/s`（`81.8%–83.1%` 物理峰值）**，稳赢 `mhc_post_tilelang` 约 `0.4%–1.7%` 且 0 shared memory。
-   - 状态：**已修复并通过全量 60 项单测与冷 DRAM 验收（暂存于 `wip-mhc-post/`，待当前 CR `73aac70f16` 合入后再合入 `aiak_sglang`）**。
+   - 状态：**已修复并通过全量 60 项单测与冷 DRAM 验收（暂存于 `wip-mhc-post/`，待当前 CR `f11c012539` 合入后再合入 `aiak_sglang`）**。
 
-6. **Op-03：MoE PrefixSum + `expandInputRows` + `computeStridesTma` 5-kernel 融合**
-   - 框架入口：`srt/layers/moe/moe_runner/flashinfer_cutlass.py:115/:316/:348`
-   - 状态：待启动。
+6. **Op-02C：SM120 Split-D `fused_hc_boundary` + JIT `hc_mix_reduce_sinkhorn` 端到端边界融合**
+   - 框架入口：`python/sglang/srt/layers/fused_hc_boundary.py:28/:262`、`python/sglang/srt/models/deepseek_v4.py:3126–3175`
+   - 暂存目录（未改动 `aiak_sglang`）：[`probes/pro6000/ops/wip-fused-hc-boundary/`](../../probes/pro6000/ops/wip-fused-hc-boundary/)（含 `fused_hc_boundary_sm120.py`、`bench_fused_hc_sm120.py`、`logs/execution-r2.log`、`logs/results_op02c.json`）。
+   - 架构设计：
+     - 将原 1D Grid `(cdiv(T, 16),)` 升级为 2D Grid `(cdiv(T, BLOCK_M), SPLIT_D)`，按 `T` 在 PRO 6000（188 SM）上自适应选 `SPLIT_D`（`T<=128 -> 20`、`T<=512 -> 10`、`T<=1536 -> 8`、`T>1536 -> 2`，`BLOCK_M=16, BLOCK_D=64, num_warps=4, num_stages=3`）；
+     - 每个 D-slice 在片内直接把 `hi + lo` 合并为 1 份 `part_mix[SPLIT_D, T, 24]` 与 `part_sq[SPLIT_D, T]`，零改动直接喂给已验证的 SM120 寄存器常驻 JIT `hc_mix_reduce_sinkhorn_jit`；
+     - `SPLIT_D > 1` 时后接轻量 `_rmsnorm_finalize_split_d_kernel` 规约 `part_ysq[SPLIT_D, T]` 并原地完成 `y` 的 RMSNorm。
+   - 精度验证（`yanghanshuo-dev` 隔离目录 `/ssd1/zhennanc/pro6000-op02c-fused-hc-splitd`，`CUDA_VISIBLE_DEVICES=0`，`H=5120, hc=4, MIX=24, iters=20`，`T ∈ {1, 17, 64, 384, 1024, 4096, 8192}`）：
+     - `h` 与分离路径 **逐 bit 100% 一致（`max_abs = 0.0`）**；
+     - `y`（BF16）最大绝对误差 `0.0 ~ 1.56e-2`（`max_rel <= 7.81e-3`，<= 1 BF16 ULP）；
+     - `pre / post / comb`（FP32）最大绝对误差 `pre <= 2.53e-6, post <= 3.64e-6, comb <= 3.46e-6`（全部 `<= 1e-5`）。
+   - ABBA 配对绝对耗时对比（3 次独立 ABBA 中位数，单位 μs，vs 分离 4 步基线 & 原版无 split-D Triton `fused_hc_boundary`）：
+
+| `T` | 最优配置 `(sd, bm, bd, w, s)` | 分离 4 步基线 (μs) | 原版 `fused_hc_boundary` (μs) | **SM120 Split-D + JIT Sinkhorn (μs)** | **vs 分离 4 步** | **vs 原版 fused** |
+|---|---|---|---|---|---|---|
+| 64 | `(20, 16, 64, 4, 3)` | 152.80 | 227.44 | **91.35** | **1.67x** | **2.49x** |
+| 384 | `(10, 16, 64, 4, 3)` | 151.27 | 228.47 | **91.46** | **1.65x** | **2.50x** |
+| 1024 | `(8, 16, 64, 4, 3)` | 151.22 | 230.28 | **104.14** | **1.45x** | **2.21x** |
+| 4096 | `(2, 16, 64, 4, 3)` | 519.06 | 531.31 | **386.53** | **1.34x** | **1.37x** |
+| 8192 | `(2, 16, 64, 4, 3)` | 1114.21 | 812.22 | **798.50** | **1.40x** | **1.02x** |
+
+   - 状态：**全 `T` 区间（`T=64..8192`）均显著快于分离 4 步路径（`1.34x–1.67x`）与原版融合路径（`1.02x–2.50x`），精度全部达标；暂存于 `wip-fused-hc-boundary/`，待当前 CR 合入后再落入 `aiak_sglang`**。
+
+7. **Op-03：MoE PrefixSum + `expandInputRows` + `computeStridesTma` 5-kernel 融合**
+   - 框架入口：`srt/layers/moe/moe_runner/flashinfer_cutlass.py:115/:316/:348`（底层在第三方 `flashinfer` 包内）
+   - 状态：已评估，需在 FlashInfer 仓库修改，不适合仅在 `aiak_sglang` 单仓 CR 落地。

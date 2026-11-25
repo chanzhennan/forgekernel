@@ -32,3 +32,7 @@
 - **现象**：在 `yanghanshuo-dev` 上测试 `mhc_post_jit.cuh` 时，`test_mhc_kernels.py::test_mhc_fused_post_pre_matches_unfused`（断言 `residual_out` 与 `residual_ref` `atol=0, rtol=0` 位级相等）出现 20 项失败（如 `N=32, H=4096` 下 `8 / 524288` 个元素差 1 ULP）。
 - **根因**：TileLang 生成的 `mhc_post_tilelang`（以及小 batch `mhc_fused_post_pre_fma_tilelang`）虽然源码写为 `x_local = c * d; x_local += a[0] * b[0];`，但 `nvcc` 将第一项合并为 `fma(p, x, a0 * r0)`（即先算 `a0 * r0` 再与 `p * x` 做 FMA），而 `mhc_post_jit.cuh` 原先写的是 `fmaf(a0, r0, p * x)`（先算 `p * x` 再与 `a0 * r0` 做 FMA），在极少数处于 BF16 舍入中点附近的样本上差 1 ULP。
 - **修复**：在 [`wip-mhc-post/mhc_post_jit.cuh`](probes/pro6000/ops/wip-mhc-post/mhc_post_jit.cuh) 中改为显式 `__fmaf_rn(a3, r3, __fmaf_rn(a2, r2, __fmaf_rn(a1, r1, __fmaf_rn(p, x, __fmul_rn(a0, r0)))))` 锁定与 TileLang 完全一致的 FMA 收缩顺序（不受 `--use_fast_math` 重排影响）；在隔离目录 `/ssd1/zhennanc/aiak_sglang_cr5_mhc_post_fix` 复测 `test_mhc_post_jit.py` + `test_mhc_kernels.py` **60 passed (0 failed)**，与 TileLang 逐 bit 100% 一致。
+
+### R008：Op-02C `fused_hc_boundary_sm120.py` 首轮手写展开 4 路系数导致 Triton 共享内存超限（172 KB > 101 KB）
+- **现象**：首轮（`logs/execution-r1.log`）在循环外预加载全部 24 个标量系数并手写展开 4 路 `k=0..3` `tl.dot` 时，Triton 在 `num_stages=3` 下把 4 份 `w2` tile 同时做软件流水线缓存，触发 `OutOfResources: shared memory, Required: 172032, Hardware limit: 101376`。
+- **修复**：恢复为 `for k in tl.static_range(4):` 循环体（让 Triton 复用单个 `w2` 流水线缓冲），同时保留 2D `(M_blocks, SPLIT_D)` Grid 与片内 `hi+lo` 归约输出 `[SPLIT_D, M, 24]`；`r2` 全部配置编译运行成功，无共享内存超限。
