@@ -1,0 +1,576 @@
+[
+  {
+    "dtype": "NVFP4",
+    "E": 64,
+    "T": 64,
+    "exact": true,
+    "max_diff": 0.0,
+    "e2e_base_us": 664.31,
+    "e2e_fused_us": 665.42,
+    "e2e_delta_us": -1.11,
+    "e2e_speedup": 0.9983,
+    "e2e_base_reps": [
+      666.6,
+      664.31,
+      664.27
+    ],
+    "e2e_fused_reps": [
+      663.55,
+      665.51,
+      665.42
+    ],
+    "prof_base": [
+      [
+        "fusedBuildExpertMapsSortFirstTokenKernel<64, 8, 7>",
+        1.793
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        4.832
+      ],
+      [
+        "computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        2.176
+      ]
+    ],
+    "prof_fused": [
+      [
+        "fusedBuildExpertMapsSortFirstTokenKernel<64, 8, 7>",
+        1.76
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        4.832
+      ],
+      [
+        "computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        2.208
+      ]
+    ],
+    "prol_base_us": 8.8,
+    "prol_fused_us": 8.8
+  },
+  {
+    "dtype": "NVFP4",
+    "E": 64,
+    "T": 512,
+    "exact": true,
+    "max_diff": 0.0,
+    "e2e_base_us": 750.52,
+    "e2e_fused_us": 750.68,
+    "e2e_delta_us": -0.16,
+    "e2e_speedup": 0.9998,
+    "e2e_base_reps": [
+      750.29,
+      751.02,
+      750.52
+    ],
+    "e2e_fused_reps": [
+      750.93,
+      750.61,
+      750.68
+    ],
+    "prof_base": [
+      [
+        "blockExpertPrefixSumKernel<256>",
+        2.08
+      ],
+      [
+        "globalExpertPrefixSumKernel<128>",
+        1.248
+      ],
+      [
+        "mergeExpertPrefixSumKernel",
+        1.376
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        17.024
+      ],
+      [
+        "computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        2.624
+      ]
+    ],
+    "prof_fused": [
+      [
+        "blockExpertPrefixSumKernel<256>",
+        2.112
+      ],
+      [
+        "globalExpertPrefixSumAndStridesTmaKernel<512, __nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        2.72
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        18.88
+      ]
+    ],
+    "prol_base_us": 24.35,
+    "prol_fused_us": 23.71
+  },
+  {
+    "dtype": "NVFP4",
+    "E": 64,
+    "T": 1024,
+    "exact": true,
+    "max_diff": 0.0,
+    "e2e_base_us": 865.2,
+    "e2e_fused_us": 867.96,
+    "e2e_delta_us": -2.75,
+    "e2e_speedup": 0.9968,
+    "e2e_base_reps": [
+      868.31,
+      865.2,
+      865.11
+    ],
+    "e2e_fused_reps": [
+      868.14,
+      867.67,
+      867.96
+    ],
+    "prof_base": [
+      [
+        "blockExpertPrefixSumKernel<256>",
+        2.208
+      ],
+      [
+        "globalExpertPrefixSumKernel<256>",
+        1.312
+      ],
+      [
+        "mergeExpertPrefixSumKernel",
+        1.376
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        32.704
+      ],
+      [
+        "computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        3.936
+      ]
+    ],
+    "prof_fused": [
+      [
+        "blockExpertPrefixSumKernel<256>",
+        2.24
+      ],
+      [
+        "globalExpertPrefixSumAndStridesTmaKernel<512, __nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        2.784
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        37.504
+      ]
+    ],
+    "prol_base_us": 41.54,
+    "prol_fused_us": 42.53
+  },
+  {
+    "dtype": "NVFP4",
+    "E": 64,
+    "T": 2048,
+    "exact": true,
+    "max_diff": 0.0,
+    "e2e_base_us": 1236.04,
+    "e2e_fused_us": 1234.27,
+    "e2e_delta_us": 1.77,
+    "e2e_speedup": 1.0014,
+    "e2e_base_reps": [
+      1263.34,
+      1234.55,
+      1236.04
+    ],
+    "e2e_fused_reps": [
+      1233.36,
+      1234.27,
+      1234.32
+    ],
+    "prof_base": [
+      [
+        "blockExpertPrefixSumKernel<512>",
+        2.849
+      ],
+      [
+        "globalExpertPrefixSumKernel<256>",
+        1.28
+      ],
+      [
+        "mergeExpertPrefixSumKernel",
+        1.504
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        64.991
+      ],
+      [
+        "computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        4.736
+      ]
+    ],
+    "prof_fused": [
+      [
+        "blockExpertPrefixSumKernel<512>",
+        2.848
+      ],
+      [
+        "globalExpertPrefixSumAndStridesTmaKernel<512, __nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        2.72
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        69.087
+      ]
+    ],
+    "prol_base_us": 75.36,
+    "prol_fused_us": 74.66
+  },
+  {
+    "dtype": "NVFP4",
+    "E": 64,
+    "T": 4096,
+    "exact": true,
+    "max_diff": 0.0,
+    "e2e_base_us": 2095.05,
+    "e2e_fused_us": 2090.49,
+    "e2e_delta_us": 4.56,
+    "e2e_speedup": 1.0022,
+    "e2e_base_reps": [
+      2093.9,
+      2095.85,
+      2095.05
+    ],
+    "e2e_fused_reps": [
+      2089.27,
+      2090.49,
+      2092.22
+    ],
+    "prof_base": [
+      [
+        "blockExpertPrefixSumKernel<512>",
+        3.712
+      ],
+      [
+        "globalExpertPrefixSumKernel<512>",
+        1.345
+      ],
+      [
+        "mergeExpertPrefixSumKernel",
+        1.632
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        125.151
+      ],
+      [
+        "computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        6.88
+      ]
+    ],
+    "prof_fused": [
+      [
+        "blockExpertPrefixSumKernel<512>",
+        3.84
+      ],
+      [
+        "globalExpertPrefixSumAndStridesTmaKernel<512, __nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        2.88
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        129.343
+      ]
+    ],
+    "prol_base_us": 138.72,
+    "prol_fused_us": 136.06
+  },
+  {
+    "dtype": "NVFP4",
+    "E": 256,
+    "T": 64,
+    "exact": true,
+    "max_diff": 0.0,
+    "e2e_base_us": 2140.94,
+    "e2e_fused_us": 2142.22,
+    "e2e_delta_us": -1.27,
+    "e2e_speedup": 0.9994,
+    "e2e_base_reps": [
+      2140.79,
+      2141.34,
+      2140.94
+    ],
+    "e2e_fused_reps": [
+      2142.12,
+      2142.22,
+      2145.09
+    ],
+    "prof_base": [
+      [
+        "fusedBuildExpertMapsSortFirstTokenKernel<64, 8, 9>",
+        3.328
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        4.96
+      ],
+      [
+        "computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        2.271
+      ]
+    ],
+    "prof_fused": [
+      [
+        "fusedBuildExpertMapsSortFirstTokenKernel<64, 8, 9>",
+        3.36
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        5.088
+      ],
+      [
+        "computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        2.304
+      ]
+    ],
+    "prol_base_us": 10.56,
+    "prol_fused_us": 10.75
+  },
+  {
+    "dtype": "NVFP4",
+    "E": 256,
+    "T": 512,
+    "exact": true,
+    "max_diff": 0.0,
+    "e2e_base_us": 2547.32,
+    "e2e_fused_us": 2570.53,
+    "e2e_delta_us": -23.21,
+    "e2e_speedup": 0.991,
+    "e2e_base_reps": [
+      2587.88,
+      2547.32,
+      2522.86
+    ],
+    "e2e_fused_reps": [
+      2570.53,
+      3813.47,
+      2522.63
+    ],
+    "prof_base": [
+      [
+        "blockExpertPrefixSumKernel<512>",
+        3.232
+      ],
+      [
+        "globalExpertPrefixSumKernel<256>",
+        1.279
+      ],
+      [
+        "mergeExpertPrefixSumKernel",
+        1.44
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        17.792
+      ],
+      [
+        "computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        2.336
+      ]
+    ],
+    "prof_fused": [
+      [
+        "blockExpertPrefixSumKernel<512>",
+        3.2
+      ],
+      [
+        "globalExpertPrefixSumAndStridesTmaKernel<512, __nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        3.553
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        20.447
+      ]
+    ],
+    "prol_base_us": 26.08,
+    "prol_fused_us": 27.2
+  },
+  {
+    "dtype": "NVFP4",
+    "E": 256,
+    "T": 1024,
+    "exact": true,
+    "max_diff": 0.0,
+    "e2e_base_us": 2675.27,
+    "e2e_fused_us": 2676.59,
+    "e2e_delta_us": -1.32,
+    "e2e_speedup": 0.9995,
+    "e2e_base_reps": [
+      2675.27,
+      2677.03,
+      2673.19
+    ],
+    "e2e_fused_reps": [
+      2677.62,
+      2676.59,
+      2674.25
+    ],
+    "prof_base": [
+      [
+        "blockExpertPrefixSumKernel<512>",
+        3.488
+      ],
+      [
+        "globalExpertPrefixSumKernel<512>",
+        1.344
+      ],
+      [
+        "mergeExpertPrefixSumKernel",
+        1.536
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        33.824
+      ],
+      [
+        "computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        3.168
+      ]
+    ],
+    "prof_fused": [
+      [
+        "blockExpertPrefixSumKernel<512>",
+        3.488
+      ],
+      [
+        "globalExpertPrefixSumAndStridesTmaKernel<512, __nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        3.456
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        37.184
+      ]
+    ],
+    "prol_base_us": 43.36,
+    "prol_fused_us": 44.13
+  },
+  {
+    "dtype": "NVFP4",
+    "E": 256,
+    "T": 2048,
+    "exact": true,
+    "max_diff": 0.0,
+    "e2e_base_us": 2946.35,
+    "e2e_fused_us": 2941.47,
+    "e2e_delta_us": 4.89,
+    "e2e_speedup": 1.0017,
+    "e2e_base_reps": [
+      2949.15,
+      2942.72,
+      2946.35
+    ],
+    "e2e_fused_reps": [
+      2939.91,
+      2944.78,
+      2941.47
+    ],
+    "prof_base": [
+      [
+        "blockExpertPrefixSumKernel<1024>",
+        7.296
+      ],
+      [
+        "globalExpertPrefixSumKernel<512>",
+        1.345
+      ],
+      [
+        "mergeExpertPrefixSumKernel",
+        3.04
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        68.608
+      ],
+      [
+        "computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        5.408
+      ]
+    ],
+    "prof_fused": [
+      [
+        "blockExpertPrefixSumKernel<1024>",
+        7.328
+      ],
+      [
+        "globalExpertPrefixSumAndStridesTmaKernel<512, __nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        3.585
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        69.535
+      ]
+    ],
+    "prol_base_us": 85.7,
+    "prol_fused_us": 80.45
+  },
+  {
+    "dtype": "NVFP4",
+    "E": 256,
+    "T": 4096,
+    "exact": true,
+    "max_diff": 0.0,
+    "e2e_base_us": 3442.57,
+    "e2e_fused_us": 3444.45,
+    "e2e_delta_us": -1.88,
+    "e2e_speedup": 0.9995,
+    "e2e_base_reps": [
+      3441.52,
+      3442.57,
+      3444.68
+    ],
+    "e2e_fused_reps": [
+      3444.83,
+      3443.96,
+      3444.45
+    ],
+    "prof_base": [
+      [
+        "blockExpertPrefixSumKernel<1024>",
+        13.12
+      ],
+      [
+        "globalExpertPrefixSumKernel<1024>",
+        1.6
+      ],
+      [
+        "mergeExpertPrefixSumKernel",
+        5.184
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        122.496
+      ],
+      [
+        "computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        7.04
+      ]
+    ],
+    "prof_fused": [
+      [
+        "blockExpertPrefixSumKernel<1024>",
+        13.184
+      ],
+      [
+        "globalExpertPrefixSumAndStridesTmaKernel<512, __nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>",
+        3.776
+      ],
+      [
+        "expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ",
+        135.583
+      ]
+    ],
+    "prol_base_us": 149.44,
+    "prol_fused_us": 152.54
+  }
+]

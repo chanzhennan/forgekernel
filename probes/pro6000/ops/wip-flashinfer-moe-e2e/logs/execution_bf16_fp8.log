@@ -1,0 +1,103 @@
+flashinfer: /ssd1/zhennanc/pro6000-op03b-flashinfer-e2e/pkg/flashinfer/__init__.py 0.6.18
+GPU: CF-NG-RPBZZZ6-P (12, 0)
+USDT:2026-11-26 09:54:42 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:54:42 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:54:42 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:54:42 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[BF16     E= 64 T=  64] exact=True max_diff=0 | e2e:  2093.62 ->  2093.11 us (delta= +0.52 us, 1.0002x) | prologue: 2k 5.4us -> 2k 5.3us
+USDT:2026-11-26 09:54:43 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:54:43 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:54:43 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:54:43 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[BF16     E= 64 T= 512] exact=True max_diff=0 | e2e:  2469.40 ->  2471.68 us (delta= -2.28 us, 0.9991x) | prologue: 4k 20.4us -> 3k 21.9us
+USDT:2026-11-26 09:54:44 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:54:44 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:54:44 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:54:44 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[BF16     E= 64 T=1024] exact=True max_diff=0 | e2e:  2760.94 ->  2758.89 us (delta= +2.05 us, 1.0007x) | prologue: 4k 35.0us -> 3k 37.8us
+USDT:2026-11-26 09:54:46 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:54:46 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:54:46 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:54:46 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[BF16     E= 64 T=2048] exact=True max_diff=0 | e2e:  4634.72 ->  4636.34 us (delta= -1.62 us, 0.9997x) | prologue: 4k 98.2us -> 3k 97.0us
+USDT:2026-11-26 09:54:47 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:54:47 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:54:47 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:54:47 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[BF16     E= 64 T=4096] exact=True max_diff=0 | e2e:  9002.65 ->  8994.64 us (delta= +8.01 us, 1.0009x) | prologue: 4k 266.6us -> 3k 260.9us
+USDT:2026-11-26 09:54:49 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:54:49 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:54:49 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:54:49 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[BF16     E=256 T=  64] exact=True max_diff=0 | e2e:  7208.83 ->  7208.52 us (delta= +0.31 us, 1.0000x) | prologue: 2k 7.1us -> 2k 6.9us
+USDT:2026-11-26 09:54:52 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:54:52 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:54:52 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:54:52 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[BF16     E=256 T= 512] exact=True max_diff=0 | e2e:  8310.39 ->  8312.87 us (delta= -2.49 us, 0.9997x) | prologue: 4k 21.6us -> 3k 24.8us
+USDT:2026-11-26 09:54:56 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:54:56 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:54:56 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:54:56 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[BF16     E=256 T=1024] exact=True max_diff=0 | e2e:  8806.76 ->  8808.98 us (delta= -2.21 us, 0.9997x) | prologue: 4k 36.2us -> 3k 41.4us
+USDT:2026-11-26 09:55:00 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:00 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:55:00 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:00 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[BF16     E=256 T=2048] exact=True max_diff=0 | e2e:  9509.76 ->  9506.54 us (delta= +3.22 us, 1.0003x) | prologue: 4k 101.9us -> 3k 101.5us
+USDT:2026-11-26 09:55:02 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:02 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:55:03 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:03 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[BF16     E=256 T=4096] exact=True max_diff=0 | e2e: 10795.15 -> 10780.36 us (delta=+14.78 us, 1.0014x) | prologue: 4k 279.2us -> 3k 274.8us
+USDT:2026-11-26 09:55:05 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:05 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:55:05 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:05 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[FP8_E4M3 E= 64 T=  64] exact=True max_diff=0 | e2e:  1120.76 ->  1120.47 us (delta= +0.29 us, 1.0003x) | prologue: 2k 4.3us -> 2k 4.2us
+USDT:2026-11-26 09:55:06 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:06 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:55:06 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:06 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[FP8_E4M3 E= 64 T= 512] exact=True max_diff=0 | e2e:  1303.56 ->  1305.13 us (delta= -1.57 us, 0.9988x) | prologue: 4k 13.3us -> 3k 14.8us
+USDT:2026-11-26 09:55:06 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:06 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:55:06 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:06 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[FP8_E4M3 E= 64 T=1024] exact=True max_diff=0 | e2e:  1749.67 ->  1752.63 us (delta= -2.96 us, 0.9983x) | prologue: 4k 20.5us -> 3k 24.0us
+USDT:2026-11-26 09:55:07 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:07 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:55:07 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:07 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[FP8_E4M3 E= 64 T=2048] exact=True max_diff=0 | e2e:  2980.64 ->  2978.99 us (delta= +1.65 us, 1.0006x) | prologue: 4k 36.6us -> 3k 42.7us
+USDT:2026-11-26 09:55:08 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:08 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:55:08 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:08 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[FP8_E4M3 E= 64 T=4096] exact=True max_diff=0 | e2e:  5579.46 ->  5573.86 us (delta= +5.60 us, 1.0010x) | prologue: 4k 105.0us -> 3k 104.7us
+USDT:2026-11-26 09:55:09 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:09 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:55:09 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:09 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[FP8_E4M3 E=256 T=  64] exact=True max_diff=0 | e2e:  3695.80 ->  3696.23 us (delta= -0.43 us, 0.9999x) | prologue: 2k 6.0us -> 2k 6.0us
+USDT:2026-11-26 09:55:11 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:11 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:55:11 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:11 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[FP8_E4M3 E=256 T= 512] exact=True max_diff=0 | e2e:  4311.32 ->  4315.10 us (delta= -3.78 us, 0.9991x) | prologue: 4k 14.4us -> 3k 17.2us
+USDT:2026-11-26 09:55:13 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:13 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:55:13 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:13 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[FP8_E4M3 E=256 T=1024] exact=True max_diff=0 | e2e:  4619.24 ->  4621.73 us (delta= -2.49 us, 0.9995x) | prologue: 4k 22.5us -> 3k 26.7us
+USDT:2026-11-26 09:55:15 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:15 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:55:15 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:15 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[FP8_E4M3 E=256 T=2048] exact=True max_diff=0 | e2e:  5103.44 ->  5103.39 us (delta= +0.05 us, 1.0000x) | prologue: 4k 44.4us -> 3k 48.7us
+USDT:2026-11-26 09:55:16 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:16 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:55:16 30356:30356 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:55:16 30356:30356 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[FP8_E4M3 E=256 T=4096] exact=True max_diff=0 | e2e:  6879.00 ->  6873.44 us (delta= +5.57 us, 1.0008x) | prologue: 4k 118.1us -> 3k 120.1us
+PROBE PASS max_diff=0.0 # flashinfer-moe-5to3-e2e cases=20

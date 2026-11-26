@@ -1,0 +1,60 @@
+USDT:2026-11-26 09:56:05 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:05 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:05 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:05 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:05 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:05 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:05 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:05 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:05 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:05 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:05 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:05 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:05 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:05 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:05 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:05 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:06 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:06 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:06 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:06 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:06 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:06 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:06 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:06 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:07 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:07 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:07 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:07 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:08 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:08 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:08 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:08 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:09 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:09 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:09 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:09 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:10 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:10 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-26 09:56:10 30437:30437 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-26 09:56:10 30437:30437 SyncActivityProfilerHandler.cpp:59] profiler_stop
+[NVFP4 E= 64 T=  64] exact=True max_diff=0 | e2e:  653.13 ->  653.02 us (delta= +0.11 us, 1.0002x) | prol: 3k 8.8us -> 3k 8.6us
+[NVFP4 E= 64 T= 512] exact=False max_diff=309248 | e2e:  752.71 ->  758.54 us (delta= -5.82 us, 0.9923x) | prol: 5k 24.1us -> 2k 27.1us
+   base : [('blockExpertPrefixSumKernel<256>', 2.048), ('globalExpertPrefixSumKernel<128>', 1.28), ('mergeExpertPrefixSumKernel', 1.376), ('expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ', 16.704), ('computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>', 2.688)]
+   fused: [('blockExpertPrefixSumKernel<256>', 2.048), ('expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ', 25.088)]
+[NVFP4 E= 64 T=1024] exact=True max_diff=0 | e2e:  867.91 ->  876.89 us (delta= -8.98 us, 0.9898x) | prol: 5k 41.7us -> 2k 50.0us
+[NVFP4 E= 64 T=2048] exact=True max_diff=0 | e2e: 1232.91 -> 1241.34 us (delta= -8.43 us, 0.9932x) | prol: 5k 74.2us -> 2k 83.1us
+[NVFP4 E= 64 T=4096] exact=True max_diff=0 | e2e: 2090.07 -> 2107.01 us (delta=-16.94 us, 0.9920x) | prol: 5k 136.5us -> 2k 153.0us
+   base : [('blockExpertPrefixSumKernel<512>', 3.68), ('globalExpertPrefixSumKernel<512>', 1.344), ('mergeExpertPrefixSumKernel', 1.6), ('expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ', 122.624), ('computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>', 7.232)]
+   fused: [('blockExpertPrefixSumKernel<512>', 4.127), ('expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ', 148.864)]
+[NVFP4 E=256 T=  64] exact=True max_diff=0 | e2e: 2139.04 -> 2138.24 us (delta= +0.81 us, 1.0004x) | prol: 3k 10.6us -> 3k 10.7us
+[NVFP4 E=256 T= 512] exact=True max_diff=0 | e2e: 2522.74 -> 2532.99 us (delta=-10.26 us, 0.9960x) | prol: 5k 26.0us -> 2k 34.0us
+   base : [('blockExpertPrefixSumKernel<512>', 3.104), ('globalExpertPrefixSumKernel<256>', 1.248), ('mergeExpertPrefixSumKernel', 1.472), ('expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ', 17.6), ('computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>', 2.592)]
+   fused: [('blockExpertPrefixSumKernel<512>', 2.784), ('expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ', 31.232)]
+[NVFP4 E=256 T=1024] exact=True max_diff=0 | e2e: 2681.26 -> 2695.40 us (delta=-14.13 us, 0.9948x) | prol: 5k 42.1us -> 2k 57.3us
+[NVFP4 E=256 T=2048] exact=True max_diff=0 | e2e: 2946.54 -> 2958.89 us (delta=-12.34 us, 0.9958x) | prol: 5k 85.0us -> 2k 99.6us
+[NVFP4 E=256 T=4096] exact=True max_diff=0 | e2e: 3440.39 -> 3476.25 us (delta=-35.86 us, 0.9897x) | prol: 5k 148.4us -> 2k 185.9us
+   base : [('blockExpertPrefixSumKernel<1024>', 13.151), ('globalExpertPrefixSumKernel<1024>', 1.664), ('mergeExpertPrefixSumKernel', 5.184), ('expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ', 121.376), ('computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, __nv_fp4_e2m1, __nv_bfloat16, __nv_bfloat16>', 7.072)]
+   fused: [('blockExpertPrefixSumKernel<1024>', 13.056), ('expandInputRowsKernel<__nv_bfloat16, __nv_fp4_e2m1, ', 172.863)]
+NVFP4_DONE
+0, GPU-2c5d213e-219e-a207-4cba-39179b84b601, 0 %, 5849 MiB

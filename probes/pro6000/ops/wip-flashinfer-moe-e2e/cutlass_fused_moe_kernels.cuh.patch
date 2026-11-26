@@ -1,0 +1,589 @@
+--- /ssd1/zhennanc/pro6000-op03b-flashinfer-e2e/cutlass_fused_moe_kernels.cuh.orig	2026-11-26 09:20:32.337169859 +0800
++++ /ssd1/zhennanc/pro6000-op03b-flashinfer-e2e/pkg/flashinfer/data/csrc/fused_moe/cutlass_backend/cutlass_fused_moe_kernels.cuh	2026-11-26 09:57:23.680279564 +0800
+@@ -1508,6 +1508,153 @@
+ #endif
+ }
+ 
++static inline bool isPro6000FusedPrologueEnabled() {
++  char const* v = std::getenv("FLASHINFER_PRO6000_FUSED_PROLOGUE");
++  return v != nullptr && v[0] == '1';
++}
++
++template <int kNumThreadsPerBlock, class T, class WeightType, class OutputType, class ScaleBiasType>
++__global__ void globalExpertPrefixSumAndStridesTmaKernel(
++    int const* blocked_expert_counts, int* blocked_expert_counts_cumsum,
++    int64_t* expert_first_token_offset, int64_t const num_experts_per_node,
++    int64_t const num_blocks_per_seq, int64_t const num_elem_per_thread,
++    TmaWarpSpecializedGroupedGemmInput layout_info1,
++    TmaWarpSpecializedGroupedGemmInput layout_info2, int64_t num_tokens,
++    int64_t expanded_num_tokens, int64_t gemm1_n, int64_t gemm1_k, int64_t gemm2_n, int64_t gemm2_k,
++    T const* gemm1_in, T const* gemm2_in, WeightType const* weights1, WeightType const* weights2,
++    float const* alpha_scale_flat1, float const* alpha_scale_flat2,
++    TmaWarpSpecializedGroupedGemmInput::ElementSF const* fp4_act_flat1,
++    TmaWarpSpecializedGroupedGemmInput::ElementSF const* fp4_act_flat2, QuantParams quant_params,
++    ScaleBiasType const* bias1, ScaleBiasType const* bias2, OutputType* gemm1_output,
++    OutputType* gemm2_output, float const* router_scales,
++    int const* permuted_row_to_unpermuted_row) {
++  using BlockScan = cub::BlockScan<int, kNumThreadsPerBlock>;
++  __shared__ typename BlockScan::TempStorage temp_storage;
++
++  int64_t const num_elements = num_experts_per_node * num_blocks_per_seq;
++  int64_t const offset = static_cast<int64_t>(threadIdx.x) * num_elem_per_thread;
++  int cnt = 0;
++
++#if (defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900))
++  cudaGridDependencySynchronize();
++#endif
++
++  for (int64_t i = 0; i < num_elem_per_thread; i++) {
++    if (offset + i < num_elements) {
++      cnt += blocked_expert_counts[offset + i];
++    }
++  }
++
++  int cumsum;
++  BlockScan(temp_storage).ExclusiveSum(cnt, cumsum);
++
++  for (int64_t i = 0; i < num_elem_per_thread; i++) {
++    int64_t const idx = offset + i;
++    if (idx < num_elements) {
++      blocked_expert_counts_cumsum[idx] = cumsum;
++      if (idx % num_blocks_per_seq == 0) {
++        expert_first_token_offset[idx / num_blocks_per_seq] = cumsum;
++      }
++      cumsum += blocked_expert_counts[idx];
++      if (idx == num_elements - 1) {
++        expert_first_token_offset[num_experts_per_node] = cumsum;
++      }
++    }
++  }
++
++  __syncthreads();
++
++  bool const needs_zero_token_weight_desc =
++      layout_info1.int4_groupwise_params.enabled || layout_info2.int4_groupwise_params.enabled;
++  auto const* fc1_weight_scale =
++      quant_params.fp8_mxfp4.fc1.weight_block_scale
++          ? reinterpret_cast<TmaWarpSpecializedGroupedGemmInput::INT4GroupwiseParams::SFA const*>(
++                quant_params.fp8_mxfp4.fc1.weight_block_scale)
++          : reinterpret_cast<TmaWarpSpecializedGroupedGemmInput::INT4GroupwiseParams::SFA const*>(
++                quant_params.groupwise.fc1.weight_scales);
++  auto const* fc2_weight_scale =
++      quant_params.fp8_mxfp4.fc2.weight_block_scale
++          ? reinterpret_cast<TmaWarpSpecializedGroupedGemmInput::INT4GroupwiseParams::SFA const*>(
++                quant_params.fp8_mxfp4.fc2.weight_block_scale)
++          : reinterpret_cast<TmaWarpSpecializedGroupedGemmInput::INT4GroupwiseParams::SFA const*>(
++                quant_params.groupwise.fc2.weight_scales);
++
++  for (int expert = threadIdx.x; expert < num_experts_per_node; expert += kNumThreadsPerBlock) {
++    auto const num_tokens_before_expert = expert_first_token_offset[expert];
++    auto const num_tokens_including_expert = expert_first_token_offset[expert + 1];
++    auto const gemm_m = num_tokens_including_expert - num_tokens_before_expert;
++
++    layout_info1.shape_info.problem_shapes[expert] =
++        TmaWarpSpecializedGroupedGemmInput::ProblemShape::UnderlyingProblemShape(
++            layout_info1.swap_ab ? gemm1_n : gemm_m, layout_info1.swap_ab ? gemm_m : gemm1_n,
++            gemm1_k);
++    layout_info2.shape_info.problem_shapes[expert] =
++        TmaWarpSpecializedGroupedGemmInput::ProblemShape::UnderlyingProblemShape(
++            layout_info2.swap_ab ? gemm2_n : gemm_m, layout_info2.swap_ab ? gemm_m : gemm2_n,
++            gemm2_k);
++
++    if (layout_info1.int4_groupwise_params.enabled) {
++      layout_info1.int4_groupwise_params.shape.problem_shapes[expert] =
++          TmaWarpSpecializedGroupedGemmInput::INT4GroupwiseParams::ProblemShapeInt::
++              UnderlyingProblemShape(layout_info1.swap_ab ? gemm1_n : gemm_m,
++                                     layout_info1.swap_ab ? gemm_m : gemm1_n, gemm1_k);
++    }
++    if (layout_info2.int4_groupwise_params.enabled) {
++      layout_info2.int4_groupwise_params.shape.problem_shapes[expert] =
++          TmaWarpSpecializedGroupedGemmInput::INT4GroupwiseParams::ProblemShapeInt::
++              UnderlyingProblemShape(layout_info2.swap_ab ? gemm2_n : gemm_m,
++                                     layout_info2.swap_ab ? gemm_m : gemm2_n, gemm2_k);
++    }
++
++    if (gemm_m != 0 || needs_zero_token_weight_desc) {
++      computeTmaWarpSpecializedInputStrides(layout_info1, gemm_m, gemm1_n, gemm1_k, expert);
++      computeTmaWarpSpecializedInputStrides(layout_info2, gemm_m, gemm2_n, gemm2_k, expert);
++    }
++    if (gemm_m == 0 && needs_zero_token_weight_desc) {
++      layout_info1.ptr_weight[expert] = safe_inc_ptr(weights1, expert * (gemm1_n * gemm1_k));
++      layout_info2.ptr_weight[expert] = safe_inc_ptr(weights2, expert * (gemm2_n * gemm2_k));
++    }
++    if (gemm_m == 0) {
++      continue;
++    }
++
++    if (alpha_scale_flat1 && alpha_scale_flat2) {
++      layout_info1.alpha_scale_ptr_array[expert] = alpha_scale_flat1 + expert;
++      layout_info2.alpha_scale_ptr_array[expert] = alpha_scale_flat2 + expert;
++    }
++
++    auto setupIfSelected = [&](auto bs_config, auto quant_type) {
++      if (quant_type.fc1.weight_block_scale) {
++        setupFP4BlockScalingFactors<decltype(bs_config)>(
++            layout_info1, expert, gemm_m, gemm1_n, gemm1_k, fp4_act_flat1,
++            quant_type.fc1.weight_block_scale, num_tokens_before_expert);
++      }
++      if (quant_type.fc2.weight_block_scale) {
++        setupFP4BlockScalingFactors<decltype(bs_config)>(
++            layout_info2, expert, gemm_m, gemm2_n, gemm2_k, fp4_act_flat2,
++            quant_type.fc2.weight_block_scale, num_tokens_before_expert);
++      }
++    };
++    setupIfSelected(TmaWarpSpecializedGroupedGemmInput::NVFP4BlockScaledConfig{}, quant_params.fp4);
++    setupIfSelected(TmaWarpSpecializedGroupedGemmInput::MXFPXBlockScaledConfig{},
++                    quant_params.mxfp8_mxfp4);
++    setupIfSelected(TmaWarpSpecializedGroupedGemmInput::MXFPXBlockScaledConfig{},
++                    quant_params.mxfp8_mxfp8);
++
++    computeTmaWarpSpecializedInputPointers(
++        layout_info1, gemm_m, gemm1_n, gemm1_k, num_tokens_before_expert, expert, gemm1_in,
++        weights1, fc1_weight_scale, bias1, gemm1_output, nullptr, nullptr, expert);
++    computeTmaWarpSpecializedInputPointers(
++        layout_info2, gemm_m, gemm2_n, gemm2_k, num_tokens_before_expert, expert, gemm2_in,
++        weights2, fc2_weight_scale, bias2, gemm2_output, router_scales,
++        permuted_row_to_unpermuted_row, expert);
++  }
++
++#if (defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900))
++  cudaTriggerProgrammaticLaunchCompletion();
++#endif
++}
++
+ // ========================== Permutation things =======================================
+ 
+ template <class T, class U>
+@@ -1545,7 +1692,14 @@
+     TmaWarpSpecializedGroupedGemmInput::ElementSF const* input_sf, bool const swizzled_input_sf,
+     int64_t const num_experts_per_node, InputActivationsType const* prequant_scales = nullptr,
+     float* fp8_token_dequant_scale = nullptr, float const* fp8_expert_residual_scale = nullptr,
+-    float const** fp8_token_scale_ptr_array = nullptr) {
++    float const** fp8_token_scale_ptr_array = nullptr,
++    int const* fused_blocked_counts_cumsum = nullptr,
++    int const* fused_blocked_row_to_unpermuted = nullptr,
++    int* fused_permuted_row_to_unpermuted_out = nullptr,
++    int* fused_permuted_token_selected_experts_out = nullptr,
++    int* fused_unpermuted_row_to_permuted_out = nullptr,
++    int64_t fused_num_tokens_per_block = 0,
++    int64_t fused_num_blocks_per_seq = 0) {
+   static_assert(BlockScalingType == TmaWarpSpecializedGroupedGemmInput::FpXBlockScalingType::NONE ||
+                     !PRE_QUANT_AWQ,
+                 "AWQ and Block Scaling are mutually exclusive");
+@@ -1610,9 +1764,43 @@
+     }
+   }
+ 
++  __shared__ int s_unpermuted_row;
++  __shared__ int s_expert_id;
+   for (int64_t permuted_row = blockIdx.x; permuted_row < num_valid_tokens;
+        permuted_row += gridDim.x) {
+-    int64_t const unpermuted_row = permuted_row_to_unpermuted_row[permuted_row];
++    int64_t unpermuted_row;
++    if (fused_blocked_counts_cumsum != nullptr) {
++      if (threadIdx.x == 0) {
++        int64_t const total_blocks = num_experts_per_node * fused_num_blocks_per_seq;
++        int64_t lo = 0, hi = total_blocks - 1, found_b = 0;
++        while (lo <= hi) {
++          int64_t mid = (lo + hi) >> 1;
++          if (fused_blocked_counts_cumsum[mid] <= permuted_row) {
++            found_b = mid;
++            lo = mid + 1;
++          } else {
++            hi = mid - 1;
++          }
++        }
++        int const expert_id = static_cast<int>(found_b / fused_num_blocks_per_seq);
++        int const block_id = static_cast<int>(found_b - static_cast<int64_t>(expert_id) * fused_num_blocks_per_seq);
++        int const local_idx = static_cast<int>(permuted_row) - fused_blocked_counts_cumsum[found_b];
++        int const urow = fused_blocked_row_to_unpermuted[
++            static_cast<int64_t>(expert_id) * num_tokens +
++            static_cast<int64_t>(block_id) * fused_num_tokens_per_block + local_idx];
++        fused_permuted_row_to_unpermuted_out[permuted_row] = urow;
++        if (fused_permuted_token_selected_experts_out) {
++          fused_permuted_token_selected_experts_out[permuted_row] = expert_id;
++        }
++        fused_unpermuted_row_to_permuted_out[urow] = static_cast<int>(permuted_row);
++        s_unpermuted_row = urow;
++        s_expert_id = expert_id;
++      }
++      __syncthreads();
++      unpermuted_row = static_cast<int64_t>(s_unpermuted_row);
++    } else {
++      unpermuted_row = permuted_row_to_unpermuted_row[permuted_row];
++    }
+ 
+     // Load 128-bits per thread
+ 
+@@ -1646,9 +1834,12 @@
+ 
+     if constexpr (is_nvfp4 || is_mxfp8) {
+       static_assert(ELEM_PER_THREAD == 8, "Expecting 8 elements per thread for quantized types");
+-      int64_t expert = findTotalEltsLessThanTarget(expert_first_token_offset, num_experts_per_node,
+-                                                   (int64_t)permuted_row + 1) -
+-                       1;
++      int64_t expert = (fused_blocked_counts_cumsum != nullptr)
++                           ? static_cast<int64_t>(s_expert_id)
++                           : (findTotalEltsLessThanTarget(expert_first_token_offset,
++                                                          num_experts_per_node,
++                                                          (int64_t)permuted_row + 1) -
++                              1);
+ 
+       assert(!fc1_act_global_scale || is_nvfp4 && "Global scale is only supported for NVFP4");
+       size_t act_scale_idx = use_per_expert_act_scale ? expert : 0;
+@@ -1752,13 +1943,47 @@
+             arrayConvert<cutlass::Array<float, ELEM_PER_THREAD>, OutputElem>(input_value);
+       }
+     } else {
+-      for (int elem_index = start_offset; elem_index < num_elems_in_col; elem_index += stride) {
+-        DataElem in_vec;
+-        cutlass::arch::global_load<DataElem, sizeof(DataElem)>(in_vec, source_row_ptr + elem_index,
+-                                                               true);
+-        auto out_vec = cutlass::platform::bit_cast<OutputElem>(in_vec);
+-        cutlass::arch::global_store<OutputElem, sizeof(OutputElem)>(
+-            out_vec, dest_row_ptr + elem_index, true);
++#if defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 1000)
++      if constexpr (sizeof(DataElem) == 16 && sizeof(OutputElem) == 16) {
++        if (fused_blocked_counts_cumsum != nullptr && (num_elems_in_col % 2 == 0) &&
++            ((reinterpret_cast<uintptr_t>(source_row_ptr) |
++              reinterpret_cast<uintptr_t>(dest_row_ptr)) & 31) == 0) {
++          int const num_v256 = num_elems_in_col >> 1;
++          auto const* src32 = reinterpret_cast<uint8_t const*>(source_row_ptr);
++          auto* dst32 = reinterpret_cast<uint8_t*>(dest_row_ptr);
++          for (int v = start_offset; v < num_v256; v += stride) {
++            uint32_t w0, w1, w2, w3, w4, w5, w6, w7;
++            asm volatile("ld.global.nc.v8.b32 {%0,%1,%2,%3,%4,%5,%6,%7}, [%8];"
++                         : "=r"(w0), "=r"(w1), "=r"(w2), "=r"(w3),
++                           "=r"(w4), "=r"(w5), "=r"(w6), "=r"(w7)
++                         : "l"(src32 + static_cast<size_t>(v) * 32));
++            asm volatile("st.global.v8.b32 [%0], {%1,%2,%3,%4,%5,%6,%7,%8};"
++                         :: "l"(dst32 + static_cast<size_t>(v) * 32),
++                            "r"(w0), "r"(w1), "r"(w2), "r"(w3),
++                            "r"(w4), "r"(w5), "r"(w6), "r"(w7)
++                         : "memory");
++          }
++        } else {
++          for (int elem_index = start_offset; elem_index < num_elems_in_col; elem_index += stride) {
++            DataElem in_vec;
++            cutlass::arch::global_load<DataElem, sizeof(DataElem)>(
++                in_vec, source_row_ptr + elem_index, true);
++            auto out_vec = cutlass::platform::bit_cast<OutputElem>(in_vec);
++            cutlass::arch::global_store<OutputElem, sizeof(OutputElem)>(
++                out_vec, dest_row_ptr + elem_index, true);
++          }
++        }
++      } else
++#endif
++      {
++        for (int elem_index = start_offset; elem_index < num_elems_in_col; elem_index += stride) {
++          DataElem in_vec;
++          cutlass::arch::global_load<DataElem, sizeof(DataElem)>(
++              in_vec, source_row_ptr + elem_index, true);
++          auto out_vec = cutlass::platform::bit_cast<OutputElem>(in_vec);
++          cutlass::arch::global_store<OutputElem, sizeof(OutputElem)>(
++              out_vec, dest_row_ptr + elem_index, true);
++        }
+       }
+     }
+ 
+@@ -1781,7 +2006,7 @@
+ }
+ 
+ template <class InputActivationsType, class ExpandedActivationsType>
+-void expandInputRowsKernelLauncher(
++void expandInputRowsKernelLauncherFused(
+     InputActivationsType const* unpermuted_input, ExpandedActivationsType* permuted_output,
+     float const* unpermuted_scales, float* permuted_scales,
+     int const* permuted_row_to_unpermuted_row, int const* permuted_token_selected_experts,
+@@ -1792,7 +2017,14 @@
+     TmaWarpSpecializedGroupedGemmInput::ElementSF const* input_sf, bool const swizzled_input_sf,
+     void const* prequant_scales, float* fp8_token_dequant_scale,
+     float const* fp8_expert_residual_scale, float const** fp8_token_scale_ptr_array,
+-    bool enable_pdl, cudaStream_t stream) {
++    bool enable_pdl, cudaStream_t stream,
++    int const* fused_blocked_counts_cumsum,
++    int const* fused_blocked_row_to_unpermuted,
++    int* fused_permuted_row_to_unpermuted_out,
++    int* fused_permuted_token_selected_experts_out,
++    int* fused_unpermuted_row_to_permuted_out,
++    int64_t fused_num_tokens_per_block,
++    int64_t fused_num_blocks_per_seq) {
+ #ifdef ENABLE_FP4
+   TLLM_CHECK_WITH_INFO((std::is_same_v<ExpandedActivationsType, Fp4Type> && fc1_act_sf_flat) ||
+                            !use_per_expert_act_scale,
+@@ -1892,7 +2124,33 @@
+       quant_params.fp4.fc1.act_global_scale, use_per_expert_act_scale, expert_first_token_offset,
+       fc1_act_sf_flat, input_sf, swizzled_input_sf, num_experts_per_node,
+       reinterpret_cast<InputActivationsType const*>(prequant_scales), fp8_token_dequant_scale,
+-      fp8_expert_residual_scale, fp8_token_scale_ptr_array);
++      fp8_expert_residual_scale, fp8_token_scale_ptr_array,
++      fused_blocked_counts_cumsum, fused_blocked_row_to_unpermuted,
++      fused_permuted_row_to_unpermuted_out, fused_permuted_token_selected_experts_out,
++      fused_unpermuted_row_to_permuted_out, fused_num_tokens_per_block,
++      fused_num_blocks_per_seq);
++}
++
++template <class InputActivationsType, class ExpandedActivationsType>
++void expandInputRowsKernelLauncher(
++    InputActivationsType const* unpermuted_input, ExpandedActivationsType* permuted_output,
++    float const* unpermuted_scales, float* permuted_scales,
++    int const* permuted_row_to_unpermuted_row, int const* permuted_token_selected_experts,
++    int64_t const num_rows, int64_t const hidden_size, int const k, int const num_experts_per_node,
++    QuantParams const& quant_params, bool use_per_expert_act_scale,
++    int64_t* expert_first_token_offset,
++    TmaWarpSpecializedGroupedGemmInput::ElementSF* fc1_act_sf_flat,
++    TmaWarpSpecializedGroupedGemmInput::ElementSF const* input_sf, bool const swizzled_input_sf,
++    void const* prequant_scales, float* fp8_token_dequant_scale,
++    float const* fp8_expert_residual_scale, float const** fp8_token_scale_ptr_array,
++    bool enable_pdl, cudaStream_t stream) {
++  expandInputRowsKernelLauncherFused<InputActivationsType, ExpandedActivationsType>(
++      unpermuted_input, permuted_output, unpermuted_scales, permuted_scales,
++      permuted_row_to_unpermuted_row, permuted_token_selected_experts, num_rows, hidden_size, k,
++      num_experts_per_node, quant_params, use_per_expert_act_scale, expert_first_token_offset,
++      fc1_act_sf_flat, input_sf, swizzled_input_sf, prequant_scales, fp8_token_dequant_scale,
++      fp8_expert_residual_scale, fp8_token_scale_ptr_array, enable_pdl, stream,
++      nullptr, nullptr, nullptr, nullptr, nullptr, 0, 0);
+ }
+ 
+ #define INSTANTIATE_EXPAND_INPUT_ROWS(InputActivationsType, ExpandedActivationsType)               \
+@@ -4246,35 +4504,14 @@
+           start_expert, end_expert, enable_pdl, stream);
+     }
+ 
+-    if (!fused_prologue_result) {
+-      TLLM_LOG_TRACE("Falling back to unfused prologue");
+-      threeStepBuildExpertMapsSortFirstToken(
+-          token_selected_experts, permuted_token_selected_experts_, permuted_row_to_unpermuted_row_,
+-          unpermuted_row_to_permuted_row, expert_first_token_offset_, blocked_expert_counts_,
+-          blocked_expert_counts_cumsum_, blocked_row_to_unpermuted_row_, num_rows,
+-          num_experts_per_node, experts_per_token, start_expert, enable_pdl, stream);
+-    }
+-
+-    sync_check_cuda_error(stream);
++    bool const has_tma_ws =
++        moe_gemm_runner_.isTmaWarpSpecialized(*gemm1_config_) ||
++        moe_gemm_runner_.isTmaWarpSpecialized(*gemm2_config_);
++    bool const use_pro6000_fused_3k =
++        (!fused_prologue_result) && (!use_lora) && (!min_latency_mode) &&
++        isPro6000FusedPrologueEnabled();
+ 
+     bool is_gated_activation = isGatedActivation(fc1_activation_type);
+-
+-    if (use_lora) {
+-      std::vector<int>& host_permuted_rows = host_lora_workspace_.host_permuted_rows;
+-      std::vector<int64_t>& host_expert_first_token_offset =
+-          host_lora_workspace_.host_expert_first_token_offset;
+-      host_permuted_rows.resize(expanded_num_rows);
+-      TLLM_CUDA_CHECK(tensorrt_llm::common::cudaMemcpyAsyncSanitized(
+-          host_permuted_rows.data(), permuted_row_to_unpermuted_row_,
+-          expanded_num_rows * sizeof(int), cudaMemcpyDeviceToHost, stream));
+-      host_expert_first_token_offset.resize(num_experts_per_node + 1);
+-      TLLM_CUDA_CHECK(tensorrt_llm::common::cudaMemcpyAsyncSanitized(
+-          host_expert_first_token_offset.data(), expert_first_token_offset_,
+-          (num_experts_per_node + 1) * sizeof(int64_t), cudaMemcpyDeviceToHost, stream));
+-      TLLM_CUDA_CHECK(cudaEventRecord(*(lora_params.memcpy_event_ptr), stream));
+-    }
+-
+-    // Only NVFP4xNVFP4 supports FC1 per-expert act scale
+     bool use_per_expert_act_scale = use_fp4 ? quant_params.fp4.fc1.use_per_expert_act_scale : false;
+     T* gemm1_input_expand =
+         use_w4afp8 ? reinterpret_cast<T*>(smoothed_act_) : reinterpret_cast<T*>(permuted_data_);
+@@ -4289,25 +4526,182 @@
+       humming_permuted_token_selected_experts = permuted_token_selected_experts_;
+       act_fp8_token_scale_ptr_array = alpha_scale_ptr_array_fc1_;
+     }
+-    expandInputRowsKernelLauncher(
+-        input_activations, gemm1_input_expand, token_topk_unpermuted_scales,
+-        permuted_token_final_scales_, permuted_row_to_unpermuted_row_,
+-        humming_permuted_token_selected_experts, num_rows, hidden_size, experts_per_token,
+-        num_experts_per_node, quant_params, use_per_expert_act_scale, expert_first_token_offset_,
+-        fc1_fp4_act_scale_, input_sf, swizzled_input_sf,
+-        (use_w4afp8 && !use_fp8_input) ? quant_params.groupwise.fc1.act_scales : nullptr,
+-        fp8_token_dequant_scale, fp8_expert_residual_scale, act_fp8_token_scale_ptr_array,
+-        enable_pdl, stream);
++
++    TmaWarpSpecializedGroupedGemmInput gemm1_tma_ws_input;
++    TmaWarpSpecializedGroupedGemmInput gemm2_tma_ws_input;
+     auto const* gemm1_input = gemm1_input_expand;
+ 
+-    sync_check_cuda_error(stream);
++    if (use_pro6000_fused_3k) {
++      int64_t const num_tokens_per_block = computeNumTokensPerBlock(num_rows, num_experts_per_node);
++      int64_t const num_blocks_per_seq =
++          tensorrt_llm::common::ceilDiv(num_rows, num_tokens_per_block);
++
++      // Kernel 1/3: blockExpertPrefixSum
++      blockExpertPrefixSum(token_selected_experts, blocked_expert_counts_,
++                           blocked_row_to_unpermuted_row_, num_rows, num_experts_per_node,
++                           experts_per_token, num_tokens_per_block, num_blocks_per_seq,
++                           start_expert, enable_pdl, stream);
++      sync_check_cuda_error(stream);
+ 
+-    auto [gemm1_tma_ws_input, gemm2_tma_ws_input] = setupTmaWarpSpecializedInputs(
+-        num_rows, expanded_num_rows, fc1_activation_type, hidden_size, unpadded_hidden_size,
+-        inter_size, num_experts_per_node, input_activations_void, input_sf, final_output,
+-        fc1_expert_weights, fc2_expert_weights, quant_params, fc1_expert_biases, fc2_expert_biases,
+-        min_latency_mode, min_latency_params, use_lora, start_expert, parallelism_config,
+-        enable_pdl, stream);
++      // Prepare TMA layout structs (identical to setupTmaWarpSpecializedInputs)
++      gemm1_tma_ws_input = tma_ws_grouped_gemm1_input_;
++      gemm2_tma_ws_input = tma_ws_grouped_gemm2_input_;
++      gemm1_tma_ws_input.enable_pdl = enable_pdl;
++      gemm2_tma_ws_input.enable_pdl = enable_pdl;
++      bool use_awq_tma = quant_params.groupwise.fc1.act_scales &&
++                         quant_params.groupwise.fc2.act_scales && !use_wfp4a16;
++      int64_t const fc1_out_size = is_gated_activation ? inter_size * 2 : inter_size;
++      bool has_different_gemm_output_type = !std::is_same_v<T, UnfusedGemmOutputType>;
++      bool const has_intermediate = has_different_gemm_output_type || is_gated_activation;
++      auto* gemm1_output = has_intermediate ? glu_inter_result_ : static_cast<void*>(fc1_result_);
++      bool use_prequant_scale_kernel = use_awq_tma && !std::is_same_v<T, WeightType>;
++      auto gemm2_in_tma = use_prequant_scale_kernel ? smoothed_act_ : fc1_result_;
++      auto gemm1_in_tma = use_prequant_scale_kernel ? smoothed_act_ : permuted_data_;
++      gemm1_tma_ws_input.fusion = TmaWarpSpecializedGroupedGemmInput::EpilogueFusion::NONE;
++      gemm2_tma_ws_input.fusion = TmaWarpSpecializedGroupedGemmInput::EpilogueFusion::NONE;
++      gemm1_tma_ws_input.swap_ab = gemm1_config_->swap_ab;
++      gemm2_tma_ws_input.swap_ab = gemm2_config_->swap_ab;
++      gemm1_tma_ws_input.precomputed_scheduler_total_routed_tokens = expanded_num_rows;
++      gemm2_tma_ws_input.precomputed_scheduler_total_routed_tokens = expanded_num_rows;
++      bool apply_bias = parallelism_config.tp_rank == 0;
++      auto* fc2_bias = apply_bias ? fc2_expert_biases : nullptr;
++      bool gemm2_using_finalize_fusion =
++          gemm2_config_->epilogue_fusion_type ==
++          cutlass_extensions::CutlassGemmConfig::EpilogueFusionType::FINALIZE;
++      bool using_fused_finalize = use_fused_finalize_ && gemm2_using_finalize_fusion &&
++                                  !use_sm90_mixed_input_gemm && !use_lora;
++      if (using_fused_finalize) {
++        bool use_reduction = expanded_num_rows > num_rows;
++        gemm2_tma_ws_input.fusion = TmaWarpSpecializedGroupedGemmInput::EpilogueFusion::FINALIZE;
++        gemm2_tma_ws_input.setFinalizeFusionParams(final_output, unpadded_hidden_size, num_rows,
++                                                   use_reduction);
++      }
++      gemm1_tma_ws_input.ptr_c = nullptr;
++      gemm1_tma_ws_input.stride_c = nullptr;
++      gemm2_tma_ws_input.ptr_c = nullptr;
++      gemm2_tma_ws_input.stride_c = nullptr;
++      gemm1_tma_ws_input.fused_finalize_epilogue.ptr_bias = nullptr;
++      if (!fc2_bias) {
++        gemm2_tma_ws_input.fused_finalize_epilogue.ptr_bias = nullptr;
++      }
++      constexpr bool use_humming_pre_mma =
++          use_wfp4afp8 && Sm90Wfp4Afp8Mode == Sm90Wfp4Afp8ScaleMode::kHummingPreMmaE8M0;
++      auto alpha_scale_flat1 = use_fp4 ? quant_params.fp4.fc1.global_scale
++                               : (use_wfp4afp8 && !use_humming_pre_mma)
++                                   ? quant_params.fp8_mxfp4.fc1.global_scale
++                               : use_fp8 ? fc1_fp8_dequant
++                                         : nullptr;
++      auto alpha_scale_flat2 = use_fp4 ? quant_params.fp4.fc2.global_scale
++                               : (use_wfp4afp8 && !use_humming_pre_mma)
++                                   ? quant_params.fp8_mxfp4.fc2.global_scale
++                               : use_fp8 ? fc2_fp8_dequant
++                                         : nullptr;
++      if (!alpha_scale_flat1 && !alpha_scale_flat2) {
++        gemm1_tma_ws_input.alpha_scale_ptr_array = nullptr;
++        gemm2_tma_ws_input.alpha_scale_ptr_array = nullptr;
++      }
++      gemm1_tma_ws_input.int4_groupwise_params.enabled = use_sm90_mixed_input_gemm;
++      gemm2_tma_ws_input.int4_groupwise_params.enabled = use_sm90_mixed_input_gemm;
++      bool const use_mxfp4_weight_scale = use_wfp4a16 || use_wfp4afp8;
++      gemm1_tma_ws_input.int4_groupwise_params.use_wfp4a16 = use_mxfp4_weight_scale;
++      gemm2_tma_ws_input.int4_groupwise_params.use_wfp4a16 = use_mxfp4_weight_scale;
++      gemm1_tma_ws_input.fpX_block_scaling_type = getScalingType();
++      gemm2_tma_ws_input.fpX_block_scaling_type = getScalingType();
++
++      // Kernel 2/3: fused globalExpertPrefixSum + computeStridesTmaWarpSpecialized (when TMA WS)
++      // or globalExpertPrefixSum alone (when non-TMA-WS SM80/BF16 GEMM)
++      if (has_tma_ws) {
++        int64_t const num_elements = num_experts_per_node * num_blocks_per_seq;
++        int64_t const num_elem_per_thread = tensorrt_llm::common::ceilDiv(num_elements, 512);
++        cudaLaunchConfig_t gconfig;
++        gconfig.gridDim = 1;
++        gconfig.blockDim = 512;
++        gconfig.dynamicSmemBytes = 0;
++        gconfig.stream = stream;
++        cudaLaunchAttribute gattrs[1];
++        gattrs[0].id = cudaLaunchAttributeProgrammaticStreamSerialization;
++        gattrs[0].val.programmaticStreamSerializationAllowed = enable_pdl;
++        gconfig.numAttrs = 1;
++        gconfig.attrs = gattrs;
++        auto* gfunc = &globalExpertPrefixSumAndStridesTmaKernel<
++            512, T, WeightType, UnfusedGemmOutputType, ScaleBiasType>;
++        cudaLaunchKernelEx(
++            &gconfig, gfunc, blocked_expert_counts_, blocked_expert_counts_cumsum_,
++            expert_first_token_offset_, static_cast<int64_t>(num_experts_per_node),
++            num_blocks_per_seq, num_elem_per_thread, gemm1_tma_ws_input, gemm2_tma_ws_input,
++            num_rows, expanded_num_rows, fc1_out_size, hidden_size, hidden_size, inter_size,
++            reinterpret_cast<T const*>(gemm1_in_tma), reinterpret_cast<T const*>(gemm2_in_tma),
++            fc1_expert_weights, fc2_expert_weights, alpha_scale_flat1, alpha_scale_flat2,
++            fc1_fp4_act_scale_, fc2_fp4_act_scale_, quant_params, fc1_expert_biases, fc2_bias,
++            reinterpret_cast<UnfusedGemmOutputType*>(gemm1_output),
++            reinterpret_cast<UnfusedGemmOutputType*>(fc2_result_), permuted_token_final_scales_,
++            permuted_row_to_unpermuted_row_);
++      } else {
++        globalExpertPrefixSum(blocked_expert_counts_, blocked_expert_counts_cumsum_,
++                              expert_first_token_offset_, num_experts_per_node,
++                              num_tokens_per_block, num_blocks_per_seq, enable_pdl, stream);
++      }
++      sync_check_cuda_error(stream);
++
++      // Kernel 3/3: load-balanced fused mergeExpertPrefixSum + expandInputRows (1 CTA/row)
++      expandInputRowsKernelLauncherFused(
++          input_activations, gemm1_input_expand, token_topk_unpermuted_scales,
++          permuted_token_final_scales_, permuted_row_to_unpermuted_row_,
++          humming_permuted_token_selected_experts, num_rows, hidden_size, experts_per_token,
++          num_experts_per_node, quant_params, use_per_expert_act_scale, expert_first_token_offset_,
++          fc1_fp4_act_scale_, input_sf, swizzled_input_sf,
++          (use_w4afp8 && !use_fp8_input) ? quant_params.groupwise.fc1.act_scales : nullptr,
++          fp8_token_dequant_scale, fp8_expert_residual_scale, act_fp8_token_scale_ptr_array,
++          enable_pdl, stream,
++          blocked_expert_counts_cumsum_, blocked_row_to_unpermuted_row_,
++          permuted_row_to_unpermuted_row_, permuted_token_selected_experts_,
++          unpermuted_row_to_permuted_row, num_tokens_per_block, num_blocks_per_seq);
++      sync_check_cuda_error(stream);
++    } else {
++      if (!fused_prologue_result) {
++        TLLM_LOG_TRACE("Falling back to unfused prologue");
++        threeStepBuildExpertMapsSortFirstToken(
++            token_selected_experts, permuted_token_selected_experts_, permuted_row_to_unpermuted_row_,
++            unpermuted_row_to_permuted_row, expert_first_token_offset_, blocked_expert_counts_,
++            blocked_expert_counts_cumsum_, blocked_row_to_unpermuted_row_, num_rows,
++            num_experts_per_node, experts_per_token, start_expert, enable_pdl, stream);
++      }
++
++      sync_check_cuda_error(stream);
++
++      if (use_lora) {
++        std::vector<int>& host_permuted_rows = host_lora_workspace_.host_permuted_rows;
++        std::vector<int64_t>& host_expert_first_token_offset =
++            host_lora_workspace_.host_expert_first_token_offset;
++        host_permuted_rows.resize(expanded_num_rows);
++        TLLM_CUDA_CHECK(tensorrt_llm::common::cudaMemcpyAsyncSanitized(
++            host_permuted_rows.data(), permuted_row_to_unpermuted_row_,
++            expanded_num_rows * sizeof(int), cudaMemcpyDeviceToHost, stream));
++        host_expert_first_token_offset.resize(num_experts_per_node + 1);
++        TLLM_CUDA_CHECK(tensorrt_llm::common::cudaMemcpyAsyncSanitized(
++            host_expert_first_token_offset.data(), expert_first_token_offset_,
++            (num_experts_per_node + 1) * sizeof(int64_t), cudaMemcpyDeviceToHost, stream));
++        TLLM_CUDA_CHECK(cudaEventRecord(*(lora_params.memcpy_event_ptr), stream));
++      }
++
++      expandInputRowsKernelLauncher(
++          input_activations, gemm1_input_expand, token_topk_unpermuted_scales,
++          permuted_token_final_scales_, permuted_row_to_unpermuted_row_,
++          humming_permuted_token_selected_experts, num_rows, hidden_size, experts_per_token,
++          num_experts_per_node, quant_params, use_per_expert_act_scale, expert_first_token_offset_,
++          fc1_fp4_act_scale_, input_sf, swizzled_input_sf,
++          (use_w4afp8 && !use_fp8_input) ? quant_params.groupwise.fc1.act_scales : nullptr,
++          fp8_token_dequant_scale, fp8_expert_residual_scale, act_fp8_token_scale_ptr_array,
++          enable_pdl, stream);
++      sync_check_cuda_error(stream);
++
++      std::tie(gemm1_tma_ws_input, gemm2_tma_ws_input) = setupTmaWarpSpecializedInputs(
++          num_rows, expanded_num_rows, fc1_activation_type, hidden_size, unpadded_hidden_size,
++          inter_size, num_experts_per_node, input_activations_void, input_sf, final_output,
++          fc1_expert_weights, fc2_expert_weights, quant_params, fc1_expert_biases, fc2_expert_biases,
++          min_latency_mode, min_latency_params, use_lora, start_expert, parallelism_config,
++          enable_pdl, stream);
++    }
+ 
+     if (use_lora) {
+       bool all_token_without_lora = setupLoraWorkspace(

@@ -36,3 +36,13 @@
 ### R008：Op-02C `fused_hc_boundary_sm120.py` 首轮手写展开 4 路系数导致 Triton 共享内存超限（172 KB > 101 KB）
 - **现象**：首轮（`logs/execution-r1.log`）在循环外预加载全部 24 个标量系数并手写展开 4 路 `k=0..3` `tl.dot` 时，Triton 在 `num_stages=3` 下把 4 份 `w2` tile 同时做软件流水线缓存，触发 `OutOfResources: shared memory, Required: 172032, Hardware limit: 101376`。
 - **修复**：恢复为 `for k in tl.static_range(4):` 循环体（让 Triton 复用单个 `w2` 流水线缓冲），同时保留 2D `(M_blocks, SPLIT_D)` Grid 与片内 `hi+lo` 归约输出 `[SPLIT_D, M, 24]`；`r2` 全部配置编译运行成功，无共享内存超限。
+
+## 2026-11-26
+
+### R009：Op-03B FlashInfer `fused_moe_120` 在线 JIT 编译排障（Debug 触发、重载冲突与 1024 线程寄存器超限）
+- **现象 1**：设置 `FLASHINFER_JIT_VERBOSE=1` 时，`flashinfer/jit/core.py` 将其视为 debug 开关，传入 `-g -O0 --device-debug` 导致 97 个 CUTLASS 源文件编译卡死超时。
+  - **修复**：改为 `FLASHINFER_JIT_DEBUG=0 FLASHINFER_JIT_VERBOSE=0`（`-O3 -DNDEBUG`），增量重编 `cutlass_fused_moe_instantiation.cu` 仅需 ~141 秒。
+- **现象 2**：给 `expandInputRowsKernelLauncher` 追加带默认参数的新参数与 `moe_util_kernels.h:60` 的 22 参数声明构成重载二义性，编译报错 `more than one instance of overloaded function matches`。
+  - **修复**：将融合版命名为独立函数 `expandInputRowsKernelLauncherFused`，原 `expandInputRowsKernelLauncher` 保持 22 参数签名并转发调用。
+- **现象 3**：`globalExpertPrefixSumAndStridesTmaKernel<1024>` 实测 `REG=80`，`1024 × 80 = 81920 > 65536` regs/block 导致 NVFP4 下 launch 静默失败（`torch.profiler` 缺失该 kernel，且 `E=64, T=512` 出现数值误差）。
+  - **修复**：改为 `512` 线程（`512 × 80 = 40960 <= 65536`），并在 `expandInputRowsKernel` 的 NVFP4 分支直接复用已查出的 `s_expert_id` 避免二次二分查找；重编后 NVFP4 全部 10 组 `exact=True, max_diff=0.0`，`torch.profiler` 证实 5 核真实降为 3 核。

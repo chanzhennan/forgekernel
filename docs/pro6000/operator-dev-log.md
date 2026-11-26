@@ -219,3 +219,25 @@
      3. 仅合并 `global + computeStridesTma` 并把 `expandInputRows` 升级为 256-bit（`fused_4k_256`）在 `T=4096` 也仅省 **`3–6 μs`（1.01x–1.02x，占整次 MoE 约 0.05%）**，因为 `expandInputRows` 在 `T=4096` 时需搬运 `32768 × 10KB ≈ 335 MB` 已被 GDDR7 带宽打满；
      4. 因此 **Op-03 收益极微且需改动第三方 FlashInfer 仓库，投入产出比低，实测证伪后不建议强推合入**。
    - 状态：**已完成实测与融合原型验证（负结果证伪，不建议改 FlashInfer）**。
+
+8. **Op-03B：FlashInfer `0.6.18` 真实 `fused_moe_120` 在线 JIT 编译与端到端负载均衡 5→3 融合实测**
+   - 隔离验证环境：`yanghanshuo-dev` 独立副本 `/ssd1/zhennanc/pro6000-op03b-flashinfer-e2e`（通过 `FLASHINFER_FORCE_JIT=1` + 独立 `FLASHINFER_WORKSPACE_BASE` 绕过 `flashinfer_jit_cache`，`-O3` 真实编译出 60 MB `fused_moe_120.so`，未改动系统 `/opt/sglang/.../flashinfer`、`/ssd3/zhennanc/flashinfer` 或 `aiak_sglang`）。
+   - 证据归档：[`wip-flashinfer-moe-e2e/`](../../probes/pro6000/ops/wip-flashinfer-moe-e2e/)（[`cutlass_fused_moe_kernels.cuh.patch`](../../probes/pro6000/ops/wip-flashinfer-moe-e2e/cutlass_fused_moe_kernels.cuh.patch)、[`eval_flashinfer_moe_e2e.py`](../../probes/pro6000/ops/wip-flashinfer-moe-e2e/eval_flashinfer_moe_e2e.py)、[`logs/execution_bf16_fp8.log`](../../probes/pro6000/ops/wip-flashinfer-moe-e2e/logs/execution_bf16_fp8.log)、[`logs/nvfp4_e2e_r2.log`](../../probes/pro6000/ops/wip-flashinfer-moe-e2e/logs/nvfp4_e2e_r2.log)、[`logs/results_bf16_fp8.json`](../../probes/pro6000/ops/wip-flashinfer-moe-e2e/logs/results_bf16_fp8.json)、[`logs/results_nvfp4_r2.json`](../../probes/pro6000/ops/wip-flashinfer-moe-e2e/logs/results_nvfp4_r2.json)）。
+   - **架构实现（`FLASHINFER_PRO6000_FUSED_PROLOGUE=1/0` 动态切换）**：
+     1. 融合点 1：`globalExpertPrefixSum` + `computeStridesTmaWarpSpecialized` → `globalExpertPrefixSumAndStridesTmaKernel<512>`（`REG=80, STACK=0`, `512 × 80 = 40960 <= 65536` regs/block，确保 launch 成功；在 `TMA-WS` 路径即 NVFP4 下真实命中）；
+     2. 融合点 2：`mergeExpertPrefixSum` + `expandInputRows` → 保持 1 CTA/row 负载均衡，在每 CTA 线程 0 对 `blocked_expert_counts_cumsum` 做二分查表还原 `expert_id` 与 `unpermuted_row` 并写回映射表（NVFP4 下顺带省去原 `expandInputRowsKernel` 里的 `findTotalEltsLessThanTarget` 二分查找），普通拷贝路径在 32B 对齐时启用 SM120 256-bit `ld/st.global.v8.b32`。
+   - **端到端 `cutlass_fused_moe` 实测结果（`top_k=8, H=5120, inter=1536`, 3 次 ABBA 中位数；全部 30 组 BF16/FP8/NVFP4 均 `exact=True, max_diff=0.0`）**：
+
+| 精度 & `(E, T)` | Prologue 核数变化 | Prologue CUDA 时间 (μs) | 端到端 `cutlass_fused_moe` (μs) | 端到端差值 / 倍率 |
+|---|---|---|---|---|
+| **NVFP4 `(64, 512)`** | **5k → 3k** | 24.4 → 23.7 | 750.52 → 750.68 | -0.16 μs (0.9998x) |
+| **NVFP4 `(64, 2048)`** | **5k → 3k** | 75.4 → 74.7 | 1236.04 → 1234.27 | +1.77 μs (1.0014x) |
+| **NVFP4 `(64, 4096)`** | **5k → 3k** | 138.7 → 136.1 | 2095.05 → 2090.49 | +4.56 μs (1.0022x) |
+| **NVFP4 `(256, 512)`** | **5k → 3k** | 26.1 → 27.2 | 2547.32 → 2570.53 | -23.21 μs (0.9910x) |
+| **NVFP4 `(256, 2048)`** | **5k → 3k** | 85.7 → 80.4 | 2946.35 → 2941.47 | +4.89 μs (1.0017x) |
+| **NVFP4 `(256, 4096)`** | **5k → 3k** | 149.4 → 152.5 | 3442.57 → 3444.45 | -1.88 μs (0.9995x) |
+| **BF16 `(64, 4096)`** | **4k → 3k** | 266.6 → 260.9 | 9002.65 → 8994.64 | +8.01 μs (1.0009x) |
+| **FP8 `(256, 4096)`** | **4k → 3k** | 118.1 → 120.1 | 6879.00 → 6873.44 | +5.57 μs (1.0008x) |
+
+   - **核心结论**：`torch.profiler` 明确证实 NVFP4 TMA-WS 路径已真实从 **5 个 kernel 降至 3 个 kernel**（`blockExpertPrefixSum` → `globalExpertPrefixSumAndStridesTmaKernel<512>` → `expandInputRowsKernel`，`global+strides` 从 `1.35+6.88=8.23 μs` 降至 `2.88 μs` 省了 `5.35 μs`），且全部 30 组测试逐 bit 相等（`max_diff=0.0`）；但由于 `expandInputRows` 内嵌 `merge` 引入 CTA 内二分查找和同步，且原 5-kernel 间已开启 PDL 隐藏了 launch 间隙，端到端 `cutlass_fused_moe` 净变化仅 **`-23 ~ +8 μs`（`0.991x–1.002x`，占总耗时 <0.25%）**，证实该融合在 FlashInfer 真实端到端中无显著收益。
+   - 状态：**已完成真实 FlashInfer `fused_moe_120` 在线 JIT 编译与端到端 5→3 融合验证（30 组 `max_diff=0.0`，端到端净收益 <0.25%，确认不值得维护 FlashInfer fork）**。
